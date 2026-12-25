@@ -1,12 +1,12 @@
 {
   "uniqueId": "net.raymondhill:ublock-origin",
   "artifactVersion": "1.76.2",
-  "name": "uBlock Origin",
-  "description": "Bundled GeckoView WebExtension for content blocking (unmodified aggregate distribution). Source available at https://github.com/gorhill/uBlock/tree/1.76.2",
-  "website": "https://github.com/gorhill/uBlock/tree/1.76.2",
+  "name": "uBlock Origin (modified)",
+  "description": "Modified copy of uBlock Origin 1.76.2 bundled as a GeckoView WebExtension under GPL-3.0-only. Comes with ABSOLUTELY NO WARRANTY. Modified by Oops Project (2026-12): added js/oops-bridge.js, loaded it in background.html, added geckoViewAddons and nativeMessaging permissions in manifest.json, added a modification notice in about.html, and removed Mozilla signature metadata (META-INF/). Modified source: https://github.com/Gemoed/oops/tree/main/core/browser/src/main/assets/ublock_origin — Upstream source: https://github.com/gorhill/uBlock/tree/1.76.2",
+  "website": "https://github.com/Gemoed/oops/tree/main/core/browser/src/main/assets/ublock_origin",
   "developers": [
     {
-      "name": "Raymond Hill & contributors"
+      "name": "Raymond Hill & contributors (modified by Oops Project)"
     }
   ],
   "licenses": [

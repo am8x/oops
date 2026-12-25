@@ -80,9 +80,6 @@ fun BrowserSurface(
                 callbacks.onUpdateScrollOnlyMode(view, scrollOnlyMode)
             }
             if (selectedTabId != stateHolder.lastAttachedTabId) {
-                if (!hasPaintedFirstFrame) {
-                    callbacks.applyFirstPaintCover(view, coverColor.toArgb())
-                }
                 stateHolder.lastAttachedTabId = selectedTabId
                 callbacks.attachView(view, selectedTabId)
             }

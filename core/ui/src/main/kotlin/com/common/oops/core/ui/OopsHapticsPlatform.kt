@@ -228,6 +228,22 @@ internal object Api36EnvelopeHaptics {
         .build()
 }
 
+private val hapticCacheLock = Any()
+
+@Volatile
+private var cachedHapticHardware: Pair<Vibrator?, VibratorHapticCapabilities>? = null
+
+internal fun resolveCachedHapticHardware(context: Context): Pair<Vibrator?, VibratorHapticCapabilities> {
+    cachedHapticHardware?.let { return it }
+    return synchronized(hapticCacheLock) {
+        cachedHapticHardware?.let { return@synchronized it }
+        val appContext = context.applicationContext ?: context
+        val vibrator = resolveVibrator(appContext)
+        val capabilities = probeHapticCapabilities(vibrator)
+        (vibrator to capabilities).also { cachedHapticHardware = it }
+    }
+}
+
 internal fun resolveVibrator(context: Context): Vibrator? = runCatching {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         context.getSystemService(VibratorManager::class.java)?.defaultVibrator

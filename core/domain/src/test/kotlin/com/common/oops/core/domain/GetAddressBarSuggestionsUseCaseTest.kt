@@ -36,7 +36,7 @@ import kotlin.test.assertTrue
 class GetAddressBarSuggestionsUseCaseTest {
 
     @Test
-    fun `private tabs suppress remote search suggestions, recent searches, and browsing history while keeping bookmarks`() = runTest {
+    fun `suggestions include remote search suggestions, recent searches, browsing history, and bookmarks`() = runTest {
         val recentRepo = TestRecentSearchRepository().apply {
             recordSearch("kotlin coroutines", isPrivate = false, timestampMs = 1_000L)
         }
@@ -60,19 +60,18 @@ class GetAddressBarSuggestionsUseCaseTest {
 
         val result = useCase(
             query = "kot",
-            isPrivate = true,
             userData = UserData(
                 showSearchSuggestions = true,
                 showRecentSearches = true,
                 searchBrowsingHistory = true,
                 searchBookmarks = true,
             ),
-        ).first()
+        ).first { it.searchSuggestions.isNotEmpty() }
 
-        assertEquals(0, remoteCalls)
-        assertTrue(result.recentSearches.isEmpty())
-        assertTrue(result.historyMatches.isEmpty())
-        assertTrue(result.searchSuggestions.isEmpty())
+        assertEquals(1, remoteCalls)
+        assertEquals(listOf("kotlin coroutines"), result.recentSearches.map { it.query })
+        assertEquals(listOf("https://kotlinlang.org/"), result.historyMatches.map { it.entry.url })
+        assertEquals(listOf("kot docs"), result.searchSuggestions.map { it.query })
         assertEquals(listOf("https://kotlinlang.org/docs"), result.bookmarkMatches.map { it.url })
         assertEquals("kot", result.typedInput?.query)
     }
@@ -87,14 +86,12 @@ class GetAddressBarSuggestionsUseCaseTest {
 
         val blankResult = useCase(
             query = "   ",
-            isPrivate = false,
             userData = UserData(),
         ).first()
         assertNull(blankResult.typedInput)
 
         val nonBlankResult = useCase(
             query = "  kotlin  ",
-            isPrivate = false,
             userData = UserData(),
         ).first()
         assertEquals("kotlin", nonBlankResult.typedInput?.query)
@@ -126,14 +123,12 @@ class GetAddressBarSuggestionsUseCaseTest {
 
         val defaultResult = useCase(
             query = "moz",
-            isPrivate = false,
             userData = UserData(),
         ).first()
         assertTrue(defaultResult.historyMatches.isEmpty())
 
         val enabled = useCase(
             query = "moz",
-            isPrivate = false,
             userData = UserData(searchBrowsingHistory = true),
         ).first { it.searchSuggestions.isNotEmpty() }
         assertNotNull(enabled.urlAutocomplete)
@@ -142,7 +137,6 @@ class GetAddressBarSuggestionsUseCaseTest {
 
         val disabled = useCase(
             query = "moz",
-            isPrivate = false,
             userData = UserData(
                 showSearchSuggestions = false,
                 showRecentSearches = false,
@@ -175,23 +169,21 @@ class GetAddressBarSuggestionsUseCaseTest {
             clipboardRepository = clipboardRepo,
         )
 
-        val blankWithClipboard = useCase("", isPrivate = false, userData = UserData())
+        val blankWithClipboard = useCase("", userData = UserData())
             .first { it.clipboardLink != null }
         assertEquals("https://mozilla.org/", blankWithClipboard.clipboardLink?.url)
 
         val blankNoClipboard = useCase(
             "",
-            isPrivate = false,
             userData = UserData(showClipboardSuggestions = false),
         ).first()
         assertNull(blankNoClipboard.clipboardLink)
 
-        val queryWithBookmark = useCase("kot", isPrivate = false, userData = UserData()).first()
+        val queryWithBookmark = useCase("kot", userData = UserData()).first()
         assertEquals(listOf("https://kotlinlang.org/"), queryWithBookmark.bookmarkMatches.map { it.url })
 
         val queryNoBookmark = useCase(
             "kot",
-            isPrivate = false,
             userData = UserData(searchBookmarks = false),
         ).first()
         assertTrue(queryNoBookmark.bookmarkMatches.isEmpty())
@@ -229,7 +221,6 @@ class GetAddressBarSuggestionsUseCaseTest {
 
         val forwardTyped = useCase(
             query = "moz",
-            isPrivate = false,
             userData = UserData(),
             previousQuery = "mo",
         ).first()
@@ -237,7 +228,6 @@ class GetAddressBarSuggestionsUseCaseTest {
 
         val backspaced = useCase(
             query = "mo",
-            isPrivate = false,
             userData = UserData(),
             previousQuery = "moz",
         ).first()
@@ -245,7 +235,6 @@ class GetAddressBarSuggestionsUseCaseTest {
 
         useCase(
             query = "moz",
-            isPrivate = false,
             userData = UserData(searchBrowsingHistory = true),
             previousQuery = "mo",
         ).test {
@@ -258,7 +247,7 @@ class GetAddressBarSuggestionsUseCaseTest {
             cancelAndIgnoreRemainingEvents()
         }
 
-        val blankClipboard = useCase("", isPrivate = false, userData = UserData())
+        val blankClipboard = useCase("", userData = UserData())
             .first { it.clipboardLink != null }
         assertEquals(1, clipboardCalls)
         assertEquals("https://example.org/copied", blankClipboard.clipboardLink?.url)
@@ -290,7 +279,6 @@ class GetAddressBarSuggestionsUseCaseTest {
 
         val result = useCase(
             query = "",
-            isPrivate = false,
             userData = UserData(searchEngineId = SearchEngineId.PERPLEXITY),
         ).first()
 
@@ -317,7 +305,6 @@ class GetAddressBarSuggestionsUseCaseTest {
 
         val blankResult = useCase(
             query = "",
-            isPrivate = false,
             userData = UserData(searchBookmarks = false),
         ).first()
         assertEquals(
@@ -327,9 +314,82 @@ class GetAddressBarSuggestionsUseCaseTest {
 
         val queryResult = useCase(
             query = "kot",
-            isPrivate = false,
             userData = UserData(),
         ).first()
         assertTrue(queryResult.pinnedSites.isEmpty())
+    }
+
+    @Test
+    fun `blank query caps combined recent history and recent searches to 9 split evenly`() = runTest {
+        val recentRepo = TestRecentSearchRepository()
+        repeat(8) { index ->
+            recentRepo.recordSearch("search $index", isPrivate = false, timestampMs = 1_000L + index)
+        }
+        val historyRepo = TestHistoryRepository()
+        repeat(12) { index ->
+            historyRepo.recordVisit("https://site$index.example/", "Site $index", 1_000L + index)
+        }
+        val useCase = GetAddressBarSuggestionsUseCase(
+            recentSearchRepository = recentRepo,
+            historyRepository = historyRepo,
+            domainAutocompleteRepository = DomainAutocompleteRepository(),
+        )
+
+        val bothPopulated = useCase(
+            query = "",
+            userData = UserData(showRecentSearches = true, searchBrowsingHistory = true),
+        ).first()
+        assertEquals(5, bothPopulated.historyMatches.size)
+        assertEquals(4, bothPopulated.recentSearches.size)
+
+        val historyOnly = useCase(
+            query = "",
+            userData = UserData(showRecentSearches = false, searchBrowsingHistory = true),
+        ).first()
+        assertEquals(9, historyOnly.historyMatches.size)
+        assertTrue(historyOnly.recentSearches.isEmpty())
+    }
+
+    @Test
+    fun `typed query applies Firefox AwesomeBar caps and filters exact remote matches`() = runTest {
+        val recentRepo = TestRecentSearchRepository()
+        repeat(5) { index ->
+            recentRepo.recordSearch("kotlin query $index", isPrivate = false, timestampMs = 1_000L + index)
+        }
+        val historyRepo = TestHistoryRepository()
+        repeat(10) { index ->
+            historyRepo.recordVisit("https://kotlin$index.example/", "Kotlin $index", 1_000L + index)
+        }
+        val bookmarkRepo = TestBookmarkRepository()
+        repeat(6) { index ->
+            bookmarkRepo.toggleBookmark("https://kotlin-bm$index.example/", "Kotlin Bookmark $index")
+        }
+        val useCase = GetAddressBarSuggestionsUseCase(
+            recentSearchRepository = recentRepo,
+            historyRepository = historyRepo,
+            bookmarkRepository = bookmarkRepo,
+            domainAutocompleteRepository = DomainAutocompleteRepository(),
+            fetchRemoteSuggestions = { query, _ ->
+                listOf(query, "$query 1", "$query 2", "$query 3", "$query 4")
+            },
+        )
+
+        val result = useCase(
+            query = "kotlin",
+            userData = UserData(
+                showSearchSuggestions = true,
+                showRecentSearches = true,
+                searchBrowsingHistory = true,
+                searchBookmarks = true,
+            ),
+        ).first { it.searchSuggestions.isNotEmpty() }
+
+        assertEquals(3, result.historyMatches.size)
+        assertEquals(2, result.recentSearches.size)
+        assertEquals(6, result.bookmarkMatches.size)
+        assertEquals(
+            listOf("kotlin 1", "kotlin 2", "kotlin 3", "kotlin 4"),
+            result.searchSuggestions.map { it.query },
+        )
     }
 }

@@ -86,8 +86,8 @@ internal fun OnboardingScreen(
         onBackCompleted = { onNavigateBackStep() },
     )
 
-    val pageOffsetProvider: () -> Float = {
-        pagerState.currentPage + pagerState.currentPageOffsetFraction
+    val pageOffsetProvider: () -> Float = remember(pagerState) {
+        { pagerState.currentPage + pagerState.currentPageOffsetFraction }
     }
     val showBottomBar by remember(pagerState) {
         derivedStateOf {

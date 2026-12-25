@@ -43,6 +43,7 @@ import com.common.oops.core.browser.internal.thumbnails.LruTabThumbnailCache
 import com.common.oops.core.browser.internal.thumbnails.TabThumbnailStore
 import com.common.oops.core.model.browser.PersistedTab
 import dagger.Lazy
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.test.TestScope
@@ -372,7 +373,7 @@ class GeckoTabOperationsCoordinatorTest {
                 )
             }
             harness.stateHolder.sessionHolders[privateTabId] = com.common.oops.core.browser.internal.state.GeckoSessionHolder(
-                lastKnownSessionState = savedPrivateState,
+                initialLastKnownSessionState = savedPrivateState,
             )
             harness.stateHolder.lifecycleCoordinator.registerSession(
                 privateTabId,
@@ -581,6 +582,7 @@ class GeckoTabOperationsCoordinatorTest {
                     override fun ensureInstalled(
                         onPortConnected: (AdBlockerNativePort) -> Unit,
                         onPortDisconnected: (AdBlockerNativePort) -> Unit,
+                        onBlockedCount: (url: String, count: Int) -> Unit,
                         onInstallFailed: () -> Unit,
                     ) = Unit
                 },
@@ -617,6 +619,7 @@ class GeckoTabOperationsCoordinatorTest {
             zoomExtensionBridge = zoomBridge,
             privacyCoordinator = privacyCoordinator,
             mainThreadDispatcher = dispatcher,
+            appScope = CoroutineScope(Dispatchers.Unconfined),
         )
         val removedZoomPortIds = mutableListOf<String>()
         val coordinator = GeckoTabOperationsCoordinator(

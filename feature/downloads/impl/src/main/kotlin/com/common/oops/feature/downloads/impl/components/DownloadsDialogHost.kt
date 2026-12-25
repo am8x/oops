@@ -24,6 +24,7 @@ internal fun DownloadsDialogHost(
     sheetRecord: DownloadRecord?,
     deleteDialogIds: Set<String>?,
     renameTarget: DownloadRecord?,
+    deleteFilesOnRemove: Boolean,
     onDismissSheet: () -> Unit,
     onDismissDeleteDialog: () -> Unit,
     onDismissRenameDialog: () -> Unit,
@@ -90,9 +91,9 @@ internal fun DownloadsDialogHost(
         DeleteDownloadsDialog(
             targetCount = ids.size,
             singleFileName = singleName,
-            onConfirmDelete = { deleteFromDevice ->
+            onConfirmDelete = {
                 onDismissDeleteDialog()
-                onConfirmDelete(ids, deleteFromDevice)
+                onConfirmDelete(ids, deleteFilesOnRemove)
             },
             onDismiss = onDismissDeleteDialog,
         )

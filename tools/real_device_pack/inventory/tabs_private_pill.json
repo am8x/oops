@@ -1,0 +1,3396 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "tabs",
+    "private_mode",
+    "bottom_pill"
+  ],
+  "items": [
+    {
+      "id": "TABS-CREATE-001",
+      "area": "tabs",
+      "title": "New tab action creates a tab and updates tab affordance",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-newtab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Search or enter an address"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s03-capture-tabs",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc_contains": "Open tabs"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "TABS-SWITCH-002",
+      "area": "tabs",
+      "title": "Tab switcher opens and allows switching between tabs",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-new-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-switcher",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "TABS-CLOSE-003",
+      "area": "tabs",
+      "title": "Closing a tab shows Tab closed snackbar with Undo",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-new-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-close-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "Close tab"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tab closed"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "TABS-UNDO-004",
+      "area": "tabs",
+      "title": "Undo restores closed tab and dismisses snackbar",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-new-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-close-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "Close tab"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tab closed"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-undo",
+          "action": "tap",
+          "target": {
+            "text": "Undo"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Tab closed"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "TABS-PERSIST-005",
+      "area": "tabs",
+      "title": "Tab state persists across relaunch",
+      "priority": "P2",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-new-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-tabs-persist",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "TABS-REORDER-006",
+      "area": "tabs",
+      "title": "Tab reorder drag gesture in switcher preserves tab",
+      "priority": "P2",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-new-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-drag-tab",
+          "action": "drag",
+          "path": [
+            [
+              300,
+              900
+            ],
+            [
+              700,
+              900
+            ]
+          ],
+          "duration_ms": 600,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "tab reorder drag within tab switcher grid",
+        "bounds": [
+          100,
+          400,
+          984,
+          2100
+        ]
+      }
+    },
+    {
+      "id": "TABS-SEARCH-007",
+      "area": "tabs",
+      "title": "Tab switcher overview and any exposed tab search/history affordance",
+      "priority": "P3",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-new-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-search-tabs",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "App strings advertise no explicit tab-search control; switcher overview captured for drift audit"
+    },
+    {
+      "id": "PRIV-TOGGLE-001",
+      "area": "private_mode",
+      "title": "Private browsing toggle enters private mode with indicator",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-toggle-private",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Private"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-private",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "PRIV-ISOLATION-002",
+      "area": "private_mode",
+      "title": "Private tabs are isolated with counts/selection in switcher",
+      "priority": "P2",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-enter-private",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Private"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-new-private-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-capture-isolation",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Private"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "PRIV-CLOSE-003",
+      "area": "private_mode",
+      "title": "Closing private tab shows Undo/snackbar without leaking tabs",
+      "priority": "P2",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-enter-private",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Private"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-new-private-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-open-tabs-again",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s06-close-private-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "Close tab"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tab closed"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "PRIV-EXIT-004",
+      "area": "private_mode",
+      "title": "Explicit private exit closes private tabs and returns to normal",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-enter-private",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Private"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-exit-private",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-verify-normal",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "PRIV-EXIT-CLEANUP-005",
+      "area": "private_mode",
+      "title": "Private exit cleans private session and returns to normal tabs",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s06-enter-private",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Private"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s07-exit-private",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s08-verify-clean",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "PRIV-SCREENSHOT-BLOCK-006",
+      "area": "private_mode",
+      "title": "Private screenshot blocking ON produces expected blacked-out captures",
+      "priority": "P2",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-toggle-block-shots",
+          "action": "tap",
+          "target": {
+            "text_contains": "Block screenshots in Private Browsing"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Block screenshots in Private Browsing"
+              },
+              "checked": true
+            }
+          ]
+        },
+        {
+          "label": "s06-back-home",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-launch-home",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s08-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s09-enter-private",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Private"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s10-blackout-check",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_black",
+              "max_luminance": 16
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-restore-block-shots",
+          "action": "tap",
+          "target": {
+            "text_contains": "Block screenshots in Private Browsing"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Block screenshots in Private Browsing"
+              },
+              "checked": false
+            }
+          ]
+        }
+      ],
+      "evidence_requirements": [
+        "private_screenshot_blackout"
+      ],
+      "notes": "private_screenshot_blackout expected behavior limitation"
+    },
+    {
+      "id": "PRIV-SCREENSHOT-ALLOW-007",
+      "area": "private_mode",
+      "title": "Private screenshot blocking OFF captures non-blank private screens",
+      "priority": "P2",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-ensure-unblocked",
+          "action": "tap",
+          "target": {
+            "text_contains": "Block screenshots in Private Browsing"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Block screenshots in Private Browsing"
+              },
+              "checked": false
+            }
+          ]
+        },
+        {
+          "label": "s06-back-home",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-launch-home",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s08-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s09-enter-private",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Private"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s10-capture-unblocked",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "PRIV-SWITCHER-008",
+      "area": "private_mode",
+      "title": "Private switcher shows counts/selection and close actions",
+      "priority": "P3",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-enter-private",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Private"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-new-private-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-capture-switcher",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "PILL-PAGE-TAP-001",
+      "area": "bottom_pill",
+      "title": "Tap on page content near bottom pill reaches page zone",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/pill-hit-test",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/pill-hit-test"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#F4511E",
+              "region": [
+                150,
+                700,
+                934,
+                1500
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-content-zone",
+          "action": "tap",
+          "point": [
+            542,
+            1500
+          ],
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/beacon",
+              "query_contains": "page_tap"
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "bottom-pill fixture page coordinate tap zone near pill",
+        "bounds": [
+          100,
+          1500,
+          984,
+          2320
+        ]
+      }
+    },
+    {
+      "id": "PILL-HIT-BOUNDARY-002",
+      "area": "bottom_pill",
+      "title": "Near-pill hit target boundary routes touch to page not pill",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/pill-hit-test",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/pill-hit-test"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#F4511E",
+              "region": [
+                150,
+                700,
+                934,
+                1500
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-near-pill",
+          "action": "tap",
+          "point": [
+            542,
+            2250
+          ],
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/beacon",
+              "query_contains": "zone=near_pill"
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "bottom-pill fixture page coordinate tap zone near pill",
+        "bounds": [
+          100,
+          1500,
+          984,
+          2320
+        ]
+      }
+    },
+    {
+      "id": "PILL-SWIPE-ON-003",
+      "area": "bottom_pill",
+      "title": "Address-bar swipe-to-switch tabs ON switches to adjacent tab",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-first",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-go-first",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ]
+        },
+        {
+          "label": "s05-new-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s06-type-second",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/second",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-go-second",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/second"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ]
+        },
+        {
+          "label": "s08-swipe-left",
+          "action": "swipe",
+          "point": [
+            850,
+            2280
+          ],
+          "direction": "left",
+          "distance": 600,
+          "duration_ms": 300,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 6000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-disable-swipe",
+          "action": "tap",
+          "target": {
+            "text_contains": "Swipe address bar sideways to switch tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Swipe address bar sideways to switch tabs"
+              },
+              "checked": false
+            }
+          ]
+        },
+        {
+          "label": "s06-back-home",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-launch-home",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "allow_coordinate_region": {
+        "reason": "address bar swipe gesture region",
+        "bounds": [
+          80,
+          2200,
+          1000,
+          2380
+        ]
+      }
+    },
+    {
+      "id": "PILL-SWIPE-CONTEXT-004",
+      "area": "bottom_pill",
+      "title": "Swipe-to-switch context prepared with two fixture tabs",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-ensure-swipe-on",
+          "action": "tap",
+          "target": {
+            "text_contains": "Swipe address bar sideways to switch tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Swipe address bar sideways to switch tabs"
+              },
+              "checked": true
+            }
+          ]
+        },
+        {
+          "label": "s06-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s08-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s09-type-first",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s10-go-first",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ]
+        },
+        {
+          "label": "s11-new-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s12-type-second",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/second",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s13-go-second",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/second"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ]
+        },
+        {
+          "label": "s14-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s15-capture-tab-state",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "PILL-SWIPE-OFF-005",
+      "area": "bottom_pill",
+      "title": "Swipe-to-switch tabs OFF leaves active tab unchanged",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-ensure-swipe-off",
+          "action": "tap",
+          "target": {
+            "text_contains": "Swipe address bar sideways to switch tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Swipe address bar sideways to switch tabs"
+              },
+              "checked": false
+            }
+          ]
+        },
+        {
+          "label": "s06-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s08-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s09-type-first",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s10-go-first",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ]
+        },
+        {
+          "label": "s11-new-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s12-type-second",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/second",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s13-go-second",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/second"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ]
+        },
+        {
+          "label": "s14-swipe-left-disabled",
+          "action": "swipe",
+          "point": [
+            850,
+            2280
+          ],
+          "direction": "left",
+          "distance": 600,
+          "duration_ms": 300,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 6000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-enable-swipe",
+          "action": "tap",
+          "target": {
+            "text_contains": "Swipe address bar sideways to switch tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Swipe address bar sideways to switch tabs"
+              },
+              "checked": true
+            }
+          ]
+        },
+        {
+          "label": "s06-back-home",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-launch-home",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "allow_coordinate_region": {
+        "reason": "address bar swipe gesture region",
+        "bounds": [
+          80,
+          2200,
+          1000,
+          2380
+        ]
+      }
+    },
+    {
+      "id": "PILL-SWIPE-SLOW-006",
+      "area": "bottom_pill",
+      "title": "Slow and boundary swipes on bottom bar handled safely",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/second",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/second"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ]
+        },
+        {
+          "label": "s05-slow-swipe-right",
+          "action": "swipe",
+          "point": [
+            250,
+            2280
+          ],
+          "direction": "right",
+          "distance": 600,
+          "duration_ms": 1400,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ],
+          "timeout_ms": 6000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "address bar swipe gesture region",
+        "bounds": [
+          80,
+          2200,
+          1000,
+          2380
+        ]
+      }
+    },
+    {
+      "id": "PILL-UPWARD-SHEET-007",
+      "area": "bottom_pill",
+      "title": "Upward option gesture / sheet opens and Back dismisses safely",
+      "priority": "P2",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-open-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s03-back-dismiss",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "PILL-LINK-INTERACTION-008",
+      "area": "bottom_pill",
+      "title": "Fixture link tap near bottom content navigates without pill interception",
+      "priority": "P1",
+      "source_expectation": "Tabs/private/bottom-pill strings and contracts",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/link-target",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/link-target"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#3949AB",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-fixture-link",
+          "action": "tap",
+          "point": [
+            542,
+            1400
+          ],
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/second"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 10000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "fixture link coordinate region in page content",
+        "bounds": [
+          100,
+          900,
+          984,
+          1800
+        ]
+      }
+    },
+    {
+      "id": "TABS-STACK-TWO-SLOT-024",
+      "area": "tabs",
+      "title": "Stacked preview button renders two fixed slots for zero and one tab",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-load-fixture",
+          "action": "press_key",
+          "key": "tab",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-capture-slots",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Geometry-measured in unit/Robolectric tests; device bundle records frame checkpoints"
+    },
+    {
+      "id": "TABS-PRIVATE-PREVIEW-ISOLATION-025",
+      "area": "private_mode",
+      "title": "Private previews remain isolated from normal chrome",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-open-private-search",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        },
+        {
+          "label": "s03-capture-private",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    }
+  ]
+}

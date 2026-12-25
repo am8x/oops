@@ -14,72 +14,16 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="432dp"
-    android:height="432dp"
-    android:viewportWidth="512"
-    android:viewportHeight="512">
-
-    <!-- Settled resting frame of vd_splash_oops (100% pure v1.18 Option A 3D pillowy gooey) -->
-    <group android:translateY="10">
-        <path
-            android:fillAlpha="0.14"
-            android:fillColor="#FF1E5AA8"
-            android:fillType="nonZero"
-            android:pathData="M203.81,176.56C224.914,177.674 243.842,187.027 257.42,201.425C265.994,210.515 274.755,215.952 283.232,215.954C289.947,215.954 296.696,212.42 306.249,206.819C314.701,201.864 324.544,199.024 335.017,199.023C366.483,199.023 391.996,224.526 392,255.994C392,287.463 366.486,312.977 335.017,312.977C324.544,312.975 314.701,310.136 306.249,305.181C296.696,299.58 289.947,296.045 283.232,296.045C274.754,296.048 265.994,301.494 257.42,310.585C243.842,324.984 224.913,334.325 203.81,335.439L199.56,335.555C157,335.555 122.239,302.138 120.104,260.106L120,256.006C120,212.067 155.622,176.445 199.56,176.445L203.81,176.56Z"
-            android:strokeAlpha="0.14"
-            android:strokeColor="#FF1E5AA8"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:strokeWidth="22" />
-    </group>
-    <group android:translateY="3">
-        <path
-            android:fillAlpha="0.14"
-            android:fillColor="#FF1E5AA8"
-            android:fillType="nonZero"
-            android:pathData="M203.81,176.56C224.914,177.674 243.842,187.027 257.42,201.425C265.994,210.515 274.755,215.952 283.232,215.954C289.947,215.954 296.696,212.42 306.249,206.819C314.701,201.864 324.544,199.024 335.017,199.023C366.483,199.023 391.996,224.526 392,255.994C392,287.463 366.486,312.977 335.017,312.977C324.544,312.975 314.701,310.136 306.249,305.181C296.696,299.58 289.947,296.045 283.232,296.045C274.754,296.048 265.994,301.494 257.42,310.585C243.842,324.984 224.913,334.325 203.81,335.439L199.56,335.555C157,335.555 122.239,302.138 120.104,260.106L120,256.006C120,212.067 155.622,176.445 199.56,176.445L203.81,176.56Z"
-            android:strokeAlpha="0.14"
-            android:strokeColor="#FF1E5AA8"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:strokeWidth="10" />
-    </group>
-
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:fillType="nonZero"
-        android:pathData="M203.81,176.56C224.914,177.674 243.842,187.027 257.42,201.425C265.994,210.515 274.755,215.952 283.232,215.954C289.947,215.954 296.696,212.42 306.249,206.819C314.701,201.864 324.544,199.024 335.017,199.023C366.483,199.023 391.996,224.526 392,255.994C392,287.463 366.486,312.977 335.017,312.977C324.544,312.975 314.701,310.136 306.249,305.181C296.696,299.58 289.947,296.045 283.232,296.045C274.754,296.048 265.994,301.494 257.42,310.585C243.842,324.984 224.913,334.325 203.81,335.439L199.56,335.555C157,335.555 122.239,302.138 120.104,260.106L120,256.006C120,212.067 155.622,176.445 199.56,176.445L203.81,176.56Z" />
-
-    <group>
-        <clip-path android:pathData="M203.81,176.56C224.914,177.674 243.842,187.027 257.42,201.425C265.994,210.515 274.755,215.952 283.232,215.954C289.947,215.954 296.696,212.42 306.249,206.819C314.701,201.864 324.544,199.024 335.017,199.023C366.483,199.023 391.996,224.526 392,255.994C392,287.463 366.486,312.977 335.017,312.977C324.544,312.975 314.701,310.136 306.249,305.181C296.696,299.58 289.947,296.045 283.232,296.045C274.754,296.048 265.994,301.494 257.42,310.585C243.842,324.984 224.913,334.325 203.81,335.439L199.56,335.555C157,335.555 122.239,302.138 120.104,260.106L120,256.006C120,212.067 155.622,176.445 199.56,176.445L203.81,176.56Z" />
-
-        <group android:translateY="-10">
-            <path
-                android:pathData="M203.81,176.56C224.914,177.674 243.842,187.027 257.42,201.425C265.994,210.515 274.755,215.952 283.232,215.954C289.947,215.954 296.696,212.42 306.249,206.819C314.701,201.864 324.544,199.024 335.017,199.023C366.483,199.023 391.996,224.526 392,255.994C392,287.463 366.486,312.977 335.017,312.977C324.544,312.975 314.701,310.136 306.249,305.181C296.696,299.58 289.947,296.045 283.232,296.045C274.754,296.048 265.994,301.494 257.42,310.585C243.842,324.984 224.913,334.325 203.81,335.439L199.56,335.555C157,335.555 122.239,302.138 120.104,260.106L120,256.006C120,212.067 155.622,176.445 199.56,176.445L203.81,176.56Z"
-                android:strokeAlpha="0.38"
-                android:strokeColor="#FF7EBDFB"
-                android:strokeLineCap="round"
-                android:strokeLineJoin="round"
-                android:strokeWidth="28" />
-        </group>
-
-        <group android:translateY="-12">
-            <path
-                android:pathData="M203.81,176.56C224.914,177.674 243.842,187.027 257.42,201.425C265.994,210.515 274.755,215.952 283.232,215.954C289.947,215.954 296.696,212.42 306.249,206.819C314.701,201.864 324.544,199.024 335.017,199.023C366.483,199.023 391.996,224.526 392,255.994C392,287.463 366.486,312.977 335.017,312.977C324.544,312.975 314.701,310.136 306.249,305.181C296.696,299.58 289.947,296.045 283.232,296.045C274.754,296.048 265.994,301.494 257.42,310.585C243.842,324.984 224.913,334.325 203.81,335.439L199.56,335.555C157,335.555 122.239,302.138 120.104,260.106L120,256.006C120,212.067 155.622,176.445 199.56,176.445L203.81,176.56Z"
-                android:strokeAlpha="0.28"
-                android:strokeColor="#FF4F95E8"
-                android:strokeLineCap="round"
-                android:strokeLineJoin="round"
-                android:strokeWidth="15" />
-        </group>
-
-        <path
-            android:pathData="M203.81,176.56C224.914,177.674 243.842,187.027 257.42,201.425C265.994,210.515 274.755,215.952 283.232,215.954C289.947,215.954 296.696,212.42 306.249,206.819C314.701,201.864 324.544,199.024 335.017,199.023C366.483,199.023 391.996,224.526 392,255.994C392,287.463 366.486,312.977 335.017,312.977C324.544,312.975 314.701,310.136 306.249,305.181C296.696,299.58 289.947,296.045 283.232,296.045C274.754,296.048 265.994,301.494 257.42,310.585C243.842,324.984 224.913,334.325 203.81,335.439L199.56,335.555C157,335.555 122.239,302.138 120.104,260.106L120,256.006C120,212.067 155.622,176.445 199.56,176.445L203.81,176.56Z"
-            android:strokeAlpha="0.88"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:strokeWidth="2.4" />
-    </group>
-</vector>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/vd_splash_oops">
+    <target android:name="splash_root" android:animation="@animator/splash_sk02_root_enter" />
+    <target android:name="shadow_main_group" android:animation="@animator/splash_sk02_shadow_main" />
+    <target android:name="shadow_contact_group" android:animation="@animator/splash_sk02_shadow_contact" />
+    <target android:name="sparkle_group" android:animation="@animator/splash_sk02_sparkle_pop" />
+    <target android:name="arc_bloom_rose" android:animation="@animator/splash_sk02_bloom_fade" />
+    <target android:name="arc_bloom_ice" android:animation="@animator/splash_sk02_bloom_fade_delayed" />
+    <target android:name="arc_pearl_halo" android:animation="@animator/splash_sk02_bloom_fade" />
+    <target android:name="spark_bloom_rose" android:animation="@animator/splash_sk02_bloom_fade" />
+    <target android:name="spark_bloom_ice" android:animation="@animator/splash_sk02_bloom_fade_delayed" />
+    <target android:name="spark_pearl_halo" android:animation="@animator/splash_sk02_bloom_fade" />
+</animated-vector>

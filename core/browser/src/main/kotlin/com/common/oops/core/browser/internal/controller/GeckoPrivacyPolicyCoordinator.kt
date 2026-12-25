@@ -57,6 +57,7 @@ internal class GeckoPrivacyPolicyCoordinator(
     private val adBlockerBridge: GeckoAdBlockerExtensionBridge = GeckoAdBlockerExtensionBridge(
         runtime = runtime,
         mainThreadDispatcher = mainThreadDispatcher,
+        onBlockedCount = siteSecurityController::onUblockBlockedCount,
     ),
     private val forceDarkBridge: GeckoForceDarkExtensionBridge = GeckoForceDarkExtensionBridge(
         runtime = runtime,

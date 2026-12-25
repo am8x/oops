@@ -43,7 +43,7 @@ class ClearBrowsingDataDialogTest {
     private val context = RuntimeEnvironment.getApplication()
 
     @Test
-    fun dialog_listsExactlySelectedCategoriesCountsAndOmitsUncheckedNames() {
+    fun dialog_showsPromptOnlyAndOmitsCategoryCounts() {
         composeTestRule.setContent {
             OopsTheme {
                 ClearBrowsingDataDialog(
@@ -68,8 +68,11 @@ class ClearBrowsingDataDialogTest {
         val cookiesLabel = context.getString(R.string.feature_settings_impl_clear_cookies)
         val permissionsLabel = context.getString(R.string.feature_settings_impl_clear_site_permissions)
 
-        composeTestRule.onNodeWithText("$historyLabel · 12 addresses").assertIsDisplayed()
-        composeTestRule.onNodeWithText(cacheLabel, substring = true).assertIsDisplayed()
+        composeTestRule.onNodeWithText(
+            context.getString(R.string.feature_settings_impl_clear_dialog_summary_header),
+        ).assertIsDisplayed()
+        composeTestRule.onNodeWithText(historyLabel, substring = true).assertDoesNotExist()
+        composeTestRule.onNodeWithText(cacheLabel, substring = true).assertDoesNotExist()
         composeTestRule.onNodeWithText(openTabsLabel, substring = true).assertDoesNotExist()
         composeTestRule.onNodeWithText(cookiesLabel, substring = true).assertDoesNotExist()
         composeTestRule.onNodeWithText(permissionsLabel, substring = true).assertDoesNotExist()

@@ -128,148 +128,189 @@ private fun threeStopPalette(
 )
 
 private val StepPalettes = listOf(
-    // Step 1: Welcome (pastel lavender -> ice blue -> blush pink + balanced sky/rose/blush blooms)
-    threeStopPalette(
-        top = OnboardingTokens.PastelLavender,
-        middle = OnboardingTokens.PastelIceBlue,
-        bottom = OnboardingTokens.PastelBlushPink,
-        midStop = 0.52f,
-        gradientTransformA = 0.85f,
-        gradientTransformB = 0.52f,
-        gradientTransformTx = 0.05f,
+    // Step 1: Welcome (Twilight Lavender monochromatic: #5C428F -> #CDB4DB + sculpted lavender light folds)
+    StepBackdropPalette(
+        stop0 = OnboardingTokens.WelcomeTwilightBase,
+        stop1 = lerp(OnboardingTokens.WelcomeTwilightBase, OnboardingTokens.PastelLavender, 0.25f),
+        stop2 = lerp(OnboardingTokens.WelcomeTwilightBase, OnboardingTokens.PastelLavender, 0.52f),
+        stop3 = lerp(OnboardingTokens.WelcomeTwilightBase, OnboardingTokens.PastelLavender, 0.68f),
+        stop4 = OnboardingTokens.PastelLavender,
+        stop2Pos = 0.52f,
+        gradientTransformA = 0.58f,
+        gradientTransformB = 0.81f,
+        gradientTransformTx = 0.10f,
         radialGlows = listOf(
             RadialGlowSpec(
-                centerXFraction = 0.20f,
-                centerYFraction = 0.28f,
-                radiusMinDimFraction = 0.42f,
-                color = OnboardingTokens.PastelSkyBlue,
-                peakAlpha = 0.55f,
+                centerXFraction = 0.179f,
+                centerYFraction = 0.118f,
+                radiusMinDimFraction = 0.718f,
+                color = OnboardingTokens.WelcomeTwilightShadowTopLeft,
+                peakAlpha = 0.86f,
             ),
             RadialGlowSpec(
-                centerXFraction = 0.85f,
-                centerYFraction = 0.46f,
-                radiusMinDimFraction = 0.42f,
-                color = OnboardingTokens.PastelRosePink,
-                peakAlpha = 0.48f,
+                centerXFraction = 1.231f,
+                centerYFraction = 0.509f,
+                radiusMinDimFraction = 0.897f,
+                color = OnboardingTokens.WelcomeTwilightShadowRight,
+                peakAlpha = 0.78f,
             ),
             RadialGlowSpec(
-                centerXFraction = 0.30f,
-                centerYFraction = 1.00f,
-                radiusMinDimFraction = 0.58f,
-                color = OnboardingTokens.PastelSkyBlue,
-                peakAlpha = 0.62f,
+                centerXFraction = 0.360f,
+                centerYFraction = 0.440f,
+                radiusMinDimFraction = 0.780f,
+                color = OnboardingTokens.PastelLavender,
+                peakAlpha = 0.68f,
             ),
             RadialGlowSpec(
-                centerXFraction = 0.50f,
-                centerYFraction = 0.17f,
-                radiusMinDimFraction = 0.44f,
-                color = OnboardingTokens.PastelSurfaceBase,
-                peakAlpha = 0.34f,
+                centerXFraction = 0.380f,
+                centerYFraction = 0.580f,
+                radiusMinDimFraction = 0.580f,
+                color = OnboardingTokens.WelcomeTwilightSkylightCore,
+                peakAlpha = 0.36f,
             ),
             RadialGlowSpec(
-                centerXFraction = 0.74f,
-                centerYFraction = 0.98f,
-                radiusMinDimFraction = 0.46f,
-                color = OnboardingTokens.PastelBlushPink,
-                peakAlpha = 0.58f,
+                centerXFraction = 0.385f,
+                centerYFraction = 0.818f,
+                radiusMinDimFraction = 0.692f,
+                color = OnboardingTokens.PastelLavender,
+                peakAlpha = 0.86f,
+            ),
+            RadialGlowSpec(
+                centerXFraction = 1.128f,
+                centerYFraction = 0.948f,
+                radiusMinDimFraction = 0.667f,
+                color = OnboardingTokens.WelcomeTwilightShadowBottomRight,
+                peakAlpha = 0.72f,
+            ),
+            RadialGlowSpec(
+                centerXFraction = 0.500f,
+                centerYFraction = 0.464f,
+                radiusMinDimFraction = 0.462f,
+                color = OnboardingTokens.WelcomeTwilightCenterLift,
+                peakAlpha = 0.32f,
             ),
         ),
         frostAlpha = 0f,
         bottomScrimColor = OnboardingTokens.BackdropDepthWelcome,
-        bottomScrimAlpha = 0.18f,
-        bottomScrimTopFraction = 0.48f,
+        bottomScrimAlpha = 0.16f,
+        bottomScrimTopFraction = 0.50f,
         grainStrength = 0.78f,
     ),
-    // Step 2: Built to get out of your way (pastel lavender -> rose -> blush + sky blooms)
-    threeStopPalette(
-        top = OnboardingTokens.PastelLavender,
-        middle = OnboardingTokens.PastelRosePink,
-        bottom = OnboardingTokens.PastelBlushPink,
-        midStop = 0.52f,
-        gradientTransformA = 0.85f,
-        gradientTransformB = 0.52f,
-        gradientTransformTx = 0.05f,
-        radialGlows = listOf(
-            RadialGlowSpec(
-                centerXFraction = 0.78f,
-                centerYFraction = 0.32f,
-                radiusMinDimFraction = 0.40f,
-                color = OnboardingTokens.PastelIceBlue,
-                peakAlpha = 0.52f,
-            ),
-            RadialGlowSpec(
-                centerXFraction = 0.26f,
-                centerYFraction = 0.74f,
-                radiusMinDimFraction = 0.42f,
-                color = OnboardingTokens.PastelSkyBlue,
-                peakAlpha = 0.46f,
-            ),
-        ),
-        bottomScrimColor = OnboardingTokens.BackdropDepthHighlights,
-        bottomScrimAlpha = 0.44f,
-        bottomScrimTopFraction = 0.32f,
-        frostAlpha = 0f,
-        grainStrength = 0.78f,
-    ),
-    // Step 3: Block Ads (pastel sky -> ice -> lavender + lavender/blush blooms)
-    threeStopPalette(
-        top = OnboardingTokens.PastelSkyBlue,
-        middle = OnboardingTokens.PastelIceBlue,
-        bottom = OnboardingTokens.PastelLavender,
-        midStop = 0.52f,
-        gradientTransformA = 0.85f,
-        gradientTransformB = 0.52f,
-        gradientTransformTx = 0.05f,
-        radialGlows = listOf(
-            RadialGlowSpec(
-                centerXFraction = 0.82f,
-                centerYFraction = 0.32f,
-                radiusMinDimFraction = 0.42f,
-                color = OnboardingTokens.PastelLavender,
-                peakAlpha = 0.55f,
-            ),
-            RadialGlowSpec(
-                centerXFraction = 0.20f,
-                centerYFraction = 0.74f,
-                radiusMinDimFraction = 0.40f,
-                color = OnboardingTokens.PastelBlushPink,
-                peakAlpha = 0.44f,
-            ),
-        ),
-        bottomScrimColor = OnboardingTokens.BackdropDepthBlockAds,
-        bottomScrimAlpha = 0.48f,
-        bottomScrimTopFraction = 0.30f,
-        frostAlpha = 0f,
-        grainStrength = 0.78f,
-    ),
-    // Step 4: Set Default (sky -> softened lavender -> softened blush -> crisp white + top blooms)
+    // Step 2: Built to get out of your way (Warm Blush -> Rose -> Lavender-Rose + backlit card halo)
     StepBackdropPalette(
-        stop0 = OnboardingTokens.PastelSkyBlue,
-        stop1 = lerp(OnboardingTokens.PastelLavender, Color.White, 0.28f),
-        stop2 = lerp(OnboardingTokens.PastelBlushPink, Color.White, 0.45f),
-        stop3 = OnboardingTokens.PastelSurfaceBase,
-        stop4 = Color.White,
-        stop2Pos = 0.45f,
-        gradientTransformA = 0.15f,
-        gradientTransformB = 0.98f,
+        stop0 = Color(0xFFFFD6E6),
+        stop1 = OnboardingTokens.PastelBlushPink,
+        stop2 = lerp(OnboardingTokens.PastelBlushPink, OnboardingTokens.PastelRosePink, 0.65f),
+        stop3 = OnboardingTokens.PastelRosePink,
+        stop4 = Color(0xFFD4BBE2),
+        stop2Pos = 0.52f,
+        gradientTransformA = 0.08f,
+        gradientTransformB = 0.99f,
         gradientTransformTx = 0f,
         radialGlows = listOf(
             RadialGlowSpec(
-                centerXFraction = 0.18f,
-                centerYFraction = 0.12f,
-                radiusMinDimFraction = 0.36f,
-                color = OnboardingTokens.PastelSkyBlue,
+                centerXFraction = 0.846f,
+                centerYFraction = 0.166f,
+                radiusMinDimFraction = 0.564f,
+                color = Color(0xFFFFE4EE),
                 peakAlpha = 0.62f,
             ),
             RadialGlowSpec(
-                centerXFraction = 0.86f,
-                centerYFraction = 0.14f,
-                radiusMinDimFraction = 0.38f,
-                color = OnboardingTokens.PastelRosePink,
-                peakAlpha = 0.60f,
+                centerXFraction = 0.256f,
+                centerYFraction = 0.877f,
+                radiusMinDimFraction = 0.564f,
+                color = OnboardingTokens.PastelLavender,
+                peakAlpha = 0.50f,
+            ),
+            RadialGlowSpec(
+                centerXFraction = 0.50f,
+                centerYFraction = 0.509f,
+                radiusMinDimFraction = 0.538f,
+                color = Color(0xFFFFF5F8),
+                peakAlpha = 0.48f,
             ),
         ),
-        bottomScrimColor = OnboardingTokens.PastelSkyBlue,
+        bottomScrimColor = OnboardingTokens.BackdropDepthHighlights,
+        bottomScrimAlpha = 0.22f,
+        bottomScrimTopFraction = 0.40f,
+        frostAlpha = 0f,
+        grainStrength = 0.78f,
+    ),
+    // Step 3: Block Ads (Cool Ice -> Sky -> Periwinkle-Lavender + backlit card halo)
+    StepBackdropPalette(
+        stop0 = Color(0xFFCCE7FF),
+        stop1 = OnboardingTokens.PastelIceBlue,
+        stop2 = lerp(OnboardingTokens.PastelIceBlue, OnboardingTokens.PastelSkyBlue, 0.65f),
+        stop3 = OnboardingTokens.PastelSkyBlue,
+        stop4 = Color(0xFFC5BCE3),
+        stop2Pos = 0.52f,
+        gradientTransformA = 0.08f,
+        gradientTransformB = 0.99f,
+        gradientTransformTx = 0f,
+        radialGlows = listOf(
+            RadialGlowSpec(
+                centerXFraction = 0.282f,
+                centerYFraction = 0.178f,
+                radiusMinDimFraction = 0.564f,
+                color = Color(0xFFDDF0FF),
+                peakAlpha = 0.62f,
+            ),
+            RadialGlowSpec(
+                centerXFraction = 0.872f,
+                centerYFraction = 0.877f,
+                radiusMinDimFraction = 0.564f,
+                color = OnboardingTokens.PastelLavender,
+                peakAlpha = 0.46f,
+            ),
+            RadialGlowSpec(
+                centerXFraction = 0.50f,
+                centerYFraction = 0.509f,
+                radiusMinDimFraction = 0.538f,
+                color = Color(0xFFF2F9FF),
+                peakAlpha = 0.48f,
+            ),
+        ),
+        bottomScrimColor = OnboardingTokens.BackdropDepthBlockAds,
+        bottomScrimAlpha = 0.24f,
+        bottomScrimTopFraction = 0.40f,
+        frostAlpha = 0f,
+        grainStrength = 0.78f,
+    ),
+    // Step 4: Set Default (The Reunion: Lavender -> Pearl Mist + Rose/Sky top blooms + backlit icon halo)
+    StepBackdropPalette(
+        stop0 = OnboardingTokens.PastelLavender,
+        stop1 = Color(0xFFDECBE9),
+        stop2 = Color(0xFFE8DCF0),
+        stop3 = Color(0xFFEFE6F5),
+        stop4 = Color(0xFFF5F7FC),
+        stop2Pos = 0.48f,
+        gradientTransformA = 0.08f,
+        gradientTransformB = 0.99f,
+        gradientTransformTx = 0f,
+        radialGlows = listOf(
+            RadialGlowSpec(
+                centerXFraction = 0.282f,
+                centerYFraction = 0.178f,
+                radiusMinDimFraction = 0.538f,
+                color = OnboardingTokens.PastelRosePink,
+                peakAlpha = 0.68f,
+            ),
+            RadialGlowSpec(
+                centerXFraction = 0.821f,
+                centerYFraction = 0.201f,
+                radiusMinDimFraction = 0.538f,
+                color = OnboardingTokens.PastelSkyBlue,
+                peakAlpha = 0.68f,
+            ),
+            RadialGlowSpec(
+                centerXFraction = 0.50f,
+                centerYFraction = 0.403f,
+                radiusMinDimFraction = 0.538f,
+                color = OnboardingTokens.PastelSurfaceBase,
+                peakAlpha = 0.52f,
+            ),
+        ),
+        bottomScrimColor = OnboardingTokens.BackdropDepthSetDefault,
         bottomScrimAlpha = 0f,
         bottomScrimTopFraction = 0.50f,
         frostAlpha = 0.04f,
@@ -399,11 +440,12 @@ private fun createStepScrimBrush(
     )
 }
 
-private val SplashHarmonizedSky = Color(0xFF87C4FF)
-private val SplashHarmonizedBottom = lerp(OnboardingTokens.PastelSkyBlue, OnboardingTokens.PastelBlushPink, 0.22f)
+private val SplashHarmonizedTwilight = Color(0xFF6B50A0)
+private val SplashHarmonizedMid = lerp(OnboardingTokens.WelcomeTwilightBase, OnboardingTokens.PastelLavender, 0.45f)
+private val SplashHarmonizedBottom = lerp(OnboardingTokens.WelcomeTwilightBase, OnboardingTokens.PastelLavender, 0.82f)
 private val SplashPalette = threeStopPalette(
-    top = SplashHarmonizedSky,
-    middle = OnboardingTokens.PastelSkyBlue,
+    top = SplashHarmonizedTwilight,
+    middle = SplashHarmonizedMid,
     bottom = SplashHarmonizedBottom,
     midStop = 0.52f,
     gradientTransformA = StepPalettes[0].gradientTransformA,
@@ -560,17 +602,17 @@ internal fun OnboardingBackdrop(
                         for (index in glows.indices) {
                             val glow = glows[index]
                             if (baseIndex == 0) {
-                                val isRightPinkSweep = index == 1 || index == 4
-                                val sweepOffsetX = if (isRightPinkSweep) 0.10f * (1f - intro) * size.width else 0f
-                                val sweepOffsetY = if (isRightPinkSweep) {
-                                    0.24f * (1f - intro) * size.height
+                                val isSkylightBeam = index == 2 || index == 3 || index == 4
+                                val sweepOffsetX = if (isSkylightBeam) 0.08f * (1f - intro) * size.width else 0f
+                                val sweepOffsetY = if (isSkylightBeam) {
+                                    0.18f * (1f - intro) * size.height
                                 } else {
-                                    0.06f * (1f - intro) * size.height
+                                    0.05f * (1f - intro) * size.height
                                 }
-                                val introAlphaScale = if (isRightPinkSweep) {
-                                    0.24f + 0.76f * intro
+                                val introAlphaScale = if (isSkylightBeam) {
+                                    0.28f + 0.72f * intro
                                 } else {
-                                    0.16f + 0.84f * intro
+                                    0.20f + 0.80f * intro
                                 }
                                 drawCachedGlow(
                                     glow = glow,

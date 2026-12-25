@@ -43,6 +43,7 @@ import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -109,33 +110,35 @@ internal fun horizontalSegmentedShapes(
     count: Int,
 ): ListItemShapes {
     val defaultShapes = ListItemDefaults.shapes()
-    val outerRadius = 18.dp
-    val innerRadius = 6.dp
-    val baseShape = when {
-        count <= 1 -> RoundedCornerShape(outerRadius)
+    return remember(defaultShapes, index, count) {
+        val outerRadius = 18.dp
+        val innerRadius = 6.dp
+        val baseShape = when {
+            count <= 1 -> RoundedCornerShape(outerRadius)
 
-        index == 0 -> RoundedCornerShape(
-            topStart = outerRadius,
-            bottomStart = outerRadius,
-            topEnd = innerRadius,
-            bottomEnd = innerRadius,
+            index == 0 -> RoundedCornerShape(
+                topStart = outerRadius,
+                bottomStart = outerRadius,
+                topEnd = innerRadius,
+                bottomEnd = innerRadius,
+            )
+
+            index == count - 1 -> RoundedCornerShape(
+                topStart = innerRadius,
+                bottomStart = innerRadius,
+                topEnd = outerRadius,
+                bottomEnd = outerRadius,
+            )
+
+            else -> RoundedCornerShape(innerRadius)
+        }
+        val activeShape = RoundedCornerShape(14.dp)
+        defaultShapes.copy(
+            shape = baseShape,
+            selectedShape = activeShape,
+            pressedShape = activeShape,
         )
-
-        index == count - 1 -> RoundedCornerShape(
-            topStart = innerRadius,
-            bottomStart = innerRadius,
-            topEnd = outerRadius,
-            bottomEnd = outerRadius,
-        )
-
-        else -> RoundedCornerShape(innerRadius)
     }
-    val activeShape = RoundedCornerShape(14.dp)
-    return defaultShapes.copy(
-        shape = baseShape,
-        selectedShape = activeShape,
-        pressedShape = activeShape,
-    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)

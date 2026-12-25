@@ -20,6 +20,7 @@ import androidx.compose.material3.ShapeDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
+import com.common.oops.core.designsystem.theme.CandyLandSkyColors
 
 /**
  * Centralized design tokens for the 4-screen onboarding flow: shared 5-color pastel palette,
@@ -27,19 +28,19 @@ import androidx.compose.ui.unit.dp
  */
 internal object OnboardingTokens {
     // Shared onboarding pastel palette: ["#CDB4DB", "#FFC8DD", "#FFAFCC", "#BDE0FE", "#A2D2FF"]
-    val PastelLavender = Color(0xFFCDB4DB)
-    val PastelBlushPink = Color(0xFFFFC8DD)
-    val PastelRosePink = Color(0xFFFFAFCC)
-    val PastelIceBlue = Color(0xFFBDE0FE)
-    val PastelSkyBlue = Color(0xFFA2D2FF)
-    val PastelSurfaceBase = Color(0xFFFCFEFF)
+    val PastelLavender = CandyLandSkyColors.PastelLavender
+    val PastelBlushPink = CandyLandSkyColors.PastelBlushPink
+    val PastelRosePink = CandyLandSkyColors.PastelRosePink
+    val PastelIceBlue = CandyLandSkyColors.PastelIceBlue
+    val PastelSkyBlue = CandyLandSkyColors.PastelSkyBlue
+    val PastelSurfaceBase = CandyLandSkyColors.PastelSurfaceBase
 
     // Primary interactive accent & high-contrast inks
     val ActionCobalt = Color(0xFF0C4BF2)
-    val InkOceanNavy = Color(0xFF094366)
-    val InkDeepPlum = Color(0xFF3E1839)
-    val InkTwilightIndigo = Color(0xFF192859)
-    val InkSlateBlue = Color(0xFF2C4969)
+    val InkOceanNavy = CandyLandSkyColors.InkOceanNavy
+    val InkDeepPlum = CandyLandSkyColors.InkDeepPlum
+    val InkTwilightIndigo = CandyLandSkyColors.InkTwilightIndigo
+    val InkSlateBlue = CandyLandSkyColors.InkSlateBlue
     val InkCardPrimary = Color(0xFF161336)
     val InkCardSecondary = Color(0xFF5D505A)
     val InkToggleCard = Color(0xFF121622)
@@ -60,12 +61,12 @@ internal object OnboardingTokens {
     val BackdropDepthWelcome = lerp(PastelLavender, InkTwilightIndigo, 0.30f)
     val BackdropDepthHighlights = lerp(PastelRosePink, InkDeepPlum, 0.36f)
     val BackdropDepthBlockAds = lerp(PastelSkyBlue, InkOceanNavy, 0.42f)
-    val BackdropDepthSetDefault = lerp(PastelRosePink, InkDeepPlum, 0.28f)
+    val BackdropDepthSetDefault = lerp(PastelLavender, InkTwilightIndigo, 0.28f)
 
     val BottomBarContainerColors = listOf(
-        lerp(PastelSurfaceBase, PastelLavender, 0.34f), // Step 2 (HIGHLIGHTS): Soft pearl-lavender
+        lerp(PastelSurfaceBase, PastelBlushPink, 0.36f), // Step 2 (HIGHLIGHTS): Soft pearl-blush
         lerp(PastelSurfaceBase, PastelSkyBlue, 0.34f), // Step 3 (BLOCK_ADS): Airy sky-blue
-        lerp(PastelSurfaceBase, PastelRosePink, 0.34f), // Step 4 (SET_DEFAULT): Soft blush-rose over crisp white fade
+        lerp(PastelSurfaceBase, PastelLavender, 0.36f), // Step 4 (SET_DEFAULT): Soft pearl-lavender
     )
 
     val StepIndicatorColors = listOf(
@@ -74,13 +75,19 @@ internal object OnboardingTokens {
         ActionCobalt, // Step 4 (SET_DEFAULT)
     )
 
-    // Step 1: Welcome
-    val WelcomeEmblemTopOffset = 48.dp
-    val WelcomeEmblemSize = 88.dp
-    val WelcomeButtonBottomPadding = 36.dp
+    // Step 1: Welcome (Twilight Lavender monochromatic hero)
+    val WelcomeTwilightBase = Color(0xFF5C428F)
+    val WelcomeTwilightShadowTopLeft = Color(0xFF462F75)
+    val WelcomeTwilightShadowRight = Color(0xFF4E367E)
+    val WelcomeTwilightShadowBottomRight = Color(0xFF523A85)
+    val WelcomeTwilightSkylightCore = Color(0xFFE3D3F0)
+    val WelcomeTwilightCenterLift = Color(0xFF9E82C8)
+    val WelcomeHeadlineShadow = Color(0xFF3A2566)
+    val WelcomeHeadlineToButtonGap = 28.dp
     val WelcomeCompactSpacing = 24.dp
-    val WelcomeButtonContainer = PastelSurfaceBase
-    val WelcomeButtonBorder = lerp(PastelSurfaceBase, PastelSkyBlue, 0.45f)
+    val WelcomeButtonContainer = Color(0xFFEFE7F7)
+    val WelcomeButtonContent = Color(0xFF4B337D)
+    val WelcomeButtonBorder = Color.White.copy(alpha = 0.90f)
 
     // Step 2: Highlights
     val HighlightsHeadlineGap = 36.dp

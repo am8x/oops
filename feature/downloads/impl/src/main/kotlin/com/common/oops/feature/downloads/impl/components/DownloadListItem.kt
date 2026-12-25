@@ -17,7 +17,7 @@ package com.common.oops.feature.downloads.impl.components
 
 import android.content.Context
 import androidx.annotation.DrawableRes
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -36,6 +36,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -44,7 +45,6 @@ import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -57,7 +57,7 @@ import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asComposePath
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -111,6 +111,9 @@ internal fun DownloadListItem(
     onResume: () -> Unit = {},
     onCancel: () -> Unit = {},
     modifier: Modifier = Modifier,
+    segmentedShapes: ListItemShapes = ListItemDefaults.segmentedShapes(index = index, count = count),
+    closePainter: Painter? = null,
+    moreVertPainter: Painter? = null,
 ) {
     val isLiveTransfer = record.status == DownloadStatus.DOWNLOADING ||
         record.status == DownloadStatus.QUEUED
@@ -136,7 +139,6 @@ internal fun DownloadListItem(
         null
     }
 
-    val segmentedShapes = ListItemDefaults.segmentedShapes(index = index, count = count)
     val itemShape = if (isSelected) segmentedShapes.selectedShape else segmentedShapes.shape
     val colorScheme = MaterialTheme.colorScheme
     val unselectedContainerColor = colorScheme.surfaceContainerHigh
@@ -148,9 +150,10 @@ internal fun DownloadListItem(
         colorScheme.onSurfaceVariant
     }
     val resolvedLongClickLabel = longClickLabel ?: stringResource(R.string.feature_downloads_impl_select_item_hint)
-    val rowModifier = if (!isSelected) {
+    val rowModifier = if (!isSelectionMode) {
         modifier
             .fillMaxWidth()
+            .clip(itemShape)
             .background(color = unselectedContainerColor, shape = itemShape)
             .combinedClickable(
                 onClick = onClick,
@@ -159,25 +162,16 @@ internal fun DownloadListItem(
             )
             .padding(horizontal = 16.dp, vertical = 14.dp)
     } else {
-        val selectionEffectsSpec = OopsMotion.standard.fastEffectsSpec<Float>()
-        val selectionProgress = remember { Animatable(0f) }
-        LaunchedEffect(Unit) {
-            selectionProgress.animateTo(
-                targetValue = 1f,
-                animationSpec = selectionEffectsSpec,
-            )
-        }
+        val animatedContainerColor = animateColorAsState(
+            targetValue = if (isSelected) selectedContainerColor else unselectedContainerColor,
+            animationSpec = OopsMotion.standard.fastEffectsSpec(),
+            label = "DownloadItemContainerColor",
+        )
         modifier
             .fillMaxWidth()
             .clip(itemShape)
             .drawBehind {
-                drawRect(
-                    lerp(
-                        unselectedContainerColor,
-                        selectedContainerColor,
-                        selectionProgress.value,
-                    ),
-                )
+                drawRect(animatedContainerColor.value)
             }
             .combinedClickable(
                 onClick = onClick,
@@ -263,6 +257,8 @@ internal fun DownloadListItem(
                 if (!isSelectionMode) {
                     DownloadItemTrailingActions(
                         status = record.status,
+                        closePainter = closePainter,
+                        moreVertPainter = moreVertPainter,
                         onCancel = onCancel,
                         onMenuClick = onMenuClick,
                     )
@@ -372,6 +368,8 @@ private fun DownloadItemProgressBar(
 @Composable
 private fun DownloadItemTrailingActions(
     status: DownloadStatus,
+    closePainter: Painter?,
+    moreVertPainter: Painter?,
     onCancel: () -> Unit,
     onMenuClick: () -> Unit,
 ) {
@@ -382,7 +380,7 @@ private fun DownloadItemTrailingActions(
         -> {
             IconButton(onClick = onCancel) {
                 Icon(
-                    painter = painterResource(OopsIcons.Close),
+                    painter = closePainter ?: painterResource(OopsIcons.Close),
                     contentDescription = stringResource(R.string.feature_downloads_impl_cancel),
                 )
             }
@@ -394,7 +392,7 @@ private fun DownloadItemTrailingActions(
         -> {
             IconButton(onClick = onMenuClick) {
                 Icon(
-                    painter = painterResource(OopsIcons.MoreVert),
+                    painter = moreVertPainter ?: painterResource(OopsIcons.MoreVert),
                     contentDescription = stringResource(R.string.feature_downloads_impl_more_options),
                 )
             }

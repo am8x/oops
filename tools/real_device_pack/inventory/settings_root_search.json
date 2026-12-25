@@ -1,0 +1,2668 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "settings_root",
+    "settings_search"
+  ],
+  "items": [
+    {
+      "id": "SET-ROOT-NAV-001",
+      "area": "settings_root",
+      "title": "Settings root lists and navigates all categories",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-root",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ROOT-PRIVACY-002",
+      "area": "settings_root",
+      "title": "Settings root row Privacy opens Privacy",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-privacy-privacy-1",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tracking protection"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ROOT-SEARCH-003",
+      "area": "settings_root",
+      "title": "Settings root row Search opens Search",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-search-search-1",
+          "action": "tap",
+          "target": {
+            "text": "Search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Search"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Search engine"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ROOT-APPEARANCE-004",
+      "area": "settings_root",
+      "title": "Settings root row Appearance & behavior opens Appearance & behavior",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-appearance-appearance-behavior-1",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Theme"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ROOT-CONNECTIONS-005",
+      "area": "settings_root",
+      "title": "Settings root row Secure connections opens Secure connections",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-secure-connections-secure-connections-1",
+          "action": "tap",
+          "target": {
+            "text": "Secure connections"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Secure connections"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "HTTPS-Only Mode"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ROOT-WEBSITES-006",
+      "area": "settings_root",
+      "title": "Settings root row Websites opens Websites",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-websites-websites-1",
+          "action": "tap",
+          "target": {
+            "text": "Websites"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Websites"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Global Site Settings"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ROOT-GLOBAL-007",
+      "area": "settings_root",
+      "title": "Settings root row Global Site Settings opens Global Site Settings",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-global-site-settings-websites-1",
+          "action": "tap",
+          "target": {
+            "text": "Websites"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Websites"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-global-site-settings-websites-global-site-settings-2",
+          "action": "tap",
+          "target": {
+            "text": "Global Site Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Global Site Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-capture",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Block ads and trackers"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-back-4",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ROOT-TABS-008",
+      "area": "settings_root",
+      "title": "Settings root row Tabs & links opens Tabs & links",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-tabs-tabs-links-1",
+          "action": "tap",
+          "target": {
+            "text": "Tabs & links"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tabs & links"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Open links in apps"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ROOT-ABOUT-009",
+      "area": "settings_root",
+      "title": "Settings root row About & support opens About & support",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-about-about-support-1",
+          "action": "tap",
+          "target": {
+            "text": "About & support"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "About & support"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Terms and privacy policy"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ROOT-ADDRESSBAR-010",
+      "area": "settings_root",
+      "title": "Settings root row Address bar opens Address bar",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-address-bar-address-bar-1",
+          "action": "tap",
+          "target": {
+            "text": "Address bar"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Address bar"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Show search suggestions"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ROOT-ADVANCED-011",
+      "area": "settings_root",
+      "title": "Settings root Advanced category entry",
+      "priority": "P3",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-advanced",
+          "action": "tap",
+          "target": {
+            "text": "Advanced"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Advanced"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture-advanced",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Advanced"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SEARCH-INPUT-011",
+      "area": "settings_search",
+      "title": "Settings search input focuses with keyboard",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-tap-search",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-capture-input",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search settings"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SEARCH-RESULTS-012",
+      "area": "settings_search",
+      "title": "Settings search shows matching results",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-tap-search",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-type-https",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "text": "HTTPS",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "HTTPS-Only Mode"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SEARCH-NO-RESULTS-013",
+      "area": "settings_search",
+      "title": "Settings search no-results state",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-tap-search",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-type-none",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "text": "zzzznosetting",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "No results found"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SEARCH-NAVIGATE-014",
+      "area": "settings_search",
+      "title": "Selecting a search result navigates and preserves back stack",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-tap-search",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-type-https",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "text": "HTTPS",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "HTTPS-Only Mode"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-open-result",
+          "action": "tap",
+          "target": {
+            "text": "HTTPS-Only Mode"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "HTTPS-Only Mode"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s07-back-result",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SEARCH-IME-015",
+      "area": "settings_search",
+      "title": "Settings search IME open/close preserves query and layout insets",
+      "priority": "P1",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-tap-search",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-type-query",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "text": "theme",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Theme"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-close-ime",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": false
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s07-capture-ime",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SEARCH-CLEAR-016",
+      "area": "settings_search",
+      "title": "Settings search clear action resets query and results",
+      "priority": "P2",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-tap-search",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-type-theme",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "text": "theme",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Theme"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-clear-field",
+          "action": "tap",
+          "target": {
+            "content_desc": "Clear"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s07-capture-cleared",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SEARCH-TOPIC-INDEX-017",
+      "area": "settings_search",
+      "title": "Settings search indexes bangs setting and navigates to row",
+      "priority": "P2",
+      "source_expectation": "Settings strings and root/search contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-tap-search",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-type-bangs",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "text": "bangs",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Enable !bangs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-open-bangs",
+          "action": "tap",
+          "target": {
+            "text": "Enable !bangs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Enable !bangs"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

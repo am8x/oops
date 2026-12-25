@@ -126,7 +126,6 @@ class GetAddressBarSuggestionsUseCase private constructor(
 
     operator fun invoke(
         query: String,
-        isPrivate: Boolean,
         userData: UserData,
         previousQuery: String = "",
         initialSearchSuggestions: List<AddressBarSuggestion.SearchSuggestion> = emptyList(),
@@ -134,13 +133,13 @@ class GetAddressBarSuggestionsUseCase private constructor(
     ): Flow<AddressBarSuggestionsResult> {
         val trimmed = query.trim()
 
-        val recentFlow = if (userData.showRecentSearches && !isPrivate) {
+        val recentFlow = if (userData.showRecentSearches) {
             recentSearchRepository.observeRecentSearches()
         } else {
             flowOf(emptyList())
         }
 
-        val historyFlow = if (userData.searchBrowsingHistory && !isPrivate) {
+        val historyFlow = if (userData.searchBrowsingHistory) {
             historyRepository.observeHistory(trimmed, limit = SUGGESTION_HISTORY_LIMIT)
         } else {
             flowOf(emptyList())
@@ -169,7 +168,7 @@ class GetAddressBarSuggestionsUseCase private constructor(
         }
 
         val remoteFlow: Flow<List<AddressBarSuggestion.SearchSuggestion>> =
-            if (!isPrivate && userData.showSearchSuggestions && trimmed.isNotEmpty() && activeBang == null) {
+            if (userData.showSearchSuggestions && trimmed.isNotEmpty() && activeBang == null) {
                 bangCatalogFlow
                     .map { catalog ->
                         userData.bangsEnabled && BangQueryResolver.shouldSuppressOpenSearch(
@@ -197,7 +196,12 @@ class GetAddressBarSuggestionsUseCase private constructor(
                                         }
                                     }.await()
                                 }
-                                emit(remote.map { AddressBarSuggestion.SearchSuggestion(it) })
+                                val filteredRemote = remote
+                                    .asSequence()
+                                    .filterNot { it.equals(trimmed, ignoreCase = true) }
+                                    .map { AddressBarSuggestion.SearchSuggestion(it) }
+                                    .toList()
+                                emit(filteredRemote)
                             }
                         }
                     }
@@ -233,15 +237,20 @@ class GetAddressBarSuggestionsUseCase private constructor(
             pinnedSitesFlow,
             bangCatalogFlow,
         ) { combined, pinnedSites, bangCatalog ->
-            val filteredRecent = if (isPrivate) {
-                emptyList()
-            } else if (trimmed.isEmpty()) {
-                combined.recent
+            val dedupedHistory = deduplicateHistory(combined.history)
+            val dedupedBookmarks = combined.bookmarks.distinctBy { it.url }.take(SUGGESTION_BOOKMARK_LIMIT)
+            val (finalRecent, finalHistory) = if (trimmed.isEmpty()) {
+                capBlankQueryLocalSuggestions(
+                    recentSearches = combined.recent,
+                    historyEntries = dedupedHistory,
+                )
             } else {
                 val lowered = trimmed.lowercase()
-                combined.recent.filter { it.query.lowercase().contains(lowered) }
+                val matchingRecent = combined.recent
+                    .filter { it.query.lowercase().contains(lowered) }
+                    .take(TYPED_RECENT_SEARCH_SUGGESTION_LIMIT)
+                matchingRecent to dedupedHistory.take(TYPED_HISTORY_SUGGESTION_LIMIT)
             }
-            val dedupedHistory = deduplicateHistory(combined.history)
             val bangMatches = if (userData.bangsEnabled && activeBang == null) {
                 BangQueryResolver.suggestBangs(query, bangCatalog).map { shortcut ->
                     AddressBarSuggestion.BangSuggestion(shortcut)
@@ -260,15 +269,14 @@ class GetAddressBarSuggestionsUseCase private constructor(
                     userData = userData,
                     dedupedHistory = dedupedHistory,
                     domainAutocompleteRepository = domainAutocompleteRepository,
-                    isPrivate = isPrivate,
                 )
             }
             AddressBarSuggestionsResult(
                 typedInput = if (trimmed.isNotEmpty()) AddressBarSuggestion.TypedInput(trimmed) else null,
                 pinnedSites = pinnedSites,
-                recentSearches = filteredRecent,
-                historyMatches = dedupedHistory.map { AddressBarSuggestion.HistoryMatch(it) },
-                bookmarkMatches = combined.bookmarks,
+                recentSearches = finalRecent,
+                historyMatches = finalHistory.map { AddressBarSuggestion.HistoryMatch(it) },
+                bookmarkMatches = dedupedBookmarks,
                 clipboardLink = combined.clipboardLink,
                 searchSuggestions = combined.remote,
                 urlAutocomplete = autocomplete,
@@ -294,10 +302,45 @@ class GetAddressBarSuggestionsUseCase private constructor(
             .toList()
     }
 
+    /**
+     * Ports Firefox Fenix's `RecentVisitsFeature.getCombinedHistory` cap (`MAX_RESULTS_TOTAL = 9`):
+     * evenly splits available slots between history items and recent searches, giving the extra
+     * slot to history when the combined total is odd.
+     */
+    private fun capBlankQueryLocalSuggestions(
+        recentSearches: List<AddressBarSuggestion.RecentSearch>,
+        historyEntries: List<HistoryEntry>,
+        maxTotal: Int = BLANK_RECENT_TOTAL_LIMIT,
+    ): Pair<List<AddressBarSuggestion.RecentSearch>, List<HistoryEntry>> {
+        if (historyEntries.size + recentSearches.size <= maxTotal) {
+            return recentSearches to historyEntries
+        }
+        var historyCount = 0
+        var recentCount = 0
+        while (historyCount + recentCount < maxTotal) {
+            if (historyCount < historyEntries.size) {
+                historyCount++
+            }
+            if (historyCount + recentCount < maxTotal && recentCount < recentSearches.size) {
+                recentCount++
+            }
+        }
+        return recentSearches.take(recentCount) to historyEntries.take(historyCount)
+    }
+
     private companion object {
         const val SUGGESTION_DEBOUNCE_MS = 150L
         const val SUGGESTION_HISTORY_LIMIT = 50
         const val SUGGESTION_BOOKMARK_LIMIT = 20
         const val SUGGESTION_PINNED_SITES_LIMIT = 10
+
+        // Firefox Fenix `RecentVisitsFeature.MAX_RESULTS_TOTAL`
+        const val BLANK_RECENT_TOTAL_LIMIT = 9
+
+        // Firefox Fenix `AwesomeBarView.METADATA_SUGGESTION_LIMIT`
+        const val TYPED_HISTORY_SUGGESTION_LIMIT = 3
+
+        // Firefox `SearchTermSuggestionsProvider.DEFAULT_SUGGESTION_LIMIT`
+        const val TYPED_RECENT_SEARCH_SUGGESTION_LIMIT = 2
     }
 }

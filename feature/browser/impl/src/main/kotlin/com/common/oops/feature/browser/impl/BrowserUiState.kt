@@ -26,6 +26,7 @@ import com.common.oops.core.model.browser.UrlAutocompleteResult
 import com.common.oops.core.model.data.ActiveBangSelection
 import com.common.oops.core.model.data.OpenLinksInAppsMode
 import com.common.oops.core.model.data.SearchEngineId
+import com.common.oops.feature.browser.impl.components.chrome.StackedPreviewSlots
 
 enum class SearchSheetTarget {
     NEW_TAB,
@@ -63,6 +64,7 @@ sealed interface BrowserUiState {
         val hasOpenTabs: Boolean = false,
         val activeTabCount: Int = 0,
         val tabPreviews: List<TabSummary> = emptyList(),
+        val stackedPreviewSlots: StackedPreviewSlots? = null,
         val isCurrentPageBookmarked: Boolean = false,
         val searchSheet: SearchSheetState? = null,
         val isPageOptionsOpen: Boolean = false,

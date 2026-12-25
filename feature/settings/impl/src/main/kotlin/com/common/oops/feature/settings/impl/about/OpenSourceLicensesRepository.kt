@@ -44,6 +44,8 @@ internal data class OpenSourceLicenseDetail(
     val uniqueId: String,
     val name: String,
     val licenseText: String,
+    val description: String = "",
+    val website: String = "",
 )
 
 internal data class CachedLicensesBundle(
@@ -112,6 +114,8 @@ internal fun Libs.toCachedLicensesBundle(): CachedLicensesBundle {
             uniqueId = library.uniqueId,
             name = library.name,
             licenseText = library.resolveFullLicenseText(),
+            description = library.description.orEmpty().trim(),
+            website = library.website.orEmpty().trim(),
         )
     }
     return CachedLicensesBundle(items = items, detailsById = details)

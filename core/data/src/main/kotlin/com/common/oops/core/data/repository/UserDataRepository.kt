@@ -173,4 +173,10 @@ interface UserDataRepository {
     suspend fun setForceDarkThemeEnabled(enabled: Boolean)
 
     suspend fun setAdBlockSiteEnabled(host: String, enabled: Boolean)
+
+    /**
+     * Controls whether removing a download from the Downloads list also deletes the saved file
+     * from device storage. Off by default so removals only clear the browser history entry.
+     */
+    suspend fun setDeleteDownloadedFilesFromDevice(enabled: Boolean) {}
 }

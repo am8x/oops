@@ -21,6 +21,7 @@ import com.common.oops.core.data.repository.UserDataRepository
 import com.common.oops.core.domain.GetPartitionedTabsUseCase
 import com.common.oops.core.domain.port.TabControlPort
 import com.common.oops.core.model.browser.BrowserTabsSnapshot
+import com.common.oops.core.model.browser.PartitionedTabs
 import com.common.oops.core.model.data.AutoArchiveDuration
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
@@ -30,6 +31,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -48,37 +50,61 @@ internal class TabsViewModel @Inject constructor(
 
     val activeLoadingTabId: StateFlow<String?> = controller.activeLoadingTabId
 
-    val uiState: StateFlow<TabsUiState> = combine(
-        controller.tabsState,
-        userDataRepository.userData,
-    ) { snapshot, userData ->
-        latestAutoArchiveDuration = userData.autoArchiveDuration
-        buildTabsReadyState(
-            snapshot = snapshot,
-            autoArchiveDuration = userData.autoArchiveDuration,
-        )
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = buildTabsReadyState(
+    private data class TabsProjection(
+        val snapshot: BrowserTabsSnapshot,
+        val partitioned: PartitionedTabs,
+    )
+
+    private val initialProjection = TabsProjection(
+        snapshot = controller.tabsState.value,
+        partitioned = getPartitionedTabs(
             snapshot = controller.tabsState.value,
             autoArchiveDuration = latestAutoArchiveDuration,
         ),
     )
 
+    private val projection: StateFlow<TabsProjection> = combine(
+        controller.tabsState,
+        userDataRepository.userData,
+    ) { snapshot, userData ->
+        latestAutoArchiveDuration = userData.autoArchiveDuration
+        TabsProjection(
+            snapshot = snapshot,
+            partitioned = getPartitionedTabs(
+                snapshot = snapshot,
+                autoArchiveDuration = userData.autoArchiveDuration,
+            ),
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        initialValue = initialProjection,
+    )
+
+    val uiState: StateFlow<TabsUiState> = projection
+        .map { buildTabsReadyState(it.snapshot, it.partitioned) }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = buildTabsReadyState(
+                snapshot = initialProjection.snapshot,
+                partitioned = initialProjection.partitioned,
+            ),
+        )
+
     private fun buildTabsReadyState(
         snapshot: BrowserTabsSnapshot,
-        autoArchiveDuration: AutoArchiveDuration,
+        partitioned: PartitionedTabs,
     ): TabsUiState.Ready {
-        val partitioned = getPartitionedTabs(
-            snapshot = snapshot,
-            autoArchiveDuration = autoArchiveDuration,
-        )
         val selectedId = partitioned.selectedTabId
         val selectedTab = snapshot.tabs.firstOrNull { it.id == selectedId }
         val isPrivateSession = selectedTab?.isPrivate == true
-        val visibleTabs = if (isPrivateSession) partitioned.privateTabs else partitioned.activeTabs
-        val orderedTabs = if (selectedTab != null && visibleTabs.any { it.id == selectedTab.id }) {
+        val visibleIds = buildSet {
+            partitioned.activeTabs.forEach { add(it.id) }
+            partitioned.privateTabs.forEach { add(it.id) }
+        }
+        val visibleTabs = snapshot.tabs.filter { it.id in visibleIds }
+        val orderedTabs = if (selectedTab != null && selectedTab.id in visibleIds) {
             visibleTabs.filterNot { it.id == selectedTab.id } + selectedTab
         } else {
             visibleTabs
@@ -91,21 +117,14 @@ internal class TabsViewModel @Inject constructor(
     }
 
     private fun currentReadyState(): TabsUiState.Ready = buildTabsReadyState(
-        snapshot = controller.tabsState.value,
-        autoArchiveDuration = latestAutoArchiveDuration,
+        snapshot = projection.value.snapshot,
+        partitioned = projection.value.partitioned,
     )
 
     init {
         viewModelScope.launch {
-            combine(
-                controller.tabsState,
-                userDataRepository.userData,
-            ) { snapshot, userData ->
-                getPartitionedTabs(
-                    snapshot = snapshot,
-                    autoArchiveDuration = userData.autoArchiveDuration,
-                ).expiredTabIds
-            }
+            projection
+                .map { it.partitioned.expiredTabIds }
                 .distinctUntilChanged()
                 .collect { expiredIds ->
                     if (expiredIds.isNotEmpty()) {
@@ -117,8 +136,7 @@ internal class TabsViewModel @Inject constructor(
 
     fun onTabClick(tabId: String) {
         val ready = currentReadyState()
-        val target = ready.tabs.firstOrNull { it.id == tabId } ?: return
-        if (target.isPrivate != ready.isPrivateSession) return
+        if (ready.tabs.none { it.id == tabId }) return
         controller.selectTab(tabId)
         _events.tryEmit(TabsEvent.DismissSheet)
     }
@@ -126,8 +144,6 @@ internal class TabsViewModel @Inject constructor(
     fun onCloseTab(tabId: String) {
         val ready = currentReadyState()
         val target = ready.tabs.firstOrNull { it.id == tabId } ?: return
-        val isPrivateMode = ready.isPrivateSession
-        if (target.isPrivate != isPrivateMode) return
         if (!controller.archiveTab(tabId)) return
         if (!target.isPrivate) {
             _events.tryEmit(TabsEvent.ShowUndoSnackbar)
@@ -136,11 +152,11 @@ internal class TabsViewModel @Inject constructor(
             snapshot = controller.tabsState.value,
             autoArchiveDuration = latestAutoArchiveDuration,
         )
-        val sameModeRemaining = if (isPrivateMode) remaining.privateTabs else remaining.activeTabs
-        if (sameModeRemaining.isEmpty()) {
+        val remainingOpenTabs = remaining.activeTabs + remaining.privateTabs
+        if (remainingOpenTabs.isEmpty()) {
             _events.tryEmit(TabsEvent.DismissSheet)
         } else if (controller.tabsState.value.selectedTabId == null) {
-            sameModeRemaining.lastOrNull()?.id?.let(controller::selectTab)
+            remainingOpenTabs.lastOrNull()?.id?.let(controller::selectTab)
         }
     }
 

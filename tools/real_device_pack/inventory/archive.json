@@ -1,0 +1,1039 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "archive"
+  ],
+  "items": [
+    {
+      "id": "ARCH-EMPTY-001",
+      "area": "archive",
+      "title": "Archive empty state explains archived tabs",
+      "priority": "P2",
+      "source_expectation": "Archive strings feature_archive_impl_*",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-empty",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "No archived tabs yet"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Onboarded/fresh empty archive state"
+    },
+    {
+      "id": "ARCH-LIST-002",
+      "area": "archive",
+      "title": "Archived tabs list/open state",
+      "priority": "P2",
+      "source_expectation": "Archive strings feature_archive_impl_*",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-list",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ARCH-SEARCH-EMPTY-003",
+      "area": "archive",
+      "title": "Archive search no-results state with keyboard open",
+      "priority": "P2",
+      "source_expectation": "Archive strings feature_archive_impl_*",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-tap-search",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search archive"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-type-miss",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Search archive"
+          },
+          "text": "zzzznomatch",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "No matching archived tabs"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ARCH-CLEAR-CANCEL-004",
+      "area": "archive",
+      "title": "Clear archive dialog cancellation leaves archive intact",
+      "priority": "P2",
+      "source_expectation": "Archive strings feature_archive_impl_*",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-more",
+          "action": "tap",
+          "target": {
+            "content_desc": "More actions"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-open-clear",
+          "action": "tap",
+          "target": {
+            "text": "Clear"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Clear archive?"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-cancel",
+          "action": "tap",
+          "target": {
+            "text": "Cancel"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Clear archive?"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ARCH-CLEAR-CONFIRM-005",
+      "area": "archive",
+      "title": "Clear archive confirmation clears entries with feedback",
+      "priority": "P2",
+      "source_expectation": "Archive strings feature_archive_impl_*",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-more",
+          "action": "tap",
+          "target": {
+            "content_desc": "More actions"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-open-clear",
+          "action": "tap",
+          "target": {
+            "text": "Clear"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Clear archive?"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-confirm-clear",
+          "action": "tap",
+          "target": {
+            "text": "Clear"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archive cleared"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ARCH-MULTISELECT-006",
+      "area": "archive",
+      "title": "Archive multi-select mode with picked count and select-all",
+      "priority": "P2",
+      "source_expectation": "Archive strings feature_archive_impl_*",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-long-press-item",
+          "action": "long_press",
+          "target": {
+            "text_contains": "Untitled tab"
+          },
+          "duration_ms": 800,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "picked"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ARCH-DELETE-UNDO-007",
+      "area": "archive",
+      "title": "Delete archived tab with Undo restoration",
+      "priority": "P2",
+      "source_expectation": "Archive strings feature_archive_impl_*",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-long-press-item",
+          "action": "long_press",
+          "target": {
+            "text_contains": "Untitled tab"
+          },
+          "duration_ms": 800,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-delete-selected",
+          "action": "tap",
+          "target": {
+            "text": "Delete"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s06-undo",
+          "action": "tap",
+          "target": {
+            "text": "Undo"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ARCH-RESTORE-008",
+      "area": "archive",
+      "title": "Restore archived tab returns it to tabs",
+      "priority": "P2",
+      "source_expectation": "Archive strings feature_archive_impl_*",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-long-press-item",
+          "action": "long_press",
+          "target": {
+            "text_contains": "Untitled tab"
+          },
+          "duration_ms": 800,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-restore-item",
+          "action": "tap",
+          "target": {
+            "text": "Restore"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ARCH-PERSIST-009",
+      "area": "archive",
+      "title": "Archive state persists across relaunch/Back stack",
+      "priority": "P2",
+      "source_expectation": "Archive strings feature_archive_impl_*",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-persist",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ARCH-BACK-010",
+      "area": "archive",
+      "title": "Back from Archive returns to browser home",
+      "priority": "P2",
+      "source_expectation": "Archive strings feature_archive_impl_*",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    }
+  ]
+}

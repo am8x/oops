@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import com.common.oops.core.model.browser.PreviewContinuityRecord
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -45,3 +46,16 @@ fun rememberTabThumbnail(
     }
     return remember(currentBitmap) { currentBitmap?.asImageBitmap() }
 }
+
+/**
+ * Resolves whether a preview should render a real bitmap/thumbnail instead of a neutral
+ * placeholder. Once continuity records a rendered preview, it never regresses to placeholder or
+ * letter fallback while the tab remains open.
+ */
+internal fun shouldRenderRealPreview(
+    continuity: PreviewContinuityRecord?,
+    thumbnailPath: String?,
+    hasCachedBitmap: Boolean,
+): Boolean = hasCachedBitmap ||
+    !thumbnailPath.isNullOrBlank() ||
+    (continuity?.hasEverRenderedRealPreview == true && continuity.latestPreviewToken > 0L)

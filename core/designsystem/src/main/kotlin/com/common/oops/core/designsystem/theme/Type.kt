@@ -131,6 +131,8 @@ private fun createOopsTypography(displayFont: FontFamily): Typography = Typograp
     labelSmallEmphasized = baseline.labelSmallEmphasized.copy(fontFamily = bodyFontFamily),
 )
 
+val InstrumentSerifFontFamily: FontFamily = onboardingDisplayFontFamily
+
 internal val OopsTypography = createOopsTypography(displayFontFamily)
 
 internal val OopsOnboardingTypography = createOopsTypography(onboardingDisplayFontFamily)

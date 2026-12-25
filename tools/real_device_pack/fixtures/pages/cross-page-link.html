@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="oops-fixture" content="cross_page_link">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oops Fixture Cross Page Link</title>
+<style>
+  html, body { margin: 0; padding: 0; font-family: sans-serif; font-size: 20px; }
+  body { background: #00838F; color: #ffffff; }
+  #oops-marker { position: fixed; inset: 0; z-index: 0; background: #00838F; }
+  #oops-content { position: relative; z-index: 1; padding: 24px; }
+  a { display: inline-block; margin: 8px 0; padding: 12px 18px; }
+</style>
+</head>
+<body data-marker="#00838F" data-marker-id="cross_page_link">
+<div id="oops-marker" aria-hidden="true"></div>
+<div id="oops-content">
+  <h1 id="page-title">Cross Page Link Destination</h1>
+  <p>Target marker: CROSS_PAGE_LINK_TARGET.</p>
+  <p><a id="link-back-anchors" href="/long-scroll-anchors">Back to long scroll anchors</a></p>
+  <p><a id="link-redirect" href="/redirect?to=/page/second">Redirect target</a></p>
+  <p><a id="link-slow" href="/slow?ms=400">Slow target</a></p>
+  <p><a id="link-cacheable" href="/cacheable">Cacheable target</a></p>
+</div>
+</body>
+</html>

@@ -163,17 +163,17 @@ internal fun HighlightsStepContent(
         trailingContentColor = OnboardingTokens.InkCardSecondary,
     )
     val prefix = stringResource(R.string.feature_onboarding_impl_highlights_prefix)
+    val lineTwoPrefix = stringResource(R.string.feature_onboarding_impl_highlights_line_two_prefix)
     val emphasis = stringResource(R.string.feature_onboarding_impl_highlights_emphasis)
-    val suffix = stringResource(R.string.feature_onboarding_impl_highlights_suffix)
-    val headline = remember(prefix, emphasis, suffix) {
+    val headline = remember(prefix, lineTwoPrefix, emphasis) {
         buildAnnotatedString {
             append(prefix)
+            append('\n')
+            append(lineTwoPrefix)
             append(' ')
             withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
                 append(emphasis)
             }
-            append('\n')
-            append(suffix)
         }
     }
 

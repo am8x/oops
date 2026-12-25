@@ -19,18 +19,28 @@ import android.net.Uri
 import com.common.oops.core.browser.BrowserNavigationController
 import com.common.oops.core.browser.internal.engine.GeckoSessionBridge
 import com.common.oops.core.browser.internal.engine.GeckoSessionFactory
+import com.common.oops.core.browser.internal.engine.GeckoSessionStatePolicy
 import com.common.oops.core.browser.internal.engine.GeckoTabSessionCoordinator
 import com.common.oops.core.browser.internal.engine.MainThreadDispatcher
 import com.common.oops.core.browser.internal.extensions.GeckoZoomExtensionBridge
+import com.common.oops.core.browser.internal.navigation.BarHiddenMode
 import com.common.oops.core.browser.internal.state.GeckoSessionHolder
 import com.common.oops.core.model.browser.ActiveTabNavigationState
 import com.common.oops.core.model.browser.ActiveTabProgressState
 import com.common.oops.core.model.browser.BrowserError
 import com.common.oops.core.model.browser.BrowserErrorType
+import com.common.oops.core.model.browser.NavigationPhase
+import com.common.oops.core.model.browser.NavigationTrigger
+import com.common.oops.core.model.browser.isSameDocumentFragmentNavigation
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import org.mozilla.geckoview.GeckoSession
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resume
 
 /**
@@ -45,8 +55,12 @@ internal class GeckoNavigationCoordinator(
     private val zoomExtensionBridge: GeckoZoomExtensionBridge,
     private val privacyCoordinator: GeckoPrivacyPolicyCoordinator,
     private val mainThreadDispatcher: MainThreadDispatcher,
+    private val appScope: CoroutineScope,
+    private val captureNavigationPreview: (String) -> Unit = {},
     private val onOpenNewTabUrl: (String) -> Unit = {},
 ) : BrowserNavigationController {
+    private val activationWatchdogs = ConcurrentHashMap<String, Job>()
+
     override val activeProgressState: StateFlow<ActiveTabProgressState> =
         stateHolder.progressPublisher.activeProgressState
 
@@ -63,15 +77,38 @@ internal class GeckoNavigationCoordinator(
     }
 
     override fun loadUrl(url: String) {
+        loadUrlInternal(url, triggerHint = null)
+    }
+
+    override fun navigate(url: String, trigger: NavigationTrigger) {
+        loadUrlInternal(url, triggerHint = trigger)
+    }
+
+    private fun loadUrlInternal(url: String, triggerHint: NavigationTrigger?) {
         if (url.isBlank()) return
-        val targetId = synchronized(stateHolder.stateLock) {
-            val isNewTab = stateHolder.stateStore.selectedTabId == null
-            val id = stateHolder.stateStore.selectedTabId
+        val (targetId, resolvedTrigger) = synchronized(stateHolder.stateLock) {
+            val previousId = stateHolder.stateStore.selectedTabId
+            val previousUrl = previousId?.let { stateHolder.stateStore.getTab(it)?.sessionState?.currentUrl }.orEmpty()
+            val isNewTab = previousId == null
+            val id = previousId
                 ?: stateHolder.stateStore.openNewTab(url = url, select = true).id
             stateHolder.sessionHolders.getOrPut(id) { GeckoSessionHolder() }
             val tabRecord = stateHolder.stateStore.getTab(id)
             val hadError = tabRecord?.sessionState?.error != null
             val wasCrashed = tabRecord?.isCrashed == true
+            val resolvedTrigger = when {
+                isNewTab -> NavigationTrigger.NewTabOpen
+
+                previousUrl.isNotBlank() && isSameDocumentFragmentNavigation(previousUrl, url) -> {
+                    NavigationTrigger.InPageFragment
+                }
+
+                triggerHint != null -> triggerHint
+
+                hadError || wasCrashed -> NavigationTrigger.RetryLoad
+
+                else -> NavigationTrigger.AddressBarCommit
+            }
             if (hadError || wasCrashed) {
                 stateHolder.stateStore.updateTab(id) { record ->
                     record.copy(
@@ -91,27 +128,111 @@ internal class GeckoNavigationCoordinator(
             } else {
                 null
             }
-            id to emission
-        }.let { (id, emission) ->
+            Triple(id, resolvedTrigger, emission)
+        }.let { (id, trigger, emission) ->
             emission?.let(stateHolder::publishSnapshotEmission)
-            id
+            id to trigger
         }
+        onNavigationRequested(targetId, resolvedTrigger)
         val session = sessionFactory.acquireOrCreateSession(targetId, skipFallbackLoad = true) ?: return
         mainThreadDispatcher.run { session.loadUri(url) }
     }
 
+    fun onNavigationRequested(tabId: String, trigger: NavigationTrigger) {
+        val snapshot = stateHolder.progressPublisher.snapshotFor(tabId)
+        val hasLiveRenderedSurface = snapshot.hasPaintedFirstFrame && stateHolder.getSession(tabId) != null
+        val hasEngineProgress = snapshot.feedback.phase == NavigationPhase.EngineLoading || snapshot.isLoading
+        if (hasLiveRenderedSurface && shouldPreservePreviousPageDuring(trigger)) {
+            captureNavigationPreview(tabId)
+        }
+        val feedback = stateHolder.progressPublisher.onNavigationActivated(
+            tabId = tabId,
+            trigger = trigger,
+            hasLiveRenderedSurface = hasLiveRenderedSurface,
+            hasEngineProgress = hasEngineProgress,
+            barHiddenMode = BarHiddenMode.ScrollHidden,
+            isPrivate = stateHolder.isTabPrivate(tabId),
+            isSelectedTab = {
+                synchronized(stateHolder.stateLock) { stateHolder.stateStore.selectedTabId == tabId }
+            },
+        )
+        if (trigger == NavigationTrigger.NonPageAction) {
+            cancelActivationWatchdog(tabId)
+        } else {
+            scheduleActivationWatchdog(tabId, feedback.eventId)
+        }
+    }
+
+    /**
+     * Clears an optimistic-only activation indicator when the engine never reports a page load
+     * (for example a script-handled/SPA action that still produced a load-request callback), so
+     * the bottom bar never shows an indefinite loading indicator. Real engine loads keep driving
+     * progress from `onPageStarted` onward.
+     */
+    private fun scheduleActivationWatchdog(tabId: String, eventId: Long) {
+        cancelActivationWatchdog(tabId)
+        if (eventId <= 0L) return
+        activationWatchdogs[tabId] = appScope.launch {
+            delay(OPTIMISTIC_ACTIVATION_WATCHDOG_MS)
+            val snapshot = stateHolder.progressPublisher.snapshotFor(tabId)
+            if (snapshot.feedback.phase == NavigationPhase.Activated &&
+                snapshot.feedback.eventId == eventId
+            ) {
+                stateHolder.progressPublisher.settleNavigationFeedback(tabId, eventId) {
+                    synchronized(stateHolder.stateLock) { stateHolder.stateStore.selectedTabId == tabId }
+                }
+            }
+        }
+    }
+
+    private fun cancelActivationWatchdog(tabId: String) {
+        activationWatchdogs.remove(tabId)?.cancel()
+    }
+
+    internal fun shouldPreservePreviousPageDuring(trigger: NavigationTrigger): Boolean = when (trigger) {
+        NavigationTrigger.LinkTap,
+        NavigationTrigger.AddressBarCommit,
+        NavigationTrigger.Reload,
+        NavigationTrigger.BackForward,
+        NavigationTrigger.RetryLoad,
+        -> true
+
+        else -> false
+    }
+
+    fun onNonPageAction(tabId: String) {
+        stateHolder.progressPublisher.onNavigationActivated(
+            tabId = tabId,
+            trigger = NavigationTrigger.NonPageAction,
+            hasLiveRenderedSurface = true,
+            isSelectedTab = {
+                synchronized(stateHolder.stateLock) { stateHolder.stateStore.selectedTabId == tabId }
+            },
+        )
+    }
+
+    override fun onNavigationFrameRendered() {
+        stateHolder.selectedTabId()?.let { tabId ->
+            stateHolder.progressPublisher.onNavigationFrameRendered(tabId)
+        }
+    }
+
     override fun reload() {
         var emission: GeckoTabStateHolder.SnapshotEmission? = null
-        val (targetId, failingUrl, wasCrashed) = synchronized(stateHolder.stateLock) {
+        val (targetId, failingUrl, wasCrashed, currentUrl) = synchronized(stateHolder.stateLock) {
             val id = stateHolder.stateStore.selectedTabId ?: return
             val tabRecord = stateHolder.stateStore.getTab(id)
             val errUrl = tabRecord?.sessionState?.error?.failingUrl
             val crashed = tabRecord?.isCrashed == true
+            val url = tabRecord?.sessionState?.currentUrl.orEmpty()
             if ((errUrl.isNullOrBlank() && tabRecord?.sessionState?.error != null) || crashed) {
                 stateHolder.stateStore.updateTab(id) {
                     it.copy(
                         isCrashed = false,
-                        sessionState = it.sessionState.copy(error = null),
+                        sessionState = it.sessionState.copy(
+                            isCrashed = false,
+                            error = null,
+                        ),
                     )
                 }
                 emission = stateHolder.prepareSnapshotEmissionLocked()
@@ -119,16 +240,44 @@ internal class GeckoNavigationCoordinator(
             if (crashed) {
                 stateHolder.lifecycleCoordinator.clearCrashState(id)
             }
-            Triple(id, errUrl, crashed)
+            ReloadTarget(tabId = id, failingUrl = errUrl, wasCrashed = crashed, currentUrl = url)
         }
         emission?.let(stateHolder::publishSnapshotEmission)
         if (!failingUrl.isNullOrBlank()) {
+            onNavigationRequested(targetId, NavigationTrigger.RetryLoad)
             loadUrl(failingUrl)
             return
         }
-        val session = sessionFactory.acquireOrCreateSession(targetId) ?: return
+        onNavigationRequested(
+            targetId,
+            when {
+                wasCrashed -> NavigationTrigger.CrashRecovery
+
+                stateHolder.currentUrlForTab(targetId).isNotBlank() && failingUrl.isNullOrBlank() &&
+                    stateHolder.progressPublisher.snapshotFor(targetId).feedback.trigger == null -> NavigationTrigger.RetryLoad
+
+                else -> NavigationTrigger.Reload
+            },
+        )
+        if (wasCrashed) {
+            stateHolder.progressPublisher.setHasPaintedFirstFrame(targetId, false) {
+                stateHolder.selectedTabId() == targetId
+            }
+        }
+        val session = sessionFactory.acquireOrCreateSession(
+            tabId = targetId,
+            skipFallbackLoad = wasCrashed,
+            restoreSavedState = !wasCrashed,
+        ) ?: return
         if (wasCrashed) {
             sessionCoordinator.syncAttachedView(targetId)
+            if (currentUrl.isNotBlank()) {
+                mainThreadDispatcher.run {
+                    if (session.isOpen) {
+                        session.loadUri(currentUrl)
+                    }
+                }
+            }
             return
         }
         mainThreadDispatcher.run { session.reload() }
@@ -140,12 +289,16 @@ internal class GeckoNavigationCoordinator(
     }
 
     override fun goBack() {
+        val tabId = stateHolder.selectedTabId() ?: return
         val session = stateHolder.activeLiveSession() ?: return
+        onNavigationRequested(tabId, NavigationTrigger.BackForward)
         mainThreadDispatcher.run { session.goBack() }
     }
 
     override fun goForward() {
+        val tabId = stateHolder.selectedTabId() ?: return
         val session = stateHolder.activeLiveSession() ?: return
+        onNavigationRequested(tabId, NavigationTrigger.BackForward)
         mainThreadDispatcher.run { session.goForward() }
     }
 
@@ -246,6 +399,7 @@ internal class GeckoNavigationCoordinator(
     }
 
     fun onPageStarted(tabId: String, progressStart: Int) {
+        cancelActivationWatchdog(tabId)
         stateHolder.progressPublisher.onPageStart(tabId, progressStart) {
             synchronized(stateHolder.stateLock) { stateHolder.stateStore.selectedTabId == tabId }
         }
@@ -269,6 +423,7 @@ internal class GeckoNavigationCoordinator(
         hasRealPage: Boolean,
         progressStop: Int,
     ) {
+        cancelActivationWatchdog(tabId)
         stateHolder.progressPublisher.onPageStop(
             tabId = tabId,
             success = success,
@@ -285,6 +440,7 @@ internal class GeckoNavigationCoordinator(
         uri: String?,
         errorType: BrowserErrorType,
     ) {
+        cancelActivationWatchdog(tabId)
         stateHolder.progressPublisher.onLoadError(tabId) {
             synchronized(stateHolder.stateLock) { stateHolder.stateStore.selectedTabId == tabId }
         }
@@ -306,14 +462,20 @@ internal class GeckoNavigationCoordinator(
     }
 
     fun updateSerializedSessionState(tabId: String, serializedState: String) {
-        if (serializedState.isBlank()) return
-        stateHolder.lifecycleCoordinator.updateLastKnownState(tabId, serializedState)
+        if (!GeckoSessionStatePolicy.hasRestorableContent(serializedState)) return
         val shouldEmit = synchronized(stateHolder.stateLock) {
             val record = stateHolder.stateStore.getTab(tabId) ?: return@synchronized false
             val holder = stateHolder.sessionHolders[tabId]
             val changed = holder?.lastKnownSessionState != serializedState
             if (holder != null && changed) {
                 holder.lastKnownSessionState = serializedState
+            }
+            val lifecycleEntry = stateHolder.lifecycleCoordinator.getEntry(tabId)
+            if (lifecycleEntry != null && lifecycleEntry.lastKnownSessionState != serializedState) {
+                stateHolder.lifecycleCoordinator.updateLastKnownState(tabId, serializedState)
+            } else if (holder == null && lifecycleEntry == null) {
+                // Preserve lifecycle notification when no live holder/entry exists yet.
+                stateHolder.lifecycleCoordinator.updateLastKnownState(tabId, serializedState)
             }
             changed && !record.isPrivate
         }
@@ -325,6 +487,13 @@ internal class GeckoNavigationCoordinator(
         }
     }
 
+    private data class ReloadTarget(
+        val tabId: String,
+        val failingUrl: String?,
+        val wasCrashed: Boolean,
+        val currentUrl: String,
+    )
+
     private data class Quadruple<A, B, C, D>(
         val first: A,
         val second: B,
@@ -335,6 +504,7 @@ internal class GeckoNavigationCoordinator(
     internal companion object {
         private const val MOBILE_PREFIX_M = "m."
         private const val MOBILE_PREFIX_MOBILE = "mobile."
+        private const val OPTIMISTIC_ACTIVATION_WATCHDOG_MS = 1_500L
 
         /**
          * Matches Firefox `GeckoEngineSession.checkForMobileSite(url)` by stripping leading

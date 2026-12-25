@@ -16,18 +16,10 @@
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:ordering="sequentially">
-    <objectAnimator
-        android:duration="290"
-        android:interpolator="@android:interpolator/fast_out_slow_in"
-        android:propertyName="translateY"
-        android:valueFrom="1"
-        android:valueTo="5"
-        android:valueType="floatType" />
-    <objectAnimator
-        android:duration="240"
-        android:interpolator="@android:interpolator/fast_out_slow_in"
-        android:propertyName="translateY"
-        android:valueFrom="5"
-        android:valueTo="3"
-        android:valueType="floatType" />
+    <set android:ordering="together">
+        <objectAnimator android:propertyName="translateY" android:duration="240" android:valueFrom="0.8" android:valueTo="2.8" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+    </set>
+    <set android:ordering="together">
+        <objectAnimator android:propertyName="translateY" android:duration="480" android:valueFrom="2.8" android:valueTo="2.0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+    </set>
 </set>

@@ -31,7 +31,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
@@ -50,6 +50,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.common.oops.core.common.url.OopsUrlUtils
+import com.common.oops.core.designsystem.component.rememberIsDarkThemeSurface
+import com.common.oops.core.designsystem.theme.CandyLandSkyColors
 import com.common.oops.core.designsystem.theme.OopsTheme
 import com.common.oops.core.designsystem.theme.ThemePreviews
 import com.common.oops.core.model.browser.BrowserErrorType
@@ -66,6 +69,7 @@ internal fun TabPreviewCardHeader(
     navVisibilityScope: AnimatedVisibilityScope?,
     alphaProvider: () -> Float,
     modifier: Modifier = Modifier,
+    useDarkBackdrop: Boolean = rememberIsDarkThemeSurface(),
     context: Context = LocalContext.current,
     density: Density = LocalDensity.current,
     motionScheme: MotionScheme = OopsMotion.expressive,
@@ -101,18 +105,33 @@ internal fun TabPreviewCardHeader(
         contentAlignment = Alignment.Center,
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp),
+            modifier = Modifier.padding(horizontal = 24.dp),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            val headerForeground = if (useDarkBackdrop) {
+                Color.White.copy(alpha = 0.92f)
+            } else {
+                CandyLandSkyColors.InkOceanNavy.copy(alpha = 0.92f)
+            }
+            val errorPlaceholderColor = if (useDarkBackdrop) {
+                Color.White.copy(alpha = 0.62f)
+            } else {
+                CandyLandSkyColors.InkOceanNavy.copy(alpha = 0.36f)
+            }
             val errorType = tab.errorType
             if (errorType != null) {
-                TabErrorPlaceholder(size = 22.dp)
+                TabErrorPlaceholder(
+                    size = 22.dp,
+                    color = errorPlaceholderColor,
+                )
             } else {
+                val resolvedFaviconUrl = remember(tab.faviconUrl, tab.url) {
+                    tab.faviconUrl?.takeIf { it.isNotBlank() }
+                        ?: OopsUrlUtils.deriveDefaultFaviconUrl(tab.url)
+                }
                 TabFaviconBadge(
-                    faviconUrl = tab.faviconUrl,
+                    faviconUrl = resolvedFaviconUrl,
                     host = host,
                     isPrivate = tab.isPrivate,
                     size = 22.dp,
@@ -129,7 +148,7 @@ internal fun TabPreviewCardHeader(
                         ?: stringResource(R.string.feature_tabs_impl_untitled_tab)
                 },
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
-                color = Color.White.copy(alpha = 0.92f),
+                color = headerForeground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
@@ -149,7 +168,7 @@ internal fun TabErrorPlaceholder(
             .size(size)
             .background(
                 color = color,
-                shape = RoundedCornerShape(percent = 24),
+                shape = CircleShape,
             ),
     )
 }

@@ -1,0 +1,2225 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "settings_sitesettings",
+    "settings_tabslinks"
+  ],
+  "items": [
+    {
+      "id": "SET-SITE-GLOBAL-ENTRY-001",
+      "area": "settings_sitesettings",
+      "title": "Global Site Settings shows ad blocking and force dark controls",
+      "priority": "P1",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-websites",
+          "action": "tap",
+          "target": {
+            "text": "Websites"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Websites"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-2-global-site-settings",
+          "action": "tap",
+          "target": {
+            "text": "Global Site Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Global Site Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-capture-global",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Block ads and trackers"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Force Dark Theme"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-back-4",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SITE-BLOCK-ADS-TOGGLE-002",
+      "area": "settings_sitesettings",
+      "title": "Block ads and trackers master toggle flips and restores",
+      "priority": "P1",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-websites",
+          "action": "tap",
+          "target": {
+            "text": "Websites"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Websites"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-2-global-site-settings",
+          "action": "tap",
+          "target": {
+            "text": "Global Site Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Global Site Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-toggle-block-ads",
+          "action": "tap",
+          "target": {
+            "text_contains": "Block ads and trackers"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Block ads and trackers"
+              },
+              "checked": false
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-restore-block-ads",
+          "action": "tap",
+          "target": {
+            "text_contains": "Block ads and trackers"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Block ads and trackers"
+              },
+              "checked": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SITE-UBLOCK-EFFECTS-003",
+      "area": "settings_sitesettings",
+      "title": "uBlock Origin ad block description and toggle effects verified",
+      "priority": "P2",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-websites",
+          "action": "tap",
+          "target": {
+            "text": "Websites"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Websites"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-2-global-site-settings",
+          "action": "tap",
+          "target": {
+            "text": "Global Site Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Global Site Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-assert-ublock-copy",
+          "action": "assert",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Block ads and trackers across websites by default with uBlock Origin"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s07-toggle-ublock",
+          "action": "tap",
+          "target": {
+            "text_contains": "Block ads and trackers"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Block ads and trackers"
+              },
+              "checked": false
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-restore-ublock",
+          "action": "tap",
+          "target": {
+            "text_contains": "Block ads and trackers"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Block ads and trackers"
+              },
+              "checked": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SITE-FORCE-DARK-004",
+      "area": "settings_sitesettings",
+      "title": "Force Dark Theme toggle flips and restores",
+      "priority": "P2",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-websites",
+          "action": "tap",
+          "target": {
+            "text": "Websites"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Websites"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-2-global-site-settings",
+          "action": "tap",
+          "target": {
+            "text": "Global Site Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Global Site Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-toggle-force-dark",
+          "action": "tap",
+          "target": {
+            "text_contains": "Force Dark Theme"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Force Dark Theme"
+              },
+              "checked": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-restore-force-dark",
+          "action": "tap",
+          "target": {
+            "text_contains": "Force Dark Theme"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Force Dark Theme"
+              },
+              "checked": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SITE-PERSIST-005",
+      "area": "settings_sitesettings",
+      "title": "Global site setting persists across relaunch and restores",
+      "priority": "P2",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-websites",
+          "action": "tap",
+          "target": {
+            "text": "Websites"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Websites"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-2-global-site-settings",
+          "action": "tap",
+          "target": {
+            "text": "Global Site Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Global Site Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-enable-force-dark",
+          "action": "tap",
+          "target": {
+            "text_contains": "Force Dark Theme"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Force Dark Theme"
+              },
+              "checked": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s08-relaunch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s09-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s10-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s11-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s12-open-1-websites",
+          "action": "tap",
+          "target": {
+            "text": "Websites"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Websites"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s13-open-2-global-site-settings",
+          "action": "tap",
+          "target": {
+            "text": "Global Site Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Global Site Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s14-verify-persist",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Force Dark Theme"
+              },
+              "checked": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-websites",
+          "action": "tap",
+          "target": {
+            "text": "Websites"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Websites"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-2-global-site-settings",
+          "action": "tap",
+          "target": {
+            "text": "Global Site Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Global Site Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-restore-force-dark",
+          "action": "tap",
+          "target": {
+            "text_contains": "Force Dark Theme"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Force Dark Theme"
+              },
+              "checked": false
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-SITE-BACK-006",
+      "area": "settings_sitesettings",
+      "title": "Back stack from Global Site Settings returns Websites then Settings",
+      "priority": "P2",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-websites",
+          "action": "tap",
+          "target": {
+            "text": "Websites"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Websites"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-2-global-site-settings",
+          "action": "tap",
+          "target": {
+            "text": "Global Site Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Global Site Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-back-websites",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Websites"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s07-back-settings",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-TABS-OPEN-LINKS-MASTER-007",
+      "area": "settings_tabslinks",
+      "title": "Tabs & links shows Open links in apps master and options",
+      "priority": "P1",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-tabs-links",
+          "action": "tap",
+          "target": {
+            "text": "Tabs & links"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tabs & links"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture-open-links",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Open links in apps"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Ask before opening"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Always"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Never"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-TABS-ASK-008",
+      "area": "settings_tabslinks",
+      "title": "Open links in apps option Ask before opening selects and restores",
+      "priority": "P2",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-tabs-links",
+          "action": "tap",
+          "target": {
+            "text": "Tabs & links"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tabs & links"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-select-option",
+          "action": "tap",
+          "target": {
+            "text": "Ask before opening"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Ask before opening"
+              },
+              "selected": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-restore-option",
+          "action": "tap",
+          "target": {
+            "text": "Ask before opening"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Ask before opening"
+              },
+              "selected": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-TABS-ALWAYS-009",
+      "area": "settings_tabslinks",
+      "title": "Open links in apps option Always selects and restores",
+      "priority": "P2",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-tabs-links",
+          "action": "tap",
+          "target": {
+            "text": "Tabs & links"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tabs & links"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-select-option",
+          "action": "tap",
+          "target": {
+            "text": "Always"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Always"
+              },
+              "selected": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-restore-option",
+          "action": "tap",
+          "target": {
+            "text": "Ask before opening"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Ask before opening"
+              },
+              "selected": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-TABS-NEVER-010",
+      "area": "settings_tabslinks",
+      "title": "Open links in apps option Never selects and restores",
+      "priority": "P2",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-tabs-links",
+          "action": "tap",
+          "target": {
+            "text": "Tabs & links"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tabs & links"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-select-option",
+          "action": "tap",
+          "target": {
+            "text": "Never"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Never"
+              },
+              "selected": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-restore-option",
+          "action": "tap",
+          "target": {
+            "text": "Ask before opening"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Ask before opening"
+              },
+              "selected": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-TABS-PERSIST-011",
+      "area": "settings_tabslinks",
+      "title": "Open links option persists across relaunch and restores",
+      "priority": "P2",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-tabs-links",
+          "action": "tap",
+          "target": {
+            "text": "Tabs & links"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tabs & links"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-select-always",
+          "action": "tap",
+          "target": {
+            "text": "Always"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Always"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s06-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-relaunch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s08-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s09-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s10-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s11-open-1-tabs-links",
+          "action": "tap",
+          "target": {
+            "text": "Tabs & links"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tabs & links"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s12-verify-persist",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Always"
+              },
+              "selected": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-tabs-links",
+          "action": "tap",
+          "target": {
+            "text": "Tabs & links"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tabs & links"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-restore-ask",
+          "action": "tap",
+          "target": {
+            "text": "Ask before opening"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Ask before opening"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s06-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-TABS-ABSENCE-COPY-012",
+      "area": "settings_tabslinks",
+      "title": "Tabs & links copy matches shipped capability without advertising absent features",
+      "priority": "P3",
+      "source_expectation": "Global Site Settings / Tabs & links strings",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-tabs-links",
+          "action": "tap",
+          "target": {
+            "text": "Tabs & links"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tabs & links"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-copy-check",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Choose how links for installed apps are handled"
+              ]
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Coming soon",
+                "Not implemented",
+                "DNS-over-HTTPS"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

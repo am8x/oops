@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="oops-fixture" content="anchor_target">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oops Fixture Anchor Target</title>
+<style>
+  html, body { margin: 0; padding: 0; font-family: sans-serif; font-size: 20px; }
+  body { background: #5E35B1; color: #ffffff; }
+  #oops-marker { position: fixed; inset: 0; z-index: 0; background: #5E35B1; }
+  #oops-content { position: relative; z-index: 1; padding: 24px; }
+  section { min-height: 70vh; padding: 24px; }
+</style>
+</head>
+<body data-marker="#5E35B1" data-marker-id="anchor_target">
+<div id="oops-marker" aria-hidden="true"></div>
+<div id="oops-content">
+  <h1 id="page-title">Anchor Target</h1>
+  <a id="anchor-back" href="/long-scroll-anchors#section-2">Back to anchors</a>
+  <section id="section-1"><h2>Section 1</h2><p>Anchor target top.</p></section>
+  <section id="section-2"><h2 id="section-2-heading">Section 2</h2><p>Target marker: ANCHOR_TARGET_TWO.</p></section>
+  <section id="section-3"><h2 id="section-3-heading">Section 3</h2><p>Target marker: ANCHOR_TARGET_THREE.</p></section>
+</div>
+</body>
+</html>

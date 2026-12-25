@@ -66,6 +66,8 @@ internal class TabThumbnailStore @Inject constructor(
     fun captureThumbnail(
         view: OopsGeckoView,
         tabId: String,
+        persistToDisk: Boolean = true,
+        isPrivate: Boolean = !persistToDisk,
         onCapturedInMemory: (() -> Unit)? = null,
         onSaved: (String?) -> Unit,
     ) {
@@ -98,10 +100,18 @@ internal class TabThumbnailStore @Inject constructor(
                             candidate
                         }
                     }
+                    thumbnailCache.markTabPrivate(tabId, isPrivate = isPrivate)
                     thumbnailCache.putPreallocated(tabId, scaledForCache)
                     onCapturedInMemory?.invoke()
-                    val savedPath = writeScaledBitmapJpeg(tabId, scaledForCache, bitmap)
-                    onSaved(savedPath)
+                    if (persistToDisk) {
+                        val savedPath = writeScaledBitmapJpeg(tabId, scaledForCache, bitmap)
+                        onSaved(savedPath)
+                    } else {
+                        if (scaledForCache !== bitmap && !bitmap.isRecycled) {
+                            bitmap.recycle()
+                        }
+                        onSaved(null)
+                    }
                 }
             },
             {

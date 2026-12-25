@@ -6,8 +6,8 @@ By participating in this project, you agree to follow our [Code of Conduct](CODE
 
 ## Reporting Issues
 
-- **Bugs**: Search existing issues first, then open one in the [issue tracker](https://github.com/am8x/oops/issues) with clear reproduction steps, expected vs. actual behavior, and your device/Android/app version (plus logs or screenshots if helpful).
-- **Security vulnerabilities**: Please do **not** open a public issue or pull request. Use GitHub's [private vulnerability reporting](https://github.com/am8x/oops/security/advisories/new) instead.
+- **Bugs**: Search existing issues first, then open one in the [issue tracker](https://github.com/Gemoed/oops/issues) with clear reproduction steps, expected vs. actual behavior, and your device/Android/app version (plus logs or screenshots if helpful).
+- **Security vulnerabilities**: Please do **not** open a public issue or pull request. Use GitHub's [private vulnerability reporting](https://github.com/Gemoed/oops/security/advisories/new) instead.
 
 ## Contributing Code
 

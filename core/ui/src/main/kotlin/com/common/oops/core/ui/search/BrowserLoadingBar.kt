@@ -16,13 +16,8 @@
 package com.common.oops.core.ui.search
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -34,11 +29,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
@@ -48,9 +46,14 @@ import com.common.oops.core.designsystem.theme.ThemePreviews
 import com.common.oops.core.model.browser.ActiveTabProgressState
 import com.common.oops.core.ui.OopsMotion
 import com.common.oops.core.ui.collectSliceWithLifecycle
+import com.common.oops.core.ui.rememberAreAnimationsEnabled
 import kotlinx.coroutines.flow.StateFlow
 
 private val LoadingBarHeight = 3.dp
+private const val MIN_VISIBLE_FRACTION = 0.05f
+private const val COMPLETION_DURATION_MS = 180
+
+private val CompletionEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 
 @Immutable
 private data class LoadingBarSlice(
@@ -71,9 +74,16 @@ fun BrowserLoadingBar(
 ) {
     if (progressStateFlow == null) return
     val slice by progressStateFlow.collectSliceWithLifecycle { state ->
+        val feedback = state.feedback
+        val hasFeedbackLifecycle = feedback.phase != com.common.oops.core.model.browser.NavigationPhase.Idle
+        val visible = if (hasFeedbackLifecycle) {
+            feedback.showLoadingIndicator && !feedback.suppressIndicatorForSubFrame
+        } else {
+            state.isLoading
+        }
         LoadingBarSlice(
-            isLoading = enabled && state.isLoading,
-            progress = state.progress,
+            isLoading = enabled && visible,
+            progress = if (hasFeedbackLifecycle) feedback.progress else state.progress,
         )
     }
     BrowserLoadingBar(
@@ -93,8 +103,50 @@ fun BrowserLoadingBar(
     modifier: Modifier = Modifier,
 ) {
     val effectsSpec = OopsMotion.standard.fastEffectsSpec<Float>()
+    val animationsEnabled = rememberAreAnimationsEnabled()
+    val clampedProgress = progress.coerceIn(0, 100)
+    val progressFraction = remember { Animatable(0f) }
+    var visible by remember { mutableStateOf(false) }
+
+    LaunchedEffect(isLoading, clampedProgress, animationsEnabled) {
+        if (isLoading && clampedProgress < 100) {
+            if (!visible) {
+                progressFraction.snapTo(0f)
+                visible = true
+            }
+            val targetFraction = if (clampedProgress > 0) {
+                clampedProgress / 100f
+            } else {
+                MIN_VISIBLE_FRACTION
+            }
+            if (animationsEnabled) {
+                progressFraction.animateTo(
+                    targetValue = targetFraction,
+                    animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+                )
+            } else {
+                progressFraction.snapTo(targetFraction)
+            }
+        } else if (visible) {
+            // Complete the bar to 100% before dismissing it, whether the page finished loading
+            // or Gecko already reported 100% progress so the indicator never hangs indefinitely.
+            if (animationsEnabled) {
+                progressFraction.animateTo(
+                    targetValue = 1f,
+                    animationSpec = tween(
+                        durationMillis = COMPLETION_DURATION_MS,
+                        easing = CompletionEasing,
+                    ),
+                )
+            } else {
+                progressFraction.snapTo(1f)
+            }
+            visible = false
+        }
+    }
+
     AnimatedVisibility(
-        visible = isLoading,
+        visible = visible,
         enter = fadeIn(animationSpec = effectsSpec),
         exit = fadeOut(animationSpec = effectsSpec),
         modifier = modifier,
@@ -115,119 +167,33 @@ fun BrowserLoadingBar(
                 )
             }
         }
-        val isDeterminate = progress in 1..99
-        val animatedProgressState = if (isDeterminate) {
-            animateFloatAsState(
-                targetValue = progress / 100f,
-                animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
-                label = "browser_loading_progress",
-            )
-        } else {
-            null
-        }
-        val indeterminatePhaseState = if (!isDeterminate) {
-            val transition = rememberInfiniteTransition(label = "browser_loading_indeterminate")
-            transition.animateFloat(
-                initialValue = 0f,
-                targetValue = 1f,
-                animationSpec = infiniteRepeatable(
-                    animation = tween(
-                        durationMillis = INDETERMINATE_DURATION_MS,
-                        easing = LinearEasing,
-                    ),
-                    repeatMode = RepeatMode.Restart,
-                ),
-                label = "browser_loading_indeterminate_phase",
-            )
-        } else {
-            null
-        }
-
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(LoadingBarHeight)
                 .clipToBounds()
-                .drawWithCache {
+                .drawBehind {
                     val brush = Brush.horizontalGradient(colors = gradientColors)
                     val strokePx = size.height
                     val halfStroke = strokePx * 0.5f
                     val cy = size.height * 0.5f
-                    onDrawBehind {
-                        val width = size.width
-                        if (width <= 0f || strokePx <= 0f) return@onDrawBehind
-                        if (animatedProgressState != null) {
-                            val fraction = animatedProgressState.value.coerceIn(0f, 1f)
-                            if (fraction > 0f) {
-                                val startX = halfStroke
-                                val endX = (width * fraction - halfStroke).coerceAtLeast(startX)
-                                drawLine(
-                                    brush = brush,
-                                    start = Offset(startX, cy),
-                                    end = Offset(endX, cy),
-                                    strokeWidth = strokePx,
-                                    cap = StrokeCap.Round,
-                                )
-                            }
-                        } else if (indeterminatePhaseState != null) {
-                            val t = indeterminatePhaseState.value
-                            drawGradientIndicatorSegment(
-                                brush = brush,
-                                width = width,
-                                cy = cy,
-                                strokePx = strokePx,
-                                startFraction = FirstLineTailEasing.transform(
-                                    ((t - 0.185f) / 0.47f).coerceIn(0f, 1f),
-                                ),
-                                endFraction = FirstLineHeadEasing.transform(
-                                    (t / 0.417f).coerceIn(0f, 1f),
-                                ),
-                            )
-                            drawGradientIndicatorSegment(
-                                brush = brush,
-                                width = width,
-                                cy = cy,
-                                strokePx = strokePx,
-                                startFraction = SecondLineTailEasing.transform(
-                                    ((t - 0.704f) / 0.296f).coerceIn(0f, 1f),
-                                ),
-                                endFraction = SecondLineHeadEasing.transform(
-                                    ((t - 0.556f) / 0.296f).coerceIn(0f, 1f),
-                                ),
-                            )
-                        }
+                    val fraction = progressFraction.value.coerceIn(0f, 1f)
+                    if (size.width <= 0f || strokePx <= 0f || fraction <= 0f) return@drawBehind
+                    val startX = halfStroke
+                    val endX = (size.width * fraction - halfStroke).coerceAtLeast(startX)
+                    if (endX > startX) {
+                        drawLine(
+                            brush = brush,
+                            start = Offset(startX, cy),
+                            end = Offset(endX, cy),
+                            strokeWidth = strokePx,
+                            cap = StrokeCap.Round,
+                        )
                     }
                 },
         )
     }
 }
-
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawGradientIndicatorSegment(
-    brush: Brush,
-    width: Float,
-    cy: Float,
-    strokePx: Float,
-    startFraction: Float,
-    endFraction: Float,
-) {
-    if (endFraction - startFraction <= 0.001f) return
-    val halfStroke = strokePx * 0.5f
-    val rawStart = width * startFraction + halfStroke
-    val rawEnd = (width * endFraction - halfStroke).coerceAtLeast(rawStart)
-    drawLine(
-        brush = brush,
-        start = Offset(rawStart, cy),
-        end = Offset(rawEnd, cy),
-        strokeWidth = strokePx,
-        cap = StrokeCap.Round,
-    )
-}
-
-private const val INDETERMINATE_DURATION_MS = 1800
-private val FirstLineHeadEasing = CubicBezierEasing(0.2f, 0f, 0.8f, 1f)
-private val FirstLineTailEasing = CubicBezierEasing(0.4f, 0f, 1f, 1f)
-private val SecondLineHeadEasing = CubicBezierEasing(0f, 0f, 0.65f, 1f)
-private val SecondLineTailEasing = CubicBezierEasing(0.1f, 0f, 0.45f, 1f)
 
 @ThemePreviews
 @Composable

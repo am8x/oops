@@ -76,7 +76,6 @@
     <string name="feature_browser_impl_page_options_button">Page options</string>
     <string name="feature_browser_impl_pinned_header">Pinned</string>
     <string name="feature_browser_impl_recent_history_header">Recent history</string>
-    <string name="feature_browser_impl_gone_incognito_title">You\'re browsing privately</string>
     <string name="feature_browser_impl_go_to_url">Go to %1$s</string>
     <string name="feature_browser_impl_untitled_page">Untitled page</string>
     <string name="feature_browser_impl_page_options_empty_url">New tab</string>
@@ -110,6 +109,7 @@
     <string name="feature_browser_impl_site_settings_force_dark_on">Dark theme forced on light websites</string>
     <string name="feature_browser_impl_site_settings_force_dark_off">Respect website theme</string>
     <string name="feature_browser_impl_security_clear_site_data">Clear cookies and site data</string>
+    <string name="feature_browser_impl_security_open_settings">Open settings</string>
     <string name="feature_browser_impl_options_blocked_trackers_count">Blocked %1$d ads and trackers</string>
     <string name="feature_browser_impl_options_blocked_trackers_hint">Problems? Disable in site settings</string>
     <string name="feature_browser_impl_security_clear_dialog_title">Clear cookies and site data?</string>
@@ -133,6 +133,7 @@
     <string name="feature_browser_impl_context_open_external_app">Open link in external app</string>
     <string name="feature_browser_impl_copied_image">Image link copied</string>
     <string name="feature_browser_impl_copied_email_address">Email address copied to clipboard</string>
+    <string name="feature_browser_impl_download_started">Download started</string>
 
     <!-- Site Settings -->
     <string name="feature_browser_impl_menu_site_settings">Site Settings</string>

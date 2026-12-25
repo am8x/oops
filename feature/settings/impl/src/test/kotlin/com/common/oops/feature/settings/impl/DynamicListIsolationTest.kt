@@ -123,7 +123,7 @@ class DynamicListIsolationTest {
         assertThat(uiState.isClearDataDialogOpen).isTrue()
         assertThat(uiState.selectedCategories).containsExactly(BrowsingDataCategory.CACHE)
         composeTestRule.onNodeWithText(
-            "$cacheLabel · ${context.getString(R.string.feature_settings_impl_clear_cache_subtitle)}",
+            context.getString(R.string.feature_settings_impl_clear_dialog_summary_header),
         ).assertIsDisplayed()
         composeTestRule.onNodeWithText(context.getString(R.string.feature_settings_impl_clear_action))
             .performClick()

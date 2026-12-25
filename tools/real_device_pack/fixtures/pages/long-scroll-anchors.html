@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="oops-fixture" content="long_scroll_anchors">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oops Fixture Long Scroll Anchors</title>
+<style>
+  html, body { margin: 0; padding: 0; font-family: sans-serif; font-size: 20px; }
+  body { background: #6D4C41; color: #ffffff; }
+  #oops-marker { position: fixed; inset: 0; z-index: 0; background: #6D4C41; }
+  #oops-content { position: relative; z-index: 1; padding: 24px; }
+  section { min-height: 70vh; padding: 24px; }
+  a { display: inline-block; margin: 8px 0; padding: 12px 18px; }
+</style>
+</head>
+<body data-marker="#6D4C41" data-marker-id="long_scroll_anchors">
+<div id="oops-marker" aria-hidden="true"></div>
+<div id="oops-content">
+  <h1 id="page-title">Long Scroll Anchors</h1>
+  <nav>
+    <a id="anchor-section-2" href="#section-2">Jump to section 2</a>
+    <a id="anchor-section-3" href="#section-3">Jump to section 3</a>
+    <a id="anchor-encoded" href="#caf%C3%A9">Jump to encoded fragment</a>
+    <a id="anchor-top" href="#top">Jump to top</a>
+    <a id="cross-page-link" href="/cross-page-link">Cross page link</a>
+    <a id="cross-page-fragment" href="/anchor-target#section-2">Cross page with fragment</a>
+  </nav>
+  <section id="section-1"><h2>Section 1</h2><p>Start section for scroll preservation checks.</p></section>
+  <section id="section-2"><h2 id="section-2-heading">Section 2</h2><p>Target marker: SECTION_TWO_TARGET.</p><p><a id="mid-page-cross-link" href="/cross-page-link">Mid-page cross link</a></p></section>
+  <section id="section-3"><h2 id="section-3-heading">Section 3</h2><p>Target marker: SECTION_THREE_TARGET.</p></section>
+  <section id="café"><h2 id="encoded-heading">Encoded Fragment</h2><p>Target marker: ENCODED_FRAGMENT_TARGET.</p></section>
+  <div id="top"><p>Top marker: TOP_TARGET.</p></div>
+</div>
+</body>
+</html>

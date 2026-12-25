@@ -26,6 +26,7 @@ internal class GeckoTabThumbnailHelper(
     private val getAttachedView: () -> OopsGeckoView?,
     private val isTabEligible: (tabId: String, view: OopsGeckoView, requireIdle: Boolean) -> Boolean,
     private val onThumbnailSaved: (tabId: String, path: String) -> Unit,
+    private val shouldPersistToDisk: (tabId: String) -> Boolean = { true },
 ) {
     fun capture(
         tabId: String,
@@ -40,12 +41,30 @@ internal class GeckoTabThumbnailHelper(
         thumbnailStore.captureThumbnail(
             view = view,
             tabId = tabId,
+            persistToDisk = shouldPersistToDisk(tabId),
+            isPrivate = !shouldPersistToDisk(tabId),
             onCapturedInMemory = onCapturedInMemory,
         ) { path ->
             if (path != null) {
                 onThumbnailSaved(tabId, path)
             }
         }
+    }
+
+    /**
+     * Captures the current viewport into the in-memory preview cache only (no disk write) right
+     * before an in-place navigation starts, so the shell can keep showing the current page
+     * instead of a blank canvas until the destination has painted.
+     */
+    fun captureTransientPreview(tabId: String) {
+        val view = eligibleCaptureView(tabId, requireIdle = false) ?: return
+        thumbnailStore.captureThumbnail(
+            view = view,
+            tabId = tabId,
+            persistToDisk = false,
+            isPrivate = !shouldPersistToDisk(tabId),
+            onCapturedInMemory = null,
+        ) {}
     }
 
     private fun eligibleCaptureView(tabId: String, requireIdle: Boolean): OopsGeckoView? {
@@ -73,7 +92,6 @@ internal class GeckoTabThumbnailHelper(
         ): Boolean = session != null &&
             view.session === session &&
             record != null &&
-            !record.isPrivate &&
             hasPaintedFirstFrame &&
             record.sessionState.error == null &&
             record.sessionState.currentUrl.isNotBlank() &&

@@ -54,16 +54,14 @@ class DockedCenterPlusButtonGestureTest {
         .getString(R.string.feature_browser_impl_new_tab_search_button)
 
     @Test
-    fun tapOpensSearchEditAndDoesNotTriggerSwipeOrPageOptions() {
+    fun tapOpensSearchEditAndDoesNotTriggerPageOptions() {
         var clicks = 0
-        var swipes = 0
         var options = 0
         composeRule.setContent {
             OopsTheme {
                 DockedCenterPlusButton(
                     onClick = { clicks++ },
                     onOpenPageOptions = { options++ },
-                    onSwipeToAdjacentTab = { swipes++ },
                 )
             }
         }
@@ -71,34 +69,11 @@ class DockedCenterPlusButtonGestureTest {
         composeRule.onNodeWithContentDescription(description).performClick()
 
         assertEquals(1, clicks)
-        assertEquals(0, swipes)
         assertEquals(0, options)
     }
 
     @Test
-    fun horizontalSwipesSwitchAdjacentTabsOnceAndDoNotOpenSearchEdit() {
-        var clicks = 0
-        val swipes = mutableListOf<Boolean>()
-        composeRule.setContent {
-            OopsTheme {
-                DockedCenterPlusButton(
-                    onClick = { clicks++ },
-                    onOpenPageOptions = {},
-                    onSwipeToAdjacentTab = { swipes += it },
-                )
-            }
-        }
-
-        val node = composeRule.onNodeWithContentDescription(description)
-        node.performTouchInput { swipeLeft() }
-        node.performTouchInput { swipeRight() }
-
-        assertEquals(listOf(true, false), swipes)
-        assertEquals(0, clicks)
-    }
-
-    @Test
-    fun disabledSwipeSettingNeverSwitchesTabs() {
+    fun horizontalDragsOnPillNeverTriggerClickOrPageOptions() {
         var clicks = 0
         var options = 0
         composeRule.setContent {
@@ -106,7 +81,6 @@ class DockedCenterPlusButtonGestureTest {
                 DockedCenterPlusButton(
                     onClick = { clicks++ },
                     onOpenPageOptions = { options++ },
-                    onSwipeToAdjacentTab = null,
                 )
             }
         }
@@ -128,7 +102,6 @@ class DockedCenterPlusButtonGestureTest {
                 DockedCenterPlusButton(
                     onClick = { clicks++ },
                     onOpenPageOptions = { options++ },
-                    onSwipeToAdjacentTab = {},
                 )
             }
         }
@@ -144,14 +117,12 @@ class DockedCenterPlusButtonGestureTest {
     @Test
     fun belowThresholdDragIsRejectedWithoutSynthesizingTap() {
         var clicks = 0
-        var swipes = 0
         var options = 0
         composeRule.setContent {
             OopsTheme {
                 DockedCenterPlusButton(
                     onClick = { clicks++ },
                     onOpenPageOptions = { options++ },
-                    onSwipeToAdjacentTab = { swipes++ },
                 )
             }
         }
@@ -161,7 +132,6 @@ class DockedCenterPlusButtonGestureTest {
         }
 
         assertEquals(0, clicks)
-        assertEquals(0, swipes)
         assertEquals(0, options)
     }
 
@@ -175,7 +145,6 @@ class DockedCenterPlusButtonGestureTest {
                     DockedCenterPlusButton(
                         onClick = { clicks++ },
                         onOpenPageOptions = {},
-                        onSwipeToAdjacentTab = {},
                     )
                     Box(
                         modifier = Modifier

@@ -16,6 +16,7 @@
 package com.common.oops.core.ui.search
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -34,10 +35,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import com.common.oops.core.designsystem.icon.OopsIcons
 import com.common.oops.core.designsystem.theme.OopsTheme
 import com.common.oops.core.designsystem.theme.ThemePreviews
+
+private val FaviconCornerShape = RoundedCornerShape(6.dp)
 
 @Composable
 fun FaviconLeadingIcon(
@@ -51,11 +53,22 @@ fun FaviconLeadingIcon(
         return
     }
     val context = LocalContext.current
+    val cachedBitmap = remember(context, faviconUrl) {
+        FaviconImageRequests.getCachedBitmap(context, faviconUrl)
+    }
+    if (cachedBitmap != null) {
+        Image(
+            bitmap = cachedBitmap,
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .size(iconSize)
+                .clip(FaviconCornerShape),
+        )
+        return
+    }
     val request = remember(context, faviconUrl) {
-        ImageRequest.Builder(context)
-            .data(faviconUrl)
-            .crossfade(true)
-            .build()
+        FaviconImageRequests.buildRequest(context, faviconUrl)
     }
     val rawFallbackPainter = painterResource(fallbackIcon)
     val tintedFallbackPainter = remember(rawFallbackPainter, fallbackTint) {
@@ -70,7 +83,7 @@ fun FaviconLeadingIcon(
         contentScale = ContentScale.Fit,
         modifier = Modifier
             .size(iconSize)
-            .clip(RoundedCornerShape(6.dp)),
+            .clip(FaviconCornerShape),
     )
 }
 

@@ -1,0 +1,2242 @@
+{
+  "inventory_version": "1.0.0",
+  "surfaces": [
+    {
+      "surface_id": "app.root",
+      "area": "onboarding",
+      "parent": null,
+      "control_or_destination": "Oops app entry/root surface",
+      "expected_item_ids": [
+        "ONB-FULL-FLOW-001"
+      ]
+    },
+    {
+      "surface_id": "area.address",
+      "area": "address",
+      "parent": "app.root",
+      "control_or_destination": "Area address",
+      "expected_item_ids": [
+        "ADDR-FOCUS-006"
+      ]
+    },
+    {
+      "surface_id": "area.archive",
+      "area": "archive",
+      "parent": "app.root",
+      "control_or_destination": "Area archive",
+      "expected_item_ids": [
+        "ARCH-EMPTY-001"
+      ]
+    },
+    {
+      "surface_id": "area.bottom_pill",
+      "area": "bottom_pill",
+      "parent": "app.root",
+      "control_or_destination": "Area bottom_pill",
+      "expected_item_ids": [
+        "PILL-PAGE-TAP-001"
+      ]
+    },
+    {
+      "surface_id": "area.downloads",
+      "area": "downloads",
+      "parent": "app.root",
+      "control_or_destination": "Area downloads",
+      "expected_item_ids": [
+        "DOWN-EMPTY-001"
+      ]
+    },
+    {
+      "surface_id": "area.home_search",
+      "area": "home_search",
+      "parent": "app.root",
+      "control_or_destination": "Area home_search",
+      "expected_item_ids": [
+        "HOME-EMPTY-001"
+      ]
+    },
+    {
+      "surface_id": "area.lifecycle_config",
+      "area": "lifecycle_config",
+      "parent": "app.root",
+      "control_or_destination": "Area lifecycle_config",
+      "expected_item_ids": [
+        "LIFE-FRESH-001"
+      ]
+    },
+    {
+      "surface_id": "area.live_web_smoke",
+      "area": "live_web_smoke",
+      "parent": "app.root",
+      "control_or_destination": "Area live_web_smoke",
+      "expected_item_ids": [
+        "LIVE-DEFAULT-SEARCH-001"
+      ]
+    },
+    {
+      "surface_id": "area.onboarding",
+      "area": "onboarding",
+      "parent": "app.root",
+      "control_or_destination": "Area onboarding",
+      "expected_item_ids": [
+        "ONB-FULL-FLOW-001"
+      ]
+    },
+    {
+      "surface_id": "area.overlays",
+      "area": "overlays",
+      "parent": "app.root",
+      "control_or_destination": "Area overlays",
+      "expected_item_ids": [
+        "OVL-PAGE-OPTIONS-SHEET-001"
+      ]
+    },
+    {
+      "surface_id": "area.private_mode",
+      "area": "private_mode",
+      "parent": "app.root",
+      "control_or_destination": "Area private_mode",
+      "expected_item_ids": [
+        "PRIV-TOGGLE-001"
+      ]
+    },
+    {
+      "surface_id": "area.settings_about",
+      "area": "settings_about",
+      "parent": "area.settings_root",
+      "control_or_destination": "Area settings_about",
+      "expected_item_ids": [
+        "SET-ABOUT-VERSION-001"
+      ]
+    },
+    {
+      "surface_id": "area.settings_addressbar",
+      "area": "settings_addressbar",
+      "parent": "area.settings_root",
+      "control_or_destination": "Area settings_addressbar",
+      "expected_item_ids": [
+        "SET-ADDR-SUGGESTIONS-009"
+      ]
+    },
+    {
+      "surface_id": "area.settings_appearance",
+      "area": "settings_appearance",
+      "parent": "area.settings_root",
+      "control_or_destination": "Area settings_appearance",
+      "expected_item_ids": [
+        "SET-APPEAR-THEME-SYSTEM-001"
+      ]
+    },
+    {
+      "surface_id": "area.settings_connections",
+      "area": "settings_connections",
+      "parent": "area.settings_root",
+      "control_or_destination": "Area settings_connections",
+      "expected_item_ids": [
+        "SET-CONN-PAGE-001"
+      ]
+    },
+    {
+      "surface_id": "area.settings_privacy",
+      "area": "settings_privacy",
+      "parent": "area.settings_root",
+      "control_or_destination": "Area settings_privacy",
+      "expected_item_ids": [
+        "SET-PRIV-TRACKING-EXPLORE-001"
+      ]
+    },
+    {
+      "surface_id": "area.settings_root",
+      "area": "settings_root",
+      "parent": "app.root",
+      "control_or_destination": "Area settings_root",
+      "expected_item_ids": [
+        "SET-ROOT-NAV-001"
+      ]
+    },
+    {
+      "surface_id": "area.settings_search",
+      "area": "settings_search",
+      "parent": "area.settings_root",
+      "control_or_destination": "Area settings_search",
+      "expected_item_ids": [
+        "SET-SEARCH-INPUT-011"
+      ]
+    },
+    {
+      "surface_id": "area.settings_sitesettings",
+      "area": "settings_sitesettings",
+      "parent": "area.settings_root",
+      "control_or_destination": "Area settings_sitesettings",
+      "expected_item_ids": [
+        "SET-SITE-GLOBAL-ENTRY-001"
+      ]
+    },
+    {
+      "surface_id": "area.settings_tabslinks",
+      "area": "settings_tabslinks",
+      "parent": "area.settings_root",
+      "control_or_destination": "Area settings_tabslinks",
+      "expected_item_ids": [
+        "SET-TABS-OPEN-LINKS-MASTER-007"
+      ]
+    },
+    {
+      "surface_id": "area.tabs",
+      "area": "tabs",
+      "parent": "app.root",
+      "control_or_destination": "Area tabs",
+      "expected_item_ids": [
+        "TABS-CREATE-001"
+      ]
+    },
+    {
+      "surface_id": "area.web_navigation",
+      "area": "web_navigation",
+      "parent": "app.root",
+      "control_or_destination": "Area web_navigation",
+      "expected_item_ids": [
+        "WEB-LOAD-BASIC-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.001",
+      "area": "onboarding",
+      "parent": "area.onboarding",
+      "control_or_destination": "Fresh-install onboarding full flow: welcome branding, all steps, Back navigation, skip and completion with per-step checkpoints",
+      "expected_item_ids": [
+        "ONB-FULL-FLOW-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.002",
+      "area": "onboarding",
+      "parent": "area.onboarding",
+      "control_or_destination": "Returning launch does not repeat onboarding and opens browser home",
+      "expected_item_ids": [
+        "ONB-RETURNING-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.003",
+      "area": "home_search",
+      "parent": "area.home_search",
+      "control_or_destination": "Home empty state shows address/search entry and chrome controls",
+      "expected_item_ids": [
+        "HOME-EMPTY-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.004",
+      "area": "home_search",
+      "parent": "area.home_search",
+      "control_or_destination": "New tab/search entry focuses input and opens keyboard",
+      "expected_item_ids": [
+        "HOME-NEWTAB-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.005",
+      "area": "home_search",
+      "parent": "area.home_search",
+      "control_or_destination": "Address entry opens search suggestions state",
+      "expected_item_ids": [
+        "HOME-SEARCH-ENTRY-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.006",
+      "area": "home_search",
+      "parent": "area.home_search",
+      "control_or_destination": "Typing in address/search shows inline suggestions and typed query",
+      "expected_item_ids": [
+        "HOME-SUGGESTIONS-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.007",
+      "area": "home_search",
+      "parent": "area.home_search",
+      "control_or_destination": "Home address/search recent history area behaves as configured",
+      "expected_item_ids": [
+        "HOME-RECENT-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.008",
+      "area": "address",
+      "parent": "area.address",
+      "control_or_destination": "Address field focus opens keyboard with accessible input",
+      "expected_item_ids": [
+        "ADDR-FOCUS-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.009",
+      "area": "address",
+      "parent": "area.address",
+      "control_or_destination": "Typing a URL and pressing Enter navigates to fixture page",
+      "expected_item_ids": [
+        "ADDR-TYPE-URL-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.010",
+      "area": "address",
+      "parent": "area.address",
+      "control_or_destination": "Submitting a search query reaches custom fixture search engine",
+      "expected_item_ids": [
+        "ADDR-SEARCH-SUBMIT-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.011",
+      "area": "address",
+      "parent": "area.address",
+      "control_or_destination": "Address input text editing and selection state preserved",
+      "expected_item_ids": [
+        "ADDR-SELECTION-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.012",
+      "area": "address",
+      "parent": "area.address",
+      "control_or_destination": "Text selection toolbar Copy action declared safe procedure",
+      "expected_item_ids": [
+        "ADDR-CLIPBOARD-COPY-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.013",
+      "area": "address",
+      "parent": "area.address",
+      "control_or_destination": "Text selection toolbar Select all declared safe procedure",
+      "expected_item_ids": [
+        "ADDR-CLIPBOARD-SELECTALL-011"
+      ]
+    },
+    {
+      "surface_id": "surface.item.014",
+      "area": "address",
+      "parent": "area.address",
+      "control_or_destination": "Editing current page URL seeds address bar and returns cleanly",
+      "expected_item_ids": [
+        "ADDR-URL-EDIT-012"
+      ]
+    },
+    {
+      "surface_id": "surface.item.015",
+      "area": "address",
+      "parent": "area.address",
+      "control_or_destination": "Backspace deletion clears stale input and suggestions",
+      "expected_item_ids": [
+        "ADDR-STALE-CLEAR-013"
+      ]
+    },
+    {
+      "surface_id": "surface.item.016",
+      "area": "address",
+      "parent": "area.address",
+      "control_or_destination": "Unreachable local port shows friendly error without raw tokens",
+      "expected_item_ids": [
+        "ADDR-UNREACHABLE-ERROR-014"
+      ]
+    },
+    {
+      "surface_id": "surface.item.017",
+      "area": "address",
+      "parent": "area.address",
+      "control_or_destination": "Address input clipboard suggestions/confirmation behavior",
+      "expected_item_ids": [
+        "ADDR-CLIPBOARD-CONFIRM-015"
+      ]
+    },
+    {
+      "surface_id": "surface.item.018",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Loading deterministic fixture page shows marker color and logs request",
+      "expected_item_ids": [
+        "WEB-LOAD-BASIC-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.019",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "In-page link navigation and Back return to previous fixture page",
+      "expected_item_ids": [
+        "WEB-BACK-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.020",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Reload button re-requests deterministic page",
+      "expected_item_ids": [
+        "WEB-RELOAD-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.021",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Pull-to-refresh gesture reloads page",
+      "expected_item_ids": [
+        "WEB-PULL-REFRESH-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.022",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Find-in-page locates matching text and shows match count",
+      "expected_item_ids": [
+        "WEB-FIND-PRESENT-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.023",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Find-in-page no-match feedback appears for absent string",
+      "expected_item_ids": [
+        "WEB-FIND-ABSENT-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.024",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Zoom controls adjust page scale and return cleanly",
+      "expected_item_ids": [
+        "WEB-ZOOM-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.025",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Desktop site toggle reloads page with desktop mode",
+      "expected_item_ids": [
+        "WEB-DESKTOP-SITE-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.026",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Site Settings sheet exposes per-site block ads/force dark controls",
+      "expected_item_ids": [
+        "WEB-SITE-SETTINGS-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.027",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Link long-press context menu Copy link confirms clipboard",
+      "expected_item_ids": [
+        "WEB-LINK-CONTEXT-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.028",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Context menu Open link in new tab loads destination",
+      "expected_item_ids": [
+        "WEB-LINK-NEWTAB-011"
+      ]
+    },
+    {
+      "surface_id": "surface.item.029",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Context menu Open link in private tab isolates navigation",
+      "expected_item_ids": [
+        "WEB-LINK-PRIVATE-012"
+      ]
+    },
+    {
+      "surface_id": "surface.item.030",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Share sheet declared safe procedure cancels and returns to app",
+      "expected_item_ids": [
+        "WEB-SHARE-SHEET-013"
+      ]
+    },
+    {
+      "surface_id": "surface.item.031",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Downloads entry opens screen and Back returns to page",
+      "expected_item_ids": [
+        "WEB-DOWNLOADS-ENTRY-014"
+      ]
+    },
+    {
+      "surface_id": "surface.item.032",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "HTTP 404 page handled without raw error tokens",
+      "expected_item_ids": [
+        "WEB-ERROR-404-015"
+      ]
+    },
+    {
+      "surface_id": "surface.item.033",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "HTTP 500 error handling and friendly copy",
+      "expected_item_ids": [
+        "WEB-ERROR-500-016"
+      ]
+    },
+    {
+      "surface_id": "surface.item.034",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Error page Retry repeats bounded load attempt with friendly result",
+      "expected_item_ids": [
+        "WEB-ERROR-RETRY-017"
+      ]
+    },
+    {
+      "surface_id": "surface.item.035",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Media fixture page loads local audio/video assets",
+      "expected_item_ids": [
+        "WEB-MEDIA-018"
+      ]
+    },
+    {
+      "surface_id": "surface.item.036",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Media play button emits playback beacon (coordinate region declared)",
+      "expected_item_ids": [
+        "WEB-MEDIA-PLAY-019"
+      ]
+    },
+    {
+      "surface_id": "surface.item.037",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Fullscreen API enter/exit via declared coordinate fixture button",
+      "expected_item_ids": [
+        "WEB-FULLSCREEN-020"
+      ]
+    },
+    {
+      "surface_id": "surface.item.038",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Runtime camera permission deny flow returns denied marker beacon",
+      "expected_item_ids": [
+        "WEB-PERMISSION-DENY-021"
+      ]
+    },
+    {
+      "surface_id": "surface.item.039",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Runtime camera permission grant handled via declared system surface procedure",
+      "expected_item_ids": [
+        "WEB-PERMISSION-GRANT-022"
+      ]
+    },
+    {
+      "surface_id": "surface.item.040",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Runtime microphone permission dialog canceled via declared Back procedure",
+      "expected_item_ids": [
+        "WEB-PERMISSION-CANCEL-023"
+      ]
+    },
+    {
+      "surface_id": "surface.item.041",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "File input opens system documents picker and cancels safely via declared procedure",
+      "expected_item_ids": [
+        "WEB-FILE-PICKER-024"
+      ]
+    },
+    {
+      "surface_id": "surface.item.042",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Redirect response follows to destination marker page",
+      "expected_item_ids": [
+        "WEB-REDIRECT-025"
+      ]
+    },
+    {
+      "surface_id": "surface.item.043",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Slow fixture response shows loading transition then marker page",
+      "expected_item_ids": [
+        "WEB-SLOW-LOADING-026"
+      ]
+    },
+    {
+      "surface_id": "surface.item.044",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Empty fixture page renders without crash",
+      "expected_item_ids": [
+        "WEB-EMPTY-PAGE-027"
+      ]
+    },
+    {
+      "surface_id": "surface.item.045",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "Offline/friendly handling with no raw tokens",
+      "expected_item_ids": [
+        "WEB-OFFLINE-ERROR-028"
+      ]
+    },
+    {
+      "surface_id": "surface.item.046",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Downloads empty state copy and entry point",
+      "expected_item_ids": [
+        "DOWN-EMPTY-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.047",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Fixture download endpoint prompts and completes download",
+      "expected_item_ids": [
+        "DOWN-PROMPT-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.048",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Completed fixture download appears in list with Finished status",
+      "expected_item_ids": [
+        "DOWN-LIST-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.049",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Long-press download enters multi-select mode",
+      "expected_item_ids": [
+        "DOWN-SELECTION-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.050",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Downloads search filters by name/site with keyboard",
+      "expected_item_ids": [
+        "DOWN-SEARCH-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.051",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Downloads search no-results state",
+      "expected_item_ids": [
+        "DOWN-SEARCH-NO-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.052",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Active slow download shows in-progress status",
+      "expected_item_ids": [
+        "DOWN-PROGRESS-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.053",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Pause all/resume all controls are handled when active downloads exist",
+      "expected_item_ids": [
+        "DOWN-PAUSE-RESUME-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.054",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Downloads overflow menu opens with available actions",
+      "expected_item_ids": [
+        "DOWN-MORE-OPTIONS-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.055",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Clear finished removes completed downloads",
+      "expected_item_ids": [
+        "DOWN-CLEAR-FINISHED-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.056",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Delete all downloads asks for confirmation and can cancel",
+      "expected_item_ids": [
+        "DOWN-DELETE-DIALOG-011"
+      ]
+    },
+    {
+      "surface_id": "surface.item.057",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Downloads type filter tabs switch empty/list states",
+      "expected_item_ids": [
+        "DOWN-FILTERS-012"
+      ]
+    },
+    {
+      "surface_id": "surface.item.058",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Downloads persist across app relaunch",
+      "expected_item_ids": [
+        "DOWN-PERSIST-013"
+      ]
+    },
+    {
+      "surface_id": "surface.item.059",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Back from Downloads returns to browser home",
+      "expected_item_ids": [
+        "DOWN-BACK-014"
+      ]
+    },
+    {
+      "surface_id": "surface.item.060",
+      "area": "downloads",
+      "parent": "area.downloads",
+      "control_or_destination": "Download item share action invokes handoff safely",
+      "expected_item_ids": [
+        "DOWN-ITEM-SHARE-015"
+      ]
+    },
+    {
+      "surface_id": "surface.item.061",
+      "area": "tabs",
+      "parent": "area.tabs",
+      "control_or_destination": "New tab action creates a tab and updates tab affordance",
+      "expected_item_ids": [
+        "TABS-CREATE-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.062",
+      "area": "tabs",
+      "parent": "area.tabs",
+      "control_or_destination": "Tab switcher opens and allows switching between tabs",
+      "expected_item_ids": [
+        "TABS-SWITCH-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.063",
+      "area": "tabs",
+      "parent": "area.tabs",
+      "control_or_destination": "Closing a tab shows Tab closed snackbar with Undo",
+      "expected_item_ids": [
+        "TABS-CLOSE-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.064",
+      "area": "tabs",
+      "parent": "area.tabs",
+      "control_or_destination": "Undo restores closed tab and dismisses snackbar",
+      "expected_item_ids": [
+        "TABS-UNDO-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.065",
+      "area": "tabs",
+      "parent": "area.tabs",
+      "control_or_destination": "Tab state persists across relaunch",
+      "expected_item_ids": [
+        "TABS-PERSIST-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.066",
+      "area": "tabs",
+      "parent": "area.tabs",
+      "control_or_destination": "Tab reorder drag gesture in switcher preserves tab",
+      "expected_item_ids": [
+        "TABS-REORDER-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.067",
+      "area": "tabs",
+      "parent": "area.tabs",
+      "control_or_destination": "Tab switcher overview and any exposed tab search/history affordance",
+      "expected_item_ids": [
+        "TABS-SEARCH-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.068",
+      "area": "private_mode",
+      "parent": "area.private_mode",
+      "control_or_destination": "Private browsing toggle enters private mode with indicator",
+      "expected_item_ids": [
+        "PRIV-TOGGLE-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.069",
+      "area": "private_mode",
+      "parent": "area.private_mode",
+      "control_or_destination": "Private tabs are isolated with counts/selection in switcher",
+      "expected_item_ids": [
+        "PRIV-ISOLATION-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.070",
+      "area": "private_mode",
+      "parent": "area.private_mode",
+      "control_or_destination": "Closing private tab shows Undo/snackbar without leaking tabs",
+      "expected_item_ids": [
+        "PRIV-CLOSE-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.071",
+      "area": "private_mode",
+      "parent": "area.private_mode",
+      "control_or_destination": "Explicit private exit closes private tabs and returns to normal",
+      "expected_item_ids": [
+        "PRIV-EXIT-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.072",
+      "area": "private_mode",
+      "parent": "area.private_mode",
+      "control_or_destination": "Private exit cleans private session and returns to normal tabs",
+      "expected_item_ids": [
+        "PRIV-EXIT-CLEANUP-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.073",
+      "area": "private_mode",
+      "parent": "area.private_mode",
+      "control_or_destination": "Private screenshot blocking ON produces expected blacked-out captures",
+      "expected_item_ids": [
+        "PRIV-SCREENSHOT-BLOCK-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.074",
+      "area": "private_mode",
+      "parent": "area.private_mode",
+      "control_or_destination": "Private screenshot blocking OFF captures non-blank private screens",
+      "expected_item_ids": [
+        "PRIV-SCREENSHOT-ALLOW-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.075",
+      "area": "private_mode",
+      "parent": "area.private_mode",
+      "control_or_destination": "Private switcher shows counts/selection and close actions",
+      "expected_item_ids": [
+        "PRIV-SWITCHER-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.076",
+      "area": "bottom_pill",
+      "parent": "area.bottom_pill",
+      "control_or_destination": "Tap on page content near bottom pill reaches page zone",
+      "expected_item_ids": [
+        "PILL-PAGE-TAP-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.077",
+      "area": "bottom_pill",
+      "parent": "area.bottom_pill",
+      "control_or_destination": "Near-pill hit target boundary routes touch to page not pill",
+      "expected_item_ids": [
+        "PILL-HIT-BOUNDARY-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.078",
+      "area": "bottom_pill",
+      "parent": "area.bottom_pill",
+      "control_or_destination": "Address-bar swipe-to-switch tabs ON switches to adjacent tab",
+      "expected_item_ids": [
+        "PILL-SWIPE-ON-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.079",
+      "area": "bottom_pill",
+      "parent": "area.bottom_pill",
+      "control_or_destination": "Swipe-to-switch context prepared with two fixture tabs",
+      "expected_item_ids": [
+        "PILL-SWIPE-CONTEXT-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.080",
+      "area": "bottom_pill",
+      "parent": "area.bottom_pill",
+      "control_or_destination": "Swipe-to-switch tabs OFF leaves active tab unchanged",
+      "expected_item_ids": [
+        "PILL-SWIPE-OFF-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.081",
+      "area": "bottom_pill",
+      "parent": "area.bottom_pill",
+      "control_or_destination": "Slow and boundary swipes on bottom bar handled safely",
+      "expected_item_ids": [
+        "PILL-SWIPE-SLOW-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.082",
+      "area": "bottom_pill",
+      "parent": "area.bottom_pill",
+      "control_or_destination": "Upward option gesture / sheet opens and Back dismisses safely",
+      "expected_item_ids": [
+        "PILL-UPWARD-SHEET-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.083",
+      "area": "bottom_pill",
+      "parent": "area.bottom_pill",
+      "control_or_destination": "Fixture link tap near bottom content navigates without pill interception",
+      "expected_item_ids": [
+        "PILL-LINK-INTERACTION-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.084",
+      "area": "archive",
+      "parent": "area.archive",
+      "control_or_destination": "Archive empty state explains archived tabs",
+      "expected_item_ids": [
+        "ARCH-EMPTY-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.085",
+      "area": "archive",
+      "parent": "area.archive",
+      "control_or_destination": "Archived tabs list/open state",
+      "expected_item_ids": [
+        "ARCH-LIST-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.086",
+      "area": "archive",
+      "parent": "area.archive",
+      "control_or_destination": "Archive search no-results state with keyboard open",
+      "expected_item_ids": [
+        "ARCH-SEARCH-EMPTY-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.087",
+      "area": "archive",
+      "parent": "area.archive",
+      "control_or_destination": "Clear archive dialog cancellation leaves archive intact",
+      "expected_item_ids": [
+        "ARCH-CLEAR-CANCEL-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.088",
+      "area": "archive",
+      "parent": "area.archive",
+      "control_or_destination": "Clear archive confirmation clears entries with feedback",
+      "expected_item_ids": [
+        "ARCH-CLEAR-CONFIRM-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.089",
+      "area": "archive",
+      "parent": "area.archive",
+      "control_or_destination": "Archive multi-select mode with picked count and select-all",
+      "expected_item_ids": [
+        "ARCH-MULTISELECT-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.090",
+      "area": "archive",
+      "parent": "area.archive",
+      "control_or_destination": "Delete archived tab with Undo restoration",
+      "expected_item_ids": [
+        "ARCH-DELETE-UNDO-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.091",
+      "area": "archive",
+      "parent": "area.archive",
+      "control_or_destination": "Restore archived tab returns it to tabs",
+      "expected_item_ids": [
+        "ARCH-RESTORE-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.092",
+      "area": "archive",
+      "parent": "area.archive",
+      "control_or_destination": "Archive state persists across relaunch/Back stack",
+      "expected_item_ids": [
+        "ARCH-PERSIST-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.093",
+      "area": "archive",
+      "parent": "area.archive",
+      "control_or_destination": "Back from Archive returns to browser home",
+      "expected_item_ids": [
+        "ARCH-BACK-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.094",
+      "area": "settings_root",
+      "parent": "area.settings_root",
+      "control_or_destination": "Settings root lists and navigates all categories",
+      "expected_item_ids": [
+        "SET-ROOT-NAV-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.095",
+      "area": "settings_root",
+      "parent": "area.settings_root",
+      "control_or_destination": "Settings root row Privacy opens Privacy",
+      "expected_item_ids": [
+        "SET-ROOT-PRIVACY-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.096",
+      "area": "settings_root",
+      "parent": "area.settings_root",
+      "control_or_destination": "Settings root row Search opens Search",
+      "expected_item_ids": [
+        "SET-ROOT-SEARCH-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.097",
+      "area": "settings_root",
+      "parent": "area.settings_root",
+      "control_or_destination": "Settings root row Appearance & behavior opens Appearance & behavior",
+      "expected_item_ids": [
+        "SET-ROOT-APPEARANCE-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.098",
+      "area": "settings_root",
+      "parent": "area.settings_root",
+      "control_or_destination": "Settings root row Secure connections opens Secure connections",
+      "expected_item_ids": [
+        "SET-ROOT-CONNECTIONS-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.099",
+      "area": "settings_root",
+      "parent": "area.settings_root",
+      "control_or_destination": "Settings root row Websites opens Websites",
+      "expected_item_ids": [
+        "SET-ROOT-WEBSITES-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.100",
+      "area": "settings_root",
+      "parent": "area.settings_root",
+      "control_or_destination": "Settings root row Global Site Settings opens Global Site Settings",
+      "expected_item_ids": [
+        "SET-ROOT-GLOBAL-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.101",
+      "area": "settings_root",
+      "parent": "area.settings_root",
+      "control_or_destination": "Settings root row Tabs & links opens Tabs & links",
+      "expected_item_ids": [
+        "SET-ROOT-TABS-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.102",
+      "area": "settings_root",
+      "parent": "area.settings_root",
+      "control_or_destination": "Settings root row About & support opens About & support",
+      "expected_item_ids": [
+        "SET-ROOT-ABOUT-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.103",
+      "area": "settings_root",
+      "parent": "area.settings_root",
+      "control_or_destination": "Settings root row Address bar opens Address bar",
+      "expected_item_ids": [
+        "SET-ROOT-ADDRESSBAR-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.104",
+      "area": "settings_root",
+      "parent": "area.settings_root",
+      "control_or_destination": "Settings root Advanced category entry",
+      "expected_item_ids": [
+        "SET-ROOT-ADVANCED-011"
+      ]
+    },
+    {
+      "surface_id": "surface.item.105",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Settings search input focuses with keyboard",
+      "expected_item_ids": [
+        "SET-SEARCH-INPUT-011"
+      ]
+    },
+    {
+      "surface_id": "surface.item.106",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Settings search shows matching results",
+      "expected_item_ids": [
+        "SET-SEARCH-RESULTS-012"
+      ]
+    },
+    {
+      "surface_id": "surface.item.107",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Settings search no-results state",
+      "expected_item_ids": [
+        "SET-SEARCH-NO-RESULTS-013"
+      ]
+    },
+    {
+      "surface_id": "surface.item.108",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Selecting a search result navigates and preserves back stack",
+      "expected_item_ids": [
+        "SET-SEARCH-NAVIGATE-014"
+      ]
+    },
+    {
+      "surface_id": "surface.item.109",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Settings search IME open/close preserves query and layout insets",
+      "expected_item_ids": [
+        "SET-SEARCH-IME-015"
+      ]
+    },
+    {
+      "surface_id": "surface.item.110",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Settings search clear action resets query and results",
+      "expected_item_ids": [
+        "SET-SEARCH-CLEAR-016"
+      ]
+    },
+    {
+      "surface_id": "surface.item.111",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Settings search indexes bangs setting and navigates to row",
+      "expected_item_ids": [
+        "SET-SEARCH-TOPIC-INDEX-017"
+      ]
+    },
+    {
+      "surface_id": "surface.item.112",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "Tracking protection entry shows protection levels and descriptions",
+      "expected_item_ids": [
+        "SET-PRIV-TRACKING-EXPLORE-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.113",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "Tracking protection Strict option selects and persists",
+      "expected_item_ids": [
+        "SET-PRIV-TRACKING-STRICT-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.114",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "Tracking protection Off option shows no-protection description",
+      "expected_item_ids": [
+        "SET-PRIV-TRACKING-OFF-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.115",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "Cookie banner handling options/private/normal selection",
+      "expected_item_ids": [
+        "SET-PRIV-COOKIE-BANNER-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.116",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "Global Privacy Control toggle flips with visible state",
+      "expected_item_ids": [
+        "SET-PRIV-GPC-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.117",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "Block private screenshots toggle changes and persists state",
+      "expected_item_ids": [
+        "SET-PRIV-PRIVATE-SHOTS-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.118",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "Clear browsing data page shows all deletion categories",
+      "expected_item_ids": [
+        "SET-PRIV-CLEAR-PAGE-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.119",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "Clear browsing data confirmation summary accurately deletes selected categories only",
+      "expected_item_ids": [
+        "SET-PRIV-CLEAR-CONFIRM-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.120",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "Empty clear-data selection guard prevents destructive action",
+      "expected_item_ids": [
+        "SET-PRIV-CLEAR-EMPTY-GUARD-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.121",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "Clear browsing data cancel keeps page and data untouched",
+      "expected_item_ids": [
+        "SET-PRIV-CLEAR-CANCEL-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.122",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "HTTPS-Only Mode default options and scope are visible",
+      "expected_item_ids": [
+        "SET-PRIV-HTTPS-DEFAULT-011"
+      ]
+    },
+    {
+      "surface_id": "surface.item.123",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "HTTPS-Only Off allows local HTTP fixture navigation and persists",
+      "expected_item_ids": [
+        "SET-PRIV-HTTPS-OFF-012"
+      ]
+    },
+    {
+      "surface_id": "surface.item.124",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "HTTPS-Only ON all tabs blocks HTTP fixture with secure-connection error",
+      "expected_item_ids": [
+        "SET-PRIV-HTTPS-ALL-013"
+      ]
+    },
+    {
+      "surface_id": "surface.item.125",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "HTTPS-Only private-tabs-only option persists across page navigation",
+      "expected_item_ids": [
+        "SET-PRIV-HTTPS-PRIVATE-014"
+      ]
+    },
+    {
+      "surface_id": "surface.item.126",
+      "area": "settings_privacy",
+      "parent": "area.settings_privacy",
+      "control_or_destination": "Back navigation from Privacy returns to Settings root",
+      "expected_item_ids": [
+        "SET-PRIV-BACK-015"
+      ]
+    },
+    {
+      "surface_id": "surface.item.127",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Default search engine picker lists and selects engines",
+      "expected_item_ids": [
+        "SET-SRCH-ENGINE-PICKER-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.128",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Show search suggestions toggle flips and restores",
+      "expected_item_ids": [
+        "SET-SRCH-SUGGESTIONS-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.129",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Show recent searches toggle flips and restores",
+      "expected_item_ids": [
+        "SET-SRCH-RECENT-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.130",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Enable !bangs toggle changes state and restores",
+      "expected_item_ids": [
+        "SET-SRCH-BANGS-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.131",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Show clipboard suggestions toggle flips and restores",
+      "expected_item_ids": [
+        "SET-SRCH-CLIPBOARD-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.132",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Search browsing history toggle flips and restores",
+      "expected_item_ids": [
+        "SET-SRCH-BROWSING-HISTORY-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.133",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Search bookmarks toggle flips and restores",
+      "expected_item_ids": [
+        "SET-SRCH-BOOKMARKS-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.134",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Autocomplete URLs toggle flips and restores",
+      "expected_item_ids": [
+        "SET-SRCH-AUTOCOMPLETE-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.135",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Auto-open keyboard toggle flips and restores",
+      "expected_item_ids": [
+        "SET-SRCH-AUTO-KEYBOARD-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.136",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Custom search engine can be added with URL template validation",
+      "expected_item_ids": [
+        "SET-SRCH-CUSTOM-ADD-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.137",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Custom search engine form rejects blank/invalid input with copy",
+      "expected_item_ids": [
+        "SET-SRCH-CUSTOM-VALIDATION-011"
+      ]
+    },
+    {
+      "surface_id": "surface.item.138",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Invalid custom engine URL is rejected with error copy",
+      "expected_item_ids": [
+        "SET-SRCH-CUSTOM-INVALID-012"
+      ]
+    },
+    {
+      "surface_id": "surface.item.139",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Duplicate custom engine name/URL handling",
+      "expected_item_ids": [
+        "SET-SRCH-CUSTOM-DUPLICATE-013"
+      ]
+    },
+    {
+      "surface_id": "surface.item.140",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Custom search engine edit/delete removes residual test engine",
+      "expected_item_ids": [
+        "SET-SRCH-CUSTOM-DELETE-014"
+      ]
+    },
+    {
+      "surface_id": "surface.item.141",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Custom fixture engine selection routes searches to local fixture server",
+      "expected_item_ids": [
+        "SET-SRCH-CUSTOM-SELECT-015"
+      ]
+    },
+    {
+      "surface_id": "surface.item.142",
+      "area": "settings_search",
+      "parent": "area.settings_search",
+      "control_or_destination": "Default engine fallback remains selectable after custom engine flows",
+      "expected_item_ids": [
+        "SET-SRCH-CUSTOM-FALLBACK-016"
+      ]
+    },
+    {
+      "surface_id": "surface.item.143",
+      "area": "settings_connections",
+      "parent": "area.settings_connections",
+      "control_or_destination": "Secure connections page shows HTTPS-Only Mode and no advertising for absent DNS/proxy features",
+      "expected_item_ids": [
+        "SET-CONN-PAGE-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.144",
+      "area": "settings_connections",
+      "parent": "area.settings_connections",
+      "control_or_destination": "Secure connections subtitle matches HTTPS-only contract copy",
+      "expected_item_ids": [
+        "SET-CONN-SUBTITLE-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.145",
+      "area": "settings_appearance",
+      "parent": "area.settings_appearance",
+      "control_or_destination": "Theme System default option selectable and persisted",
+      "expected_item_ids": [
+        "SET-APPEAR-THEME-SYSTEM-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.146",
+      "area": "settings_appearance",
+      "parent": "area.settings_appearance",
+      "control_or_destination": "Theme Light option applies and restores",
+      "expected_item_ids": [
+        "SET-APPEAR-THEME-LIGHT-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.147",
+      "area": "settings_appearance",
+      "parent": "area.settings_appearance",
+      "control_or_destination": "Theme Dark option applies and restores",
+      "expected_item_ids": [
+        "SET-APPEAR-THEME-DARK-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.148",
+      "area": "settings_appearance",
+      "parent": "area.settings_appearance",
+      "control_or_destination": "Dynamic colors toggle flips and restores",
+      "expected_item_ids": [
+        "SET-APPEAR-DYNAMIC-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.149",
+      "area": "settings_appearance",
+      "parent": "area.settings_appearance",
+      "control_or_destination": "Pull to refresh gesture setting toggles and restores",
+      "expected_item_ids": [
+        "SET-APPEAR-GESTURES-PULL-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.150",
+      "area": "settings_appearance",
+      "parent": "area.settings_appearance",
+      "control_or_destination": "Scroll to hide toolbar setting toggles and restores",
+      "expected_item_ids": [
+        "SET-APPEAR-GESTURES-SCROLL-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.151",
+      "area": "settings_appearance",
+      "parent": "area.settings_appearance",
+      "control_or_destination": "Swipe address bar to switch tabs gesture setting toggles and restores",
+      "expected_item_ids": [
+        "SET-APPEAR-GESTURES-SWIPE-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.152",
+      "area": "settings_appearance",
+      "parent": "area.settings_appearance",
+      "control_or_destination": "Appearance toolbar/gesture section and preview rendering",
+      "expected_item_ids": [
+        "SET-APPEAR-TOOLBAR-PREVIEW-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.153",
+      "area": "settings_addressbar",
+      "parent": "area.settings_addressbar",
+      "control_or_destination": "Address bar Show search suggestions toggle",
+      "expected_item_ids": [
+        "SET-ADDR-SUGGESTIONS-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.154",
+      "area": "settings_addressbar",
+      "parent": "area.settings_addressbar",
+      "control_or_destination": "Address bar Show recent searches toggle",
+      "expected_item_ids": [
+        "SET-ADDR-RECENT-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.155",
+      "area": "settings_addressbar",
+      "parent": "area.settings_addressbar",
+      "control_or_destination": "Address bar Show clipboard suggestions toggle",
+      "expected_item_ids": [
+        "SET-ADDR-CLIPBOARD-011"
+      ]
+    },
+    {
+      "surface_id": "surface.item.156",
+      "area": "settings_addressbar",
+      "parent": "area.settings_addressbar",
+      "control_or_destination": "Address bar Autocomplete URLs toggle",
+      "expected_item_ids": [
+        "SET-ADDR-AUTOCOMPLETE-012"
+      ]
+    },
+    {
+      "surface_id": "surface.item.157",
+      "area": "settings_addressbar",
+      "parent": "area.settings_addressbar",
+      "control_or_destination": "Address bar Auto-open keyboard toggle",
+      "expected_item_ids": [
+        "SET-ADDR-AUTO-KEYBOARD-013"
+      ]
+    },
+    {
+      "surface_id": "surface.item.158",
+      "area": "settings_addressbar",
+      "parent": "area.settings_addressbar",
+      "control_or_destination": "Address bar Search browsing history toggle",
+      "expected_item_ids": [
+        "SET-ADDR-HISTORY-014"
+      ]
+    },
+    {
+      "surface_id": "surface.item.159",
+      "area": "settings_addressbar",
+      "parent": "area.settings_addressbar",
+      "control_or_destination": "Address bar Search bookmarks toggle",
+      "expected_item_ids": [
+        "SET-ADDR-BOOKMARKS-015"
+      ]
+    },
+    {
+      "surface_id": "surface.item.160",
+      "area": "settings_addressbar",
+      "parent": "area.settings_addressbar",
+      "control_or_destination": "Address bar toggle persists across relaunch and restores",
+      "expected_item_ids": [
+        "SET-ADDR-PERSIST-016"
+      ]
+    },
+    {
+      "surface_id": "surface.item.161",
+      "area": "settings_addressbar",
+      "parent": "area.settings_addressbar",
+      "control_or_destination": "Back from Address bar returns to Settings root",
+      "expected_item_ids": [
+        "SET-ADDR-BACK-017"
+      ]
+    },
+    {
+      "surface_id": "surface.item.162",
+      "area": "settings_sitesettings",
+      "parent": "area.settings_sitesettings",
+      "control_or_destination": "Global Site Settings shows ad blocking and force dark controls",
+      "expected_item_ids": [
+        "SET-SITE-GLOBAL-ENTRY-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.163",
+      "area": "settings_sitesettings",
+      "parent": "area.settings_sitesettings",
+      "control_or_destination": "Block ads and trackers master toggle flips and restores",
+      "expected_item_ids": [
+        "SET-SITE-BLOCK-ADS-TOGGLE-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.164",
+      "area": "settings_sitesettings",
+      "parent": "area.settings_sitesettings",
+      "control_or_destination": "uBlock Origin ad block description and toggle effects verified",
+      "expected_item_ids": [
+        "SET-SITE-UBLOCK-EFFECTS-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.165",
+      "area": "settings_sitesettings",
+      "parent": "area.settings_sitesettings",
+      "control_or_destination": "Force Dark Theme toggle flips and restores",
+      "expected_item_ids": [
+        "SET-SITE-FORCE-DARK-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.166",
+      "area": "settings_sitesettings",
+      "parent": "area.settings_sitesettings",
+      "control_or_destination": "Global site setting persists across relaunch and restores",
+      "expected_item_ids": [
+        "SET-SITE-PERSIST-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.167",
+      "area": "settings_sitesettings",
+      "parent": "area.settings_sitesettings",
+      "control_or_destination": "Back stack from Global Site Settings returns Websites then Settings",
+      "expected_item_ids": [
+        "SET-SITE-BACK-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.168",
+      "area": "settings_tabslinks",
+      "parent": "area.settings_tabslinks",
+      "control_or_destination": "Tabs & links shows Open links in apps master and options",
+      "expected_item_ids": [
+        "SET-TABS-OPEN-LINKS-MASTER-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.169",
+      "area": "settings_tabslinks",
+      "parent": "area.settings_tabslinks",
+      "control_or_destination": "Open links in apps option Ask before opening selects and restores",
+      "expected_item_ids": [
+        "SET-TABS-ASK-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.170",
+      "area": "settings_tabslinks",
+      "parent": "area.settings_tabslinks",
+      "control_or_destination": "Open links in apps option Always selects and restores",
+      "expected_item_ids": [
+        "SET-TABS-ALWAYS-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.171",
+      "area": "settings_tabslinks",
+      "parent": "area.settings_tabslinks",
+      "control_or_destination": "Open links in apps option Never selects and restores",
+      "expected_item_ids": [
+        "SET-TABS-NEVER-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.172",
+      "area": "settings_tabslinks",
+      "parent": "area.settings_tabslinks",
+      "control_or_destination": "Open links option persists across relaunch and restores",
+      "expected_item_ids": [
+        "SET-TABS-PERSIST-011"
+      ]
+    },
+    {
+      "surface_id": "surface.item.173",
+      "area": "settings_tabslinks",
+      "parent": "area.settings_tabslinks",
+      "control_or_destination": "Tabs & links copy matches shipped capability without advertising absent features",
+      "expected_item_ids": [
+        "SET-TABS-ABSENCE-COPY-012"
+      ]
+    },
+    {
+      "surface_id": "surface.item.174",
+      "area": "settings_about",
+      "parent": "area.settings_about",
+      "control_or_destination": "About & support shows app information, legal, and contact rows",
+      "expected_item_ids": [
+        "SET-ABOUT-VERSION-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.175",
+      "area": "settings_about",
+      "parent": "area.settings_about",
+      "control_or_destination": "App info row shows version copy and clipboard confirmation",
+      "expected_item_ids": [
+        "SET-ABOUT-COPY-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.176",
+      "area": "settings_about",
+      "parent": "area.settings_about",
+      "control_or_destination": "Terms and privacy policy loads configured official URL and Back returns",
+      "expected_item_ids": [
+        "SET-ABOUT-TERMS-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.177",
+      "area": "settings_about",
+      "parent": "area.settings_about",
+      "control_or_destination": "Terms & privacy error/retry/Back handling when network fails",
+      "expected_item_ids": [
+        "SET-ABOUT-TERMS-ERROR-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.178",
+      "area": "settings_about",
+      "parent": "area.settings_about",
+      "control_or_destination": "Open source licenses list accessible from About",
+      "expected_item_ids": [
+        "SET-ABOUT-LICENSES-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.179",
+      "area": "settings_about",
+      "parent": "area.settings_about",
+      "control_or_destination": "Open source license list item opens detail/search state",
+      "expected_item_ids": [
+        "SET-ABOUT-LICENSES-DETAIL-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.180",
+      "area": "settings_about",
+      "parent": "area.settings_about",
+      "control_or_destination": "Back from licenses returns to About & support",
+      "expected_item_ids": [
+        "SET-ABOUT-LICENSES-BACK-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.181",
+      "area": "settings_about",
+      "parent": "area.settings_about",
+      "control_or_destination": "Send feedback external email handoff uses declared safe procedure and cancels cleanly",
+      "expected_item_ids": [
+        "SET-ABOUT-FEEDBACK-HANDOFF-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.182",
+      "area": "settings_about",
+      "parent": "area.settings_about",
+      "control_or_destination": "About/support copy and clipboard/legal policy absence claims are accurate",
+      "expected_item_ids": [
+        "SET-ABOUT-CLIPBOARD-POLICY-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.183",
+      "area": "settings_about",
+      "parent": "area.settings_about",
+      "control_or_destination": "Back from About & support returns to Settings root",
+      "expected_item_ids": [
+        "SET-ABOUT-BACK-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.184",
+      "area": "overlays",
+      "parent": "area.overlays",
+      "control_or_destination": "Page options sheet opens, shows actions, and Back dismisses",
+      "expected_item_ids": [
+        "OVL-PAGE-OPTIONS-SHEET-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.185",
+      "area": "overlays",
+      "parent": "area.overlays",
+      "control_or_destination": "Snackbar with Undo confirms action or restores state",
+      "expected_item_ids": [
+        "OVL-SNACKBAR-UNDO-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.186",
+      "area": "overlays",
+      "parent": "area.overlays",
+      "control_or_destination": "Snackbar auto-dismisses after bounded timeout",
+      "expected_item_ids": [
+        "OVL-SNACKBAR-DISMISS-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.187",
+      "area": "overlays",
+      "parent": "area.overlays",
+      "control_or_destination": "Confirmation dialog Cancel leaves underlying state intact",
+      "expected_item_ids": [
+        "OVL-DIALOG-CANCEL-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.188",
+      "area": "overlays",
+      "parent": "area.overlays",
+      "control_or_destination": "Confirmation dialog confirm executes action with feedback",
+      "expected_item_ids": [
+        "OVL-DIALOG-CONFIRM-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.189",
+      "area": "overlays",
+      "parent": "area.overlays",
+      "control_or_destination": "System Back pops one destination at a time preserving previous state",
+      "expected_item_ids": [
+        "OVL-SYSTEM-BACK-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.190",
+      "area": "overlays",
+      "parent": "area.overlays",
+      "control_or_destination": "Keyboard opens/closes with content visible above IME",
+      "expected_item_ids": [
+        "OVL-IME-INSET-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.191",
+      "area": "overlays",
+      "parent": "area.overlays",
+      "control_or_destination": "No-results UI stays above open keyboard and remains readable",
+      "expected_item_ids": [
+        "OVL-NO-RESULTS-KEYBOARD-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.192",
+      "area": "overlays",
+      "parent": "area.overlays",
+      "control_or_destination": "Bottom sheet overlay semantic visibility and dismiss state",
+      "expected_item_ids": [
+        "OVL-BOTTOM-SHEET-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.193",
+      "area": "overlays",
+      "parent": "area.overlays",
+      "control_or_destination": "Predictive Back gesture/key preserves app state and exits cleanly",
+      "expected_item_ids": [
+        "OVL-PREDICTIVE-BACK-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.194",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Fresh-install lifecycle state shows onboarding",
+      "expected_item_ids": [
+        "LIFE-FRESH-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.195",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Returning user launch opens browser home directly",
+      "expected_item_ids": [
+        "LIFE-RETURNING-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.196",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Warm relaunch returns to expected app surface without crash",
+      "expected_item_ids": [
+        "LIFE-RELAUNCH-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.197",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Normal rotation/resize configuration preserves responsive browser home",
+      "expected_item_ids": [
+        "LIFE-ROTATION-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.198",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Dark theme configuration applies across app and restores",
+      "expected_item_ids": [
+        "LIFE-DARK-THEME-005"
+      ]
+    },
+    {
+      "surface_id": "surface.item.199",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Light theme configuration applies across app and restores",
+      "expected_item_ids": [
+        "LIFE-LIGHT-THEME-006"
+      ]
+    },
+    {
+      "surface_id": "surface.item.200",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Dynamic color configuration applies and restores",
+      "expected_item_ids": [
+        "LIFE-DYNAMIC-COLOR-007"
+      ]
+    },
+    {
+      "surface_id": "surface.item.201",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Enlarged font scale configuration remains readable and accessible",
+      "expected_item_ids": [
+        "LIFE-FONT-SCALE-008"
+      ]
+    },
+    {
+      "surface_id": "surface.item.202",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Keyboard open/closed lifecycle transitions preserve input state",
+      "expected_item_ids": [
+        "LIFE-IME-OPEN-009"
+      ]
+    },
+    {
+      "surface_id": "surface.item.203",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Landscape/adaptive window layout applicability and navigation state",
+      "expected_item_ids": [
+        "LIFE-LANDSCAPE-010"
+      ]
+    },
+    {
+      "surface_id": "surface.item.204",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Locale/configuration copy coverage across Settings root",
+      "expected_item_ids": [
+        "LIFE-LOCALE-011"
+      ]
+    },
+    {
+      "surface_id": "surface.item.205",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Online network transition loads local fixture page",
+      "expected_item_ids": [
+        "LIFE-ONLINE-012"
+      ]
+    },
+    {
+      "surface_id": "surface.item.206",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Offline/unreachable network error handling without crash",
+      "expected_item_ids": [
+        "LIFE-OFFLINE-013"
+      ]
+    },
+    {
+      "surface_id": "surface.item.207",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Process relaunch preserves settings/state persistence",
+      "expected_item_ids": [
+        "LIFE-PROCDEATH-014"
+      ]
+    },
+    {
+      "surface_id": "surface.item.208",
+      "area": "lifecycle_config",
+      "parent": "area.lifecycle_config",
+      "control_or_destination": "Adaptive/window resize applicability recorded for current device",
+      "expected_item_ids": [
+        "LIFE-CONFIG-ADAPTIVE-015"
+      ]
+    },
+    {
+      "surface_id": "surface.item.209",
+      "area": "live_web_smoke",
+      "parent": "area.live_web_smoke",
+      "control_or_destination": "Default public search engine loads app-owned browser surface",
+      "expected_item_ids": [
+        "LIVE-DEFAULT-SEARCH-001"
+      ]
+    },
+    {
+      "surface_id": "surface.item.210",
+      "area": "live_web_smoke",
+      "parent": "area.live_web_smoke",
+      "control_or_destination": "Public HTTPS page navigation keeps app browser chrome functional",
+      "expected_item_ids": [
+        "LIVE-HTTPS-NAV-002"
+      ]
+    },
+    {
+      "surface_id": "surface.item.211",
+      "area": "live_web_smoke",
+      "parent": "area.live_web_smoke",
+      "control_or_destination": "Live page plus new tab leaves browser usable with tab controls",
+      "expected_item_ids": [
+        "LIVE-NEWTAB-003"
+      ]
+    },
+    {
+      "surface_id": "surface.item.212",
+      "area": "live_web_smoke",
+      "parent": "area.live_web_smoke",
+      "control_or_destination": "Live page Back navigation remains app-owned and bounded",
+      "expected_item_ids": [
+        "LIVE-BACK-004"
+      ]
+    },
+    {
+      "surface_id": "surface.item.213",
+      "area": "live_web_smoke",
+      "parent": "area.live_web_smoke",
+      "control_or_destination": "Live redirect variability classified as environment context, not app defect",
+      "expected_item_ids": [
+        "LIVE-REDIRECT-005"
+      ]
+    },
+    {
+      "surface_id": "surface.042.1",
+      "area": "home_search",
+      "parent": "area.home_search",
+      "control_or_destination": "042 verification surface for HOME-FIRST-SEARCH-ZERO-016",
+      "expected_item_ids": [
+        "HOME-FIRST-SEARCH-ZERO-016"
+      ]
+    },
+    {
+      "surface_id": "surface.042.2",
+      "area": "home_search",
+      "parent": "area.home_search",
+      "control_or_destination": "042 verification surface for HOME-PRIVATE-SEARCH-017",
+      "expected_item_ids": [
+        "HOME-PRIVATE-SEARCH-017"
+      ]
+    },
+    {
+      "surface_id": "surface.042.3",
+      "area": "private_mode",
+      "parent": "area.private_mode",
+      "control_or_destination": "042 verification surface for TABS-PRIVATE-PREVIEW-ISOLATION-025",
+      "expected_item_ids": [
+        "TABS-PRIVATE-PREVIEW-ISOLATION-025"
+      ]
+    },
+    {
+      "surface_id": "surface.042.4",
+      "area": "tabs",
+      "parent": "area.tabs",
+      "control_or_destination": "042 verification surface for TABS-STACK-TWO-SLOT-024",
+      "expected_item_ids": [
+        "TABS-STACK-TWO-SLOT-024"
+      ]
+    },
+    {
+      "surface_id": "surface.042.5",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "042 verification surface for WEB-ANCHOR-ENCODED-031",
+      "expected_item_ids": [
+        "WEB-ANCHOR-ENCODED-031"
+      ]
+    },
+    {
+      "surface_id": "surface.042.6",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "042 verification surface for WEB-ANCHOR-SCROLL-029",
+      "expected_item_ids": [
+        "WEB-ANCHOR-SCROLL-029"
+      ]
+    },
+    {
+      "surface_id": "surface.042.7",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "042 verification surface for WEB-ANCHOR-TOP-030",
+      "expected_item_ids": [
+        "WEB-ANCHOR-TOP-030"
+      ]
+    },
+    {
+      "surface_id": "surface.042.8",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "042 verification surface for WEB-BACK-RESTORE-037",
+      "expected_item_ids": [
+        "WEB-BACK-RESTORE-037"
+      ]
+    },
+    {
+      "surface_id": "surface.042.9",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "042 verification surface for WEB-CACHEABLE-034",
+      "expected_item_ids": [
+        "WEB-CACHEABLE-034"
+      ]
+    },
+    {
+      "surface_id": "surface.042.10",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "042 verification surface for WEB-CROSS-FRAGMENT-032",
+      "expected_item_ids": [
+        "WEB-CROSS-FRAGMENT-032"
+      ]
+    },
+    {
+      "surface_id": "surface.042.11",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "042 verification surface for WEB-NONPAGE-035",
+      "expected_item_ids": [
+        "WEB-NONPAGE-035"
+      ]
+    },
+    {
+      "surface_id": "surface.042.12",
+      "area": "web_navigation",
+      "parent": "area.web_navigation",
+      "control_or_destination": "042 verification surface for WEB-SLOW-033",
+      "expected_item_ids": [
+        "WEB-SLOW-033"
+      ]
+    }
+  ],
+  "incidental_selectors": [
+    {
+      "content_desc": "Oops logo"
+    },
+    {
+      "class": "android.widget.ScrollView"
+    },
+    {
+      "class": "android.widget.EditText"
+    },
+    {
+      "content_desc_contains": "Navigate up"
+    }
+  ]
+}

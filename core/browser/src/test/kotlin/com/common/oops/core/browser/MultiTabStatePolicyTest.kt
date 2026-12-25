@@ -70,14 +70,14 @@ class MultiTabStatePolicyTest {
     }
 
     @Test
-    fun `closing last tab in mode never crosses private boundary and selects older same-mode tab`() {
+    fun `closing last tab in mode falls back to remaining open tab and prefers same-mode neighbor`() {
         store.openNewTab(url = "https://old.test", tabId = "old", isPrivate = false)
         currentTime += 100_000_000L
         store.openNewTab(url = "https://private.test", tabId = "priv", isPrivate = true)
 
-        // Closing the only private tab must NOT fall back to the normal tab.
+        // Closing the only private tab falls back to the remaining normal tab in the unified space.
         store.closeTab("priv")
-        assertNull(store.selectedTabId)
+        assertEquals("old", store.selectedTabId)
         assertEquals(listOf("old"), store.tabs.map { it.id })
 
         // Closing a fresh normal tab falls back to older remaining normal tab regardless of age.
@@ -87,17 +87,17 @@ class MultiTabStatePolicyTest {
     }
 
     @Test
-    fun `batch close never crosses private boundary and private tabs are non-undoable`() {
+    fun `batch close falls back to remaining open tab and private tabs are non-undoable`() {
         store.openNewTab(url = "https://normal.test", tabId = "normal")
         currentTime += 100_000_000L
         store.openNewTab(url = "https://private.test", tabId = "private", isPrivate = true)
 
         store.closeTabs(setOf("private"))
 
-        assertNull(store.selectedTabId)
+        assertEquals("normal", store.selectedTabId)
         assertEquals(listOf("normal"), store.tabs.map { it.id })
         assertTrue(store.undoCloseTabs().isEmpty())
-        assertNull(store.selectedTabId)
+        assertEquals("normal", store.selectedTabId)
     }
 
     @Test

@@ -1,0 +1,405 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "onboarding"
+  ],
+  "items": [
+    {
+      "id": "ONB-FULL-FLOW-001",
+      "area": "onboarding",
+      "title": "Fresh-install onboarding full flow: welcome branding, all steps, Back navigation, skip and completion with per-step checkpoints",
+      "priority": "P1",
+      "source_expectation": "Onboarding strings feature_onboarding_impl_* CTA labels, welcome/highlights/ads/set-default copy, and back/skip behavior",
+      "baseline": "fresh_install",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "screen_contains",
+          "texts": [
+            "Let me in"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Let me in"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s02-capture-welcome",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "accessibility_named",
+              "selector": {
+                "content_desc": "Let me in"
+              }
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "The web,"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Let me in"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s03-tap-start",
+          "action": "tap",
+          "target": {
+            "content_desc": "Let me in"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Go on"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Trackers get the boot"
+              ]
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Let me in"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-checkpoint-step2",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Does the job,"
+              ]
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Go on"
+              }
+            },
+            {
+              "kind": "accessibility_named",
+              "selector": {
+                "text": "Go on"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s05-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Let me in"
+              ]
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "Let me in"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s06-tap-start-again",
+          "action": "tap",
+          "target": {
+            "content_desc": "Let me in"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Go on"
+              ]
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Let me in"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s07-tap-highlights",
+          "action": "tap",
+          "target": {
+            "text": "Go on"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Block ads and trackers"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Ads and trackers"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s08-checkpoint-step3",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Onward"
+              }
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "aren"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s09-tap-onward",
+          "action": "tap",
+          "target": {
+            "text": "Onward"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Forwarded links"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Set default"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Not now"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s10-checkpoint-step4",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Set default"
+              }
+            },
+            {
+              "kind": "accessibility_named",
+              "selector": {
+                "text": "Set default"
+              }
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Not now"
+              }
+            },
+            {
+              "kind": "accessibility_named",
+              "selector": {
+                "text": "Not now"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s11-finish-skip",
+          "action": "tap",
+          "target": {
+            "text": "Not now"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Let me in"
+              ]
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Forwarded links"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s12-checkpoint-home",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Search or enter an address"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Private mode off"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Continuous single-item walkthrough exercising welcome, step2 highlights, Back to welcome, step2 again, step3 ad-block, step4 set-default copy/CTAs, Not now skip, and browser home; every distinct state has a screenshot checkpoint and continuous video without mid-flow baseline resets"
+    },
+    {
+      "id": "ONB-RETURNING-002",
+      "area": "onboarding",
+      "title": "Returning launch does not repeat onboarding and opens browser home",
+      "priority": "P1",
+      "source_expectation": "Returning-user launch behavior",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-verify-returning",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Let me in"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Search or enter an address"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Private mode off"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    }
+  ]
+}

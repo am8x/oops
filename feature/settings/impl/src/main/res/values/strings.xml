@@ -56,7 +56,7 @@
     <string name="feature_settings_impl_clear_browsing_data_subtitle">Delete history, cookies, cache, and site data</string>
     <string name="feature_settings_impl_clear_browsing_data_page_subtitle">Choose what to delete</string>
     <string name="feature_settings_impl_clear_dialog_title">Clear browsing data</string>
-    <string name="feature_settings_impl_clear_dialog_summary_header">This will delete:</string>
+    <string name="feature_settings_impl_clear_dialog_summary_header">Clear the selected browsing data? This can\'t be undone.</string>
     <string name="feature_settings_impl_clear_dialog_empty_selection">Select at least one item to delete.</string>
     <string name="feature_settings_impl_clear_open_tabs">Open tabs</string>
     <string name="feature_settings_impl_clear_history">Browsing history</string>
@@ -116,6 +116,9 @@
     <string name="feature_settings_impl_scroll_to_hide_toolbar_subtitle">Hide the bottom bar while scrolling down</string>
     <string name="feature_settings_impl_swipe_address_bar">Swipe address bar sideways to switch tabs</string>
     <string name="feature_settings_impl_swipe_address_bar_subtitle">Swipe left or right on the bottom bar to switch tabs</string>
+    <string name="feature_settings_impl_appearance_subsection_downloads">Downloads</string>
+    <string name="feature_settings_impl_delete_downloads_title">Delete files from device</string>
+    <string name="feature_settings_impl_delete_downloads_subtitle">When removing a download from the list, also delete the saved file from storage</string>
 
     <!-- Privacy & Security -->
     <string name="feature_settings_impl_https_only_mode">HTTPS-Only Mode</string>

@@ -154,4 +154,64 @@ class LruTabThumbnailCacheTest {
         assertNull(cache.get("t2"))
         assertEquals(0, cache.activeSlotCount())
     }
+
+    @Test
+    fun `continuity record retains real preview across refresh and clears on tab close`() = runTest {
+        val cache = LruTabThumbnailCache(
+            maxMemoryKb = 2,
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
+        assertNull(cache.continuityFor("tab-1"))
+
+        cache.putPreallocated("tab-1", Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888))
+        val first = cache.continuityFor("tab-1")
+        assertNotNull(first)
+        assertTrue(first.hasEverRenderedRealPreview)
+        assertEquals(1L, first.latestPreviewToken)
+        assertEquals(false, first.isPrivate)
+
+        // Refreshed preview increments token while retaining hasEverRenderedRealPreview.
+        cache.putPreallocated("tab-1", Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888))
+        val second = cache.continuityFor("tab-1")
+        assertNotNull(second)
+        assertTrue(second.hasEverRenderedRealPreview)
+        assertEquals(2L, second.latestPreviewToken)
+
+        // Memory trim/eviction keeps continuity metadata so the slot can fall back to persisted path.
+        cache.trimMemory(ComponentCallbacks2.TRIM_MEMORY_BACKGROUND)
+        assertNull(cache.get("tab-1"))
+        assertNotNull(cache.continuityFor("tab-1"))
+
+        // Closing/purging the tab removes its continuity record.
+        cache.removeAll(listOf("tab-1"))
+        assertNull(cache.continuityFor("tab-1"))
+        assertEquals(0, cache.activeContinuityCount())
+    }
+
+    @Test
+    fun `private tab continuity stays isolated and is cleared on private session cleanup`() = runTest {
+        val cache = LruTabThumbnailCache(
+            maxMemoryKb = 4,
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
+        cache.markTabPrivate("normal", isPrivate = false)
+        cache.markTabPrivate("private", isPrivate = true)
+        cache.putPreallocated("normal", Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888))
+        cache.putPreallocated("private", Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888))
+        assertEquals(false, cache.continuityFor("normal")?.isPrivate)
+        assertEquals(true, cache.continuityFor("private")?.isPrivate)
+        assertTrue(cache.continuityFor("private")?.hasEverRenderedRealPreview == true)
+        assertEquals(2, cache.activeContinuityCount())
+
+        // Re-marking the same mode preserves continuity; switching mode resets the record.
+        cache.markTabPrivate("private", isPrivate = true)
+        assertEquals(1L, cache.continuityFor("private")?.latestPreviewToken)
+        cache.markTabPrivate("private", isPrivate = false)
+        assertEquals(false, cache.continuityFor("private")?.hasEverRenderedRealPreview)
+        assertEquals(false, cache.continuityFor("private")?.isPrivate)
+
+        cache.removeAll(listOf("private"))
+        assertNull(cache.continuityFor("private"))
+        assertNotNull(cache.continuityFor("normal"))
+    }
 }

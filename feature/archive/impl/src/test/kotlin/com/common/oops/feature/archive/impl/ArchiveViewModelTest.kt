@@ -417,4 +417,47 @@ class ArchiveViewModelTest {
         assertThat(afterUndo.sections.flatMap { it.tabs }.map { it.id })
             .containsExactly("archived-1", "archived-2")
     }
+
+    @Test
+    fun `selection toggle preserves grouped content instance without recomputing archive`() = runTest {
+        val now = fixedCalendar().timeInMillis
+        val dayMs = 86_400_000L
+        userDataRepository.setAutoArchiveDuration(AutoArchiveDuration.HOURS_24)
+        controller.mutableTabsState.value = BrowserTabsSnapshot(
+            tabs = listOf(
+                TabSummary(
+                    id = "archived-1",
+                    url = "https://one.test",
+                    title = "One",
+                    createdAtEpochMs = now - 2L * dayMs,
+                    lastAccessedAtEpochMs = now - 2L * dayMs,
+                ),
+                TabSummary(
+                    id = "archived-2",
+                    url = "https://two.test",
+                    title = "Two",
+                    createdAtEpochMs = now - 3L * dayMs,
+                    lastAccessedAtEpochMs = now - 3L * dayMs,
+                ),
+            ),
+            selectedTabId = null,
+        )
+
+        val viewModel = createViewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.uiState.collect()
+        }
+        advanceUntilIdle()
+
+        viewModel.onToggleSelection("archived-1")
+        val firstSelection = viewModel.uiState.value as ArchiveUiState.Ready
+        viewModel.onToggleSelection("archived-2")
+        val secondSelection = viewModel.uiState.value as ArchiveUiState.Ready
+
+        assertThat(secondSelection.sections).isSameInstanceAs(firstSelection.sections)
+        assertThat(firstSelection.selectedIds).containsExactly("archived-1")
+        assertThat(secondSelection.selectedIds).containsExactly("archived-1", "archived-2")
+        assertThat(secondSelection.sections.flatMap { it.tabs }.map { it.id })
+            .containsExactly("archived-2", "archived-1")
+    }
 }

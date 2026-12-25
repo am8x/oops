@@ -15,7 +15,11 @@
  */
 package com.common.oops.feature.browser.impl.components
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -37,32 +41,48 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.common.oops.core.common.url.OopsUrlUtils
 import com.common.oops.core.ui.ClipboardFeedbackPolicy
 import com.common.oops.core.ui.OopsMotion
+import com.common.oops.core.ui.search.FaviconImageRequests
 import com.common.oops.feature.browser.impl.BrowserUiState
 import com.common.oops.feature.browser.impl.BrowserViewModel
 import com.common.oops.feature.browser.impl.ExternalAppLinkHandler
 import com.common.oops.feature.browser.impl.R
+import com.common.oops.feature.browser.impl.components.chrome.BrowserTabSwipePreviewLayer
 import com.common.oops.feature.browser.impl.components.chrome.PersistentBrowserBottomChrome
+import com.common.oops.feature.browser.impl.components.chrome.rememberTabSwipeController
 import com.common.oops.feature.browser.impl.components.contextmenu.WebContextMenuAction
 import com.common.oops.feature.browser.impl.components.contextmenu.WebContextMenuPopup
 import com.common.oops.feature.browser.impl.components.contextmenu.resolvedDisplayLink
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+
+/** Maximum time to keep the swipe card covering a loading destination tab. */
+private const val SWIPE_SELECTION_READY_TIMEOUT_MS = 4_000L
+
+/** Settle time after the live destination is ready so its first frame lands before reveal. */
+private const val SWIPE_SELECTION_SETTLE_DELAY_MS = 80L
 
 /**
  * Root-level persistent bottom chrome, [SearchCommitTransitionVeil], [NewTabSearchBottomSheet],
@@ -93,11 +113,95 @@ fun BrowserPersistentChromeHost(
     val isFindInPageVisible = isBrowserRoute && !coreState.session.isFullscreen && coreState.session.findInPage.isActive
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    val isSiteSettingsOpen by viewModel.siteSecurityCoordinator.isSiteSettingsOpen.collectAsStateWithLifecycle()
-    val siteSettingsState =
-        viewModel.siteSecurityCoordinator.siteSettingsState.collectAsStateWithLifecycle().value
     val contextMenuTarget by viewModel.contextMenuCoordinator.contextMenuRequest.collectAsStateWithLifecycle()
+    val downloadStartedMessage = stringResource(R.string.feature_browser_impl_download_started)
+    var pendingContextMenuDownload by remember { mutableStateOf<(() -> Unit)?>(null) }
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) {
+        val action = pendingContextMenuDownload
+        pendingContextMenuDownload = null
+        action?.invoke()
+    }
+    val startContextMenuDownload: (String, Boolean) -> Unit = { url, isPrivate ->
+        val launchDownload: () -> Unit = {
+            viewModel.contextMenuCoordinator.downloadUrl(url, isPrivate)
+            scope.launch { onShowSnackbar(downloadStartedMessage) }
+            Unit
+        }
+        val needsNotificationPermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS,
+            ) != PackageManager.PERMISSION_GRANTED
+        if (needsNotificationPermission) {
+            pendingContextMenuDownload = launchDownload
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            launchDownload()
+        }
+    }
     var isPreparingTabsTransition by remember { mutableStateOf(false) }
+    val swipeController = rememberTabSwipeController(
+        resolveAdjacentTab = viewModel::resolveAdjacentTabForSwipe,
+        onCommitTab = viewModel::onSelectTabForSwipe,
+    )
+    val tabSwipeEnabled = isBrowserRoute &&
+        !isTabSwitcherOpen &&
+        coreState.swipeAddressBarToSwitchTabsEnabled &&
+        coreState.hasOpenTabs &&
+        coreState.activeTabCount > 1 &&
+        !coreState.session.isFullscreen
+    LaunchedEffect(tabSwipeEnabled) {
+        if (!tabSwipeEnabled) swipeController.cancel()
+    }
+    DisposableEffect(swipeController) {
+        onDispose { swipeController.cancel() }
+    }
+    val awaitingSwipeSelectionTabId = swipeController.awaitingSelectionTabId
+    LaunchedEffect(coreState.selectedTabId, awaitingSwipeSelectionTabId) {
+        val awaitingTabId = awaitingSwipeSelectionTabId ?: return@LaunchedEffect
+        if (coreState.selectedTabId != awaitingTabId) return@LaunchedEffect
+        // Keep the full-screen destination card covering the viewport until the selected tab's
+        // live view has attached, finished loading, and painted beneath it. This prevents empty
+        // canvas, loading skeleton, or previous-tab flashes when the swipe card hands off.
+        // Give the selected tab's view attach and navigation-start events a couple of frames to
+        // land while the destination card still covers the viewport, then wait until the live
+        // tab has finished loading and painted beneath it.
+        repeat(2) {
+            withFrameNanos { }
+        }
+        withTimeoutOrNull(SWIPE_SELECTION_READY_TIMEOUT_MS) {
+            viewModel.activeProgressState.first { progress ->
+                progress.tabId == awaitingTabId &&
+                    progress.hasPaintedFirstFrame &&
+                    !progress.isLoading
+            }
+        }
+        repeat(2) {
+            withFrameNanos { }
+        }
+        delay(SWIPE_SELECTION_SETTLE_DELAY_MS)
+        if (swipeController.awaitingSelectionTabId == awaitingTabId) {
+            swipeController.notifySelectedTab(awaitingTabId)
+        }
+    }
+
+    val faviconUrlsToPrefetch = remember(coreState.tabPreviews, coreState.addressBarFaviconUrl) {
+        buildList {
+            coreState.addressBarFaviconUrl?.takeIf { it.isNotBlank() }?.let(::add)
+            for (tab in coreState.tabPreviews) {
+                val resolved = tab.faviconUrl?.takeIf { it.isNotBlank() }
+                    ?: OopsUrlUtils.deriveDefaultFaviconUrl(tab.url)
+                if (!resolved.isNullOrBlank()) add(resolved)
+            }
+        }
+    }
+    LaunchedEffect(faviconUrlsToPrefetch, context) {
+        if (faviconUrlsToPrefetch.isNotEmpty()) {
+            FaviconImageRequests.prefetchFavicons(context, faviconUrlsToPrefetch)
+        }
+    }
 
     val commitCoordinator = rememberSearchCommitTransitionCoordinator()
     DisposableEffect(commitCoordinator, onSearchCommitActiveChanged) {
@@ -105,8 +209,13 @@ fun BrowserPersistentChromeHost(
             onSearchCommitActiveChanged(false)
         }
     }
-    LaunchedEffect(commitCoordinator.isVeilActive, onSearchCommitActiveChanged) {
-        onSearchCommitActiveChanged(commitCoordinator.isVeilActive)
+    var lastReportedVeilActive by remember { mutableStateOf<Boolean?>(null) }
+    val currentVeilActive = commitCoordinator.isVeilActive
+    SideEffect {
+        if (lastReportedVeilActive != currentVeilActive) {
+            lastReportedVeilActive = currentVeilActive
+            onSearchCommitActiveChanged(currentVeilActive)
+        }
     }
     SearchCommitTransitionEffect(
         coordinator = commitCoordinator,
@@ -115,14 +224,19 @@ fun BrowserPersistentChromeHost(
         progressStateFlow = viewModel.activeProgressState,
     )
 
-    LaunchedEffect(isTabSwitcherOpen) {
-        if (!isTabSwitcherOpen) {
+    SideEffect {
+        if (!isTabSwitcherOpen && isPreparingTabsTransition) {
             isPreparingTabsTransition = false
         }
     }
 
     Box(modifier = modifier.fillMaxSize()) {
         SearchCommitTransitionVeil(coordinator = commitCoordinator)
+
+        BrowserTabSwipePreviewLayer(
+            controller = swipeController,
+            modifier = Modifier.fillMaxSize(),
+        )
 
         PersistentBrowserBottomChrome(
             state = BrowserChromeVisibilityState(
@@ -132,6 +246,7 @@ fun BrowserPersistentChromeHost(
                 isPrivate = coreState.session.isPrivate,
                 activeTabCount = coreState.activeTabCount,
                 tabPreviews = coreState.tabPreviews,
+                stackedPreviewSlots = coreState.stackedPreviewSlots,
                 currentUrl = coreState.session.url,
                 addressBarDisplayText = coreState.addressBarDisplayText,
                 addressBarFaviconUrl = coreState.addressBarFaviconUrl,
@@ -156,17 +271,20 @@ fun BrowserPersistentChromeHost(
             onOpenPageOptions = viewModel::onOpenPageOptions,
             onOpenSettings = onOpenSettings,
             onOpenArchivedTabs = onOpenArchivedTabs,
-            onSwipeToAdjacentTab = if (coreState.swipeAddressBarToSwitchTabsEnabled) {
-                viewModel::onSwitchToAdjacentTab
-            } else {
-                null
-            },
+            swipeController = swipeController.takeIf { tabSwipeEnabled },
             scrollBehavior = scrollBehavior,
             progressStateFlow = viewModel.activeProgressState,
             modifier = Modifier.align(Alignment.BottomCenter),
         )
 
         val bottomChromeClearance = if (isChromeVisible) BrowserBottomBarHeight else 0.dp
+        val imeInsets = WindowInsets.ime
+        val navBarInsets = WindowInsets.navigationBars
+        val findInPageInsets = remember(bottomChromeClearance, imeInsets, navBarInsets) {
+            imeInsets.union(
+                navBarInsets.add(WindowInsets(bottom = bottomChromeClearance)),
+            )
+        }
         val expressiveMotionScheme = OopsMotion.expressive
         AnimatedVisibility(
             visible = isFindInPageVisible,
@@ -185,11 +303,7 @@ fun BrowserPersistentChromeHost(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .windowInsetsPadding(
-                    WindowInsets.ime.union(
-                        WindowInsets.navigationBars.add(WindowInsets(bottom = bottomChromeClearance)),
-                    ),
-                ),
+                .windowInsetsPadding(findInPageInsets),
         ) {
             FindInPageBar(
                 state = coreState.session.findInPage,
@@ -214,8 +328,6 @@ fun BrowserPersistentChromeHost(
             onOpenBookmarks = onOpenBookmarks,
             onOpenDownloads = onOpenDownloads,
             onOpenSettings = onOpenSettings,
-            isSiteSettingsOpen = isSiteSettingsOpen,
-            siteSettingsState = siteSettingsState,
             onShowSnackbar = onShowSnackbar,
         )
 
@@ -279,10 +391,10 @@ fun BrowserPersistentChromeHost(
                         }
 
                         is WebContextMenuAction.SaveImage ->
-                            viewModel.contextMenuCoordinator.downloadUrl(action.imageUrl, target.isPrivate)
+                            startContextMenuDownload(action.imageUrl, target.isPrivate)
 
                         is WebContextMenuAction.SaveFileToDevice ->
-                            viewModel.contextMenuCoordinator.downloadUrl(action.mediaUrl, target.isPrivate)
+                            startContextMenuDownload(action.mediaUrl, target.isPrivate)
 
                         is WebContextMenuAction.AddToContact -> {
                             viewModel.contextMenuCoordinator.dismiss()
@@ -323,15 +435,14 @@ private fun BrowserChromeOverlayLayerSlot(
     onOpenBookmarks: () -> Unit,
     onOpenDownloads: () -> Unit,
     onOpenSettings: () -> Unit,
-    isSiteSettingsOpen: Boolean,
-    siteSettingsState: com.common.oops.feature.browser.impl.components.security.SiteSettingsUiState?,
     onShowSnackbar: suspend (String) -> Unit,
 ) {
     val overlayState by viewModel.overlayUiState.collectAsStateWithLifecycle()
     var keepOverlayMountedForExit by remember { mutableStateOf(false) }
-    val shouldMountOverlay = overlayState.hasModalSheetOpen || keepOverlayMountedForExit
-    LaunchedEffect(overlayState.hasModalSheetOpen) {
-        if (overlayState.hasModalSheetOpen) {
+    val hasModalSheetOpen = overlayState.hasModalSheetOpen
+    val shouldMountOverlay = hasModalSheetOpen || keepOverlayMountedForExit
+    SideEffect {
+        if (hasModalSheetOpen && !keepOverlayMountedForExit) {
             keepOverlayMountedForExit = true
         }
     }
@@ -346,8 +457,6 @@ private fun BrowserChromeOverlayLayerSlot(
         onOpenBookmarks = onOpenBookmarks,
         onOpenDownloads = onOpenDownloads,
         onOpenSettings = onOpenSettings,
-        isSiteSettingsOpen = isSiteSettingsOpen,
-        siteSettingsState = siteSettingsState,
         onShowSnackbar = onShowSnackbar,
         onAllOverlayExitsFinished = {
             if (!overlayState.hasModalSheetOpen) {
@@ -368,12 +477,12 @@ private fun BrowserChromeOverlayLayerContent(
     onOpenBookmarks: () -> Unit,
     onOpenDownloads: () -> Unit,
     onOpenSettings: () -> Unit,
-    isSiteSettingsOpen: Boolean,
-    siteSettingsState: com.common.oops.feature.browser.impl.components.security.SiteSettingsUiState?,
     onShowSnackbar: suspend (String) -> Unit,
     onAllOverlayExitsFinished: () -> Unit,
 ) {
     val activeState = viewModel.uiState.collectAsStateWithLifecycle().value as? BrowserUiState.Active ?: return
+    val isSiteSettingsOpen by viewModel.siteSecurityCoordinator.isSiteSettingsOpen.collectAsStateWithLifecycle()
+    val siteSettingsState by viewModel.siteSecurityCoordinator.siteSettingsState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val copiedUrlMessage = stringResource(R.string.feature_browser_impl_copied_url)
@@ -456,6 +565,7 @@ private fun BrowserChromeOverlayLayerContent(
             onOpenDownloads()
         },
         onOpenSettings = {
+            viewModel.siteSecurityCoordinator.closeSiteSettings()
             viewModel.onDismissPageOptions()
             onOpenSettings()
         },

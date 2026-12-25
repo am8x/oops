@@ -18,6 +18,7 @@ package com.common.oops.core.browser.internal.delegates
 import com.common.oops.core.browser.internal.delegates.OopsNavigationDelegate
 import com.common.oops.core.model.browser.BrowserError
 import com.common.oops.core.model.browser.BrowserErrorType
+import com.common.oops.core.model.browser.NavigationTrigger
 import org.junit.Test
 import org.mozilla.geckoview.WebRequestError
 import kotlin.test.assertEquals
@@ -201,5 +202,54 @@ class OopsNavigationDelegateTest {
         )
         assertEquals("https://example.org/missing", error.failingUrl)
         assertEquals(BrowserErrorType.UNKNOWN_HOST, error.type)
+    }
+
+    @Test
+    fun `same document fragment links classify as InPageFragment across section top and encoded fragments`() {
+        val base = "https://example.org/article?lang=en"
+        for (dest in listOf("$base#section-2", "$base#top", "$base#", "$base#caf%C3%A9")) {
+            assertEquals(
+                NavigationTrigger.InPageFragment,
+                OopsNavigationDelegate.classifyNavigationTrigger(
+                    sourceUrl = base,
+                    destinationUrl = dest,
+                    hasUserGesture = true,
+                ),
+                dest,
+            )
+        }
+        assertEquals(
+            NavigationTrigger.LinkTap,
+            OopsNavigationDelegate.classifyNavigationTrigger(
+                sourceUrl = base,
+                destinationUrl = "https://example.org/other",
+                hasUserGesture = true,
+            ),
+        )
+        assertEquals(
+            NavigationTrigger.LinkTap,
+            OopsNavigationDelegate.classifyNavigationTrigger(
+                sourceUrl = base,
+                destinationUrl = "$base?lang=fr",
+                hasUserGesture = true,
+            ),
+        )
+    }
+
+    @Test
+    fun `non page actions target blank download external scheme and script interception bypass feedback`() {
+        val base = "https://example.org/article"
+        val cases = listOf(
+            OopsNavigationDelegate.classifyNavigationTrigger(base, "https://example.org/next", targetWindowNew = true),
+            OopsNavigationDelegate.classifyNavigationTrigger(base, "https://example.org/file.bin", opensDownload = true),
+            OopsNavigationDelegate.classifyNavigationTrigger(base, "mailto:test@example.org", opensExternalScheme = true),
+            OopsNavigationDelegate.classifyNavigationTrigger(base, "tel:+15551234"),
+            OopsNavigationDelegate.classifyNavigationTrigger(base, "https://example.org/third", interceptedByScript = true),
+            OopsNavigationDelegate.classifyNavigationTrigger(base, "javascript:void(0)"),
+            OopsNavigationDelegate.classifyNavigationTrigger(base, "intent://scan/#Intent;scheme=zxing;end"),
+        )
+        for (trigger in cases) {
+            assertEquals(NavigationTrigger.NonPageAction, trigger)
+        }
     }
 }

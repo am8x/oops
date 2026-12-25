@@ -37,6 +37,7 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -69,11 +70,9 @@ import com.common.oops.feature.downloads.impl.components.DownloadsListContent
 import com.common.oops.feature.downloads.impl.components.DownloadsTopBar
 import com.common.oops.feature.downloads.impl.components.DownloadsTopBarMode
 import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 @Composable
 internal fun DownloadsRoute(
@@ -84,15 +83,10 @@ internal fun DownloadsRoute(
     viewModel: DownloadsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val deleteFilesOnRemove by viewModel.deleteDownloadedFilesFromDevice.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
-    val copiedLinkMsg = stringResource(R.string.feature_downloads_impl_copied_link)
-    val copiedLinksMsg = stringResource(R.string.feature_downloads_impl_copied_links)
-    val openFailedMsg = stringResource(R.string.feature_downloads_impl_open_failed)
-    val shareFailedMsg = stringResource(R.string.feature_downloads_impl_share_failed)
-    val openFolderFailedMsg = stringResource(R.string.feature_downloads_impl_open_folder_failed)
-    val undoLabel = stringResource(R.string.feature_downloads_impl_undo)
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
@@ -102,10 +96,9 @@ internal fun DownloadsRoute(
                         R.string.feature_downloads_impl_deleted_item,
                         event.fileName,
                     )
+                    val undoLabel = resources.getString(R.string.feature_downloads_impl_undo)
                     launch(start = CoroutineStart.UNDISPATCHED) {
-                        val undone = withContext(NonCancellable) {
-                            onShowSnackbar(deletedMsg, undoLabel)
-                        }
+                        val undone = onShowSnackbar(deletedMsg, undoLabel)
                         if (undone) {
                             viewModel.onUndoDelete(event.ids)
                         } else {
@@ -140,7 +133,13 @@ internal fun DownloadsRoute(
         onClearCompleted = viewModel::onClearCompleted,
         onCopyLinks = { urls ->
             viewModel.onCopyLinks(urls)
-            val msg = if (urls.size > 1) copiedLinksMsg else copiedLinkMsg
+            val msg = resources.getString(
+                if (urls.size > 1) {
+                    R.string.feature_downloads_impl_copied_links
+                } else {
+                    R.string.feature_downloads_impl_copied_link
+                },
+            )
             scope.launch { onShowSnackbar(msg, null) }
         },
         onOpenFile = { record ->
@@ -155,7 +154,7 @@ internal fun DownloadsRoute(
                 val msg = if (ext.isNotEmpty()) {
                     resources.getString(R.string.feature_downloads_impl_open_failed_extension, ext)
                 } else {
-                    openFailedMsg
+                    resources.getString(R.string.feature_downloads_impl_open_failed)
                 }
                 scope.launch { onShowSnackbar(msg, null) }
             }
@@ -169,15 +168,20 @@ internal fun DownloadsRoute(
                 chooserTitle = records.singleOrNull()?.fileName,
             )
             if (!launched) {
-                scope.launch { onShowSnackbar(shareFailedMsg, null) }
+                scope.launch {
+                    onShowSnackbar(resources.getString(R.string.feature_downloads_impl_share_failed), null)
+                }
             }
         },
         onOpenDownloadsFolder = {
             if (!openDownloadsFolder(context)) {
-                scope.launch { onShowSnackbar(openFolderFailedMsg, null) }
+                scope.launch {
+                    onShowSnackbar(resources.getString(R.string.feature_downloads_impl_open_folder_failed), null)
+                }
             }
         },
         onOpenSourcePage = onOpenSourcePage,
+        deleteFilesOnRemove = deleteFilesOnRemove,
         modifier = modifier,
     )
 }
@@ -210,6 +214,7 @@ internal fun DownloadsScreen(
     onOpenSourcePage: (String) -> Unit,
     modifier: Modifier = Modifier,
     onOpenDownloadsFolder: () -> Unit = {},
+    deleteFilesOnRemove: Boolean = false,
     progressFlow: StateFlow<Map<String, DownloadProgress>> = EmptyDownloadProgressFlow,
 ) {
     val context = LocalContext.current
@@ -294,14 +299,16 @@ internal fun DownloadsScreen(
         }
     }
 
-    LaunchedEffect(hasAnyDownloads, isSelectionMode) {
+    SideEffect {
         if (!hasAnyDownloads || isSelectionMode) {
-            showOverflowMenu = false
+            if (showOverflowMenu) {
+                showOverflowMenu = false
+            }
             if (isSearchActive) {
                 onSearchActiveChange(false)
             }
         }
-        if (isSelectionMode) {
+        if (isSelectionMode && sheetRecord != null) {
             sheetRecord = null
         }
     }
@@ -405,6 +412,7 @@ internal fun DownloadsScreen(
         sheetRecord = sheetRecord,
         deleteDialogIds = deleteDialogIds,
         renameTarget = renameTarget,
+        deleteFilesOnRemove = deleteFilesOnRemove,
         onDismissSheet = { sheetRecord = null },
         onDismissDeleteDialog = { deleteDialogIds = null },
         onDismissRenameDialog = { renameTarget = null },

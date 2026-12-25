@@ -16,12 +16,15 @@
 package com.common.oops.core.browser.internal.delegates
 
 import com.common.oops.core.browser.internal.controller.GeckoBrowserController
+import com.common.oops.core.browser.internal.engine.GeckoSessionStatePolicy
 import com.common.oops.core.browser.internal.security.SiteSecurityMapper
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.mozilla.geckoview.GeckoSession
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 
 internal class OopsProgressDelegate(
     private val tabId: String,
@@ -29,6 +32,10 @@ internal class OopsProgressDelegate(
     private val appScope: CoroutineScope? = null,
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : GeckoSession.ProgressDelegate {
+
+    private val pendingSessionState =
+        AtomicReference<GeckoSession.SessionState?>(null)
+    private val sessionStateDrainScheduled = AtomicBoolean(false)
 
     override fun onPageStart(session: GeckoSession, url: String) {
         controller.setPageLoadingUrl(tabId, url)
@@ -47,7 +54,8 @@ internal class OopsProgressDelegate(
         if (shouldIgnorePageStop(isInitialLoad = controller.isInitialLoad(tabId), pageLoadingUrl = pageUrl)) {
             return
         }
-        val hasRealPage = !shouldIgnorePageStart(pageUrl)
+        val currentUrl = controller.currentUrlForTab(tabId)
+        val hasRealPage = !shouldIgnorePageStart(pageUrl) || !shouldIgnorePageStart(currentUrl)
 
         controller.onPageStopped(
             tabId = tabId,
@@ -55,9 +63,22 @@ internal class OopsProgressDelegate(
             hasRealPage = hasRealPage,
             progressStop = PROGRESS_STOP,
         )
-        val currentUrl = controller.currentUrlForTab(tabId)
-        if (shouldRecordCompletedPage(pageLoadingUrl = pageUrl, currentTabUrl = currentUrl, success = success)) {
-            controller.markFirstFramePainted(tabId)
+        val canRecordCompletion = shouldRecordCompletedPage(
+            pageLoadingUrl = pageUrl,
+            currentTabUrl = currentUrl,
+            success = success,
+        )
+        if (!shouldMarkFirstFramePainted(
+                pageLoadingUrl = pageUrl,
+                currentTabUrl = currentUrl,
+                success = success,
+                isInitialLoad = controller.isInitialLoad(tabId),
+            )
+        ) {
+            return
+        }
+        controller.markFirstFramePainted(tabId)
+        if (canRecordCompletion) {
             val currentTitle = controller.currentTitleForTab(tabId)
             controller.emitVisitedPageIfNormal(tabId, currentUrl, currentTitle)
             controller.captureThumbnailIfSelected(tabId)
@@ -85,13 +106,55 @@ internal class OopsProgressDelegate(
         sessionState: GeckoSession.SessionState,
     ) {
         if (appScope != null) {
-            appScope.launch(defaultDispatcher) {
-                val serialized = sessionState.toString()
-                controller.updateSerializedSessionState(tabId, serialized)
-            }
+            scheduleSerializedSessionState(appScope, sessionState)
         } else {
             val serialized = sessionState.toString()
+            if (GeckoSessionStatePolicy.shouldIgnoreSessionStateUpdate(
+                    serializedState = serialized,
+                    currentTabUrl = controller.currentUrlForTab(tabId),
+                    isInitialLoad = controller.isInitialLoad(tabId),
+                )
+            ) {
+                return
+            }
             controller.updateSerializedSessionState(tabId, serialized)
+        }
+    }
+
+    /**
+     * Coalesces bursts of session-state snapshots into a single latest-state serialization pass
+     * so rapid title/scroll/progress callbacks do not allocate a coroutine and stringify every
+     * intermediate state off the main thread.
+     */
+    private fun scheduleSerializedSessionState(
+        scope: CoroutineScope,
+        sessionState: GeckoSession.SessionState,
+    ) {
+        pendingSessionState.set(sessionState)
+        if (!sessionStateDrainScheduled.compareAndSet(false, true)) return
+        scope.launch(defaultDispatcher) {
+            while (true) {
+                val next = pendingSessionState.getAndSet(null)
+                if (next == null) {
+                    sessionStateDrainScheduled.set(false)
+                    if (pendingSessionState.get() == null ||
+                        !sessionStateDrainScheduled.compareAndSet(false, true)
+                    ) {
+                        return@launch
+                    }
+                    continue
+                }
+                val serialized = next.toString()
+                if (GeckoSessionStatePolicy.shouldIgnoreSessionStateUpdate(
+                        serializedState = serialized,
+                        currentTabUrl = controller.currentUrlForTab(tabId),
+                        isInitialLoad = controller.isInitialLoad(tabId),
+                    )
+                ) {
+                    continue
+                }
+                controller.updateSerializedSessionState(tabId, serialized)
+            }
         }
     }
 
@@ -106,6 +169,30 @@ internal class OopsProgressDelegate(
         fun shouldIgnorePageStop(isInitialLoad: Boolean, pageLoadingUrl: String?): Boolean = isInitialLoad && pageLoadingUrl == ABOUT_BLANK
 
         fun shouldIgnoreProgressChange(pageLoadingUrl: String?): Boolean = pageLoadingUrl.isNullOrBlank() || pageLoadingUrl == ABOUT_BLANK
+
+        /**
+         * Resolves the document URL that actually owns the first contentful paint. A restored
+         * session can leave the initial `about:blank` page-start URL behind until the restored
+         * location arrives, so ignore ignored sentinel URLs and fall back to the tab's real URL.
+         */
+        fun resolveFirstPaintPageUrl(pageLoadingUrl: String?, currentTabUrl: String?): String? {
+            val loading = pageLoadingUrl?.takeIf { !shouldIgnorePageStart(it) }
+            if (loading != null) return loading
+            return currentTabUrl?.takeIf { !shouldIgnorePageStart(it) }
+        }
+
+        fun shouldMarkFirstFramePainted(
+            pageLoadingUrl: String?,
+            currentTabUrl: String?,
+            success: Boolean,
+            isInitialLoad: Boolean,
+        ): Boolean {
+            if (!success) return false
+            if (resolveFirstPaintPageUrl(pageLoadingUrl, currentTabUrl) == null) return false
+            val loadingIsReal = !shouldIgnorePageStart(pageLoadingUrl)
+            val currentIsReal = !shouldIgnorePageStart(currentTabUrl)
+            return loadingIsReal || (currentIsReal && !isInitialLoad)
+        }
 
         fun shouldRecordCompletedPage(
             pageLoadingUrl: String?,

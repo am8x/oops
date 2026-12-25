@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="oops-fixture" content="cacheable">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oops Fixture Cacheable</title>
+<style>
+  html, body { margin: 0; padding: 0; font-family: sans-serif; font-size: 20px; }
+  body { background: #2E7D32; color: #ffffff; }
+  #oops-marker { position: fixed; inset: 0; z-index: 0; background: #2E7D32; }
+  #oops-content { position: relative; z-index: 1; padding: 24px; }
+</style>
+</head>
+<body data-marker="#2E7D32" data-marker-id="cacheable">
+<div id="oops-marker" aria-hidden="true"></div>
+<div id="oops-content">
+  <h1 id="page-title">Cacheable Fixture</h1>
+  <p id="cacheable-marker">Target marker: CACHEABLE_TARGET.</p>
+  <a id="link-back" href="/long-scroll-anchors">Back to anchors</a>
+</div>
+</body>
+</html>

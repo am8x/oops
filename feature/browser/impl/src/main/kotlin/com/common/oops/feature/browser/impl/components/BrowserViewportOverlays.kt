@@ -25,11 +25,9 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.BottomAppBarScrollBehavior
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -44,11 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.common.oops.core.browser.BrowserSurfaceHost
-import com.common.oops.core.designsystem.icon.OopsIcons
 import com.common.oops.core.designsystem.theme.OopsTheme
 import com.common.oops.core.designsystem.theme.ThemePreviews
 import com.common.oops.core.model.browser.ActiveTabProgressState
@@ -176,9 +171,9 @@ internal fun ActiveTabColdStartCover(
 ) {
     // Retain the last captured bitmap across the fade-out exit so clearing the live transition
     // bitmap request does not flash a solid fallback color mid-dissolve.
-    var retainedBitmap by remember(tabId, isPrivate) { mutableStateOf(transitionBitmap) }
+    var retainedBitmap by remember(tabId) { mutableStateOf(transitionBitmap) }
     SideEffect {
-        if (transitionBitmap != null && !isPrivate && retainedBitmap !== transitionBitmap) {
+        if (transitionBitmap != null && retainedBitmap !== transitionBitmap) {
             retainedBitmap = transitionBitmap
         }
     }
@@ -203,40 +198,20 @@ internal fun ActiveTabColdStartCover(
             }
         }
         val effectiveBitmap = transitionBitmap ?: retainedBitmap
-        when {
-            effectiveBitmap != null && !isPrivate -> {
-                Image(
-                    bitmap = effectiveBitmap,
-                    contentDescription = null,
-                    contentScale = ContentScale.FillWidth,
-                    alignment = Alignment.TopCenter,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
-
-            isPrivate -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(Color.Black),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        painter = painterResource(OopsIcons.EyesFilled),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier.size(48.dp),
-                    )
-                }
-            }
-
-            else -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(fallbackSurfaceColor),
-                )
-            }
+        if (effectiveBitmap != null) {
+            Image(
+                bitmap = effectiveBitmap,
+                contentDescription = null,
+                contentScale = ContentScale.FillWidth,
+                alignment = Alignment.TopCenter,
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(fallbackSurfaceColor),
+            )
         }
     }
 }

@@ -38,19 +38,19 @@ class PrivacySettingsViewModelTest {
         val viewModel = PrivacySettingsViewModel(repository)
 
         val initial = repository.userData.first()
-        assertTrue(initial.blockPrivateScreenshotsEnabled)
+        assertFalse(initial.blockPrivateScreenshotsEnabled)
         assertEquals(CookieBannerMode.REJECT_ALL, initial.cookieBannerModeNormal)
         assertEquals(CookieBannerMode.REJECT_ALL, initial.cookieBannerModePrivate)
 
         viewModel.onSelectTrackingProtectionLevel(TrackingProtectionLevel.STANDARD)
         viewModel.onToggleGlobalPrivacyControl(false)
-        viewModel.onToggleBlockPrivateScreenshots(false)
+        viewModel.onToggleBlockPrivateScreenshots(true)
         viewModel.onSelectCookieBannerMode(CookieBannerMode.REJECT_OR_ACCEPT)
 
         val updated = repository.userData.first()
         assertEquals(TrackingProtectionLevel.STANDARD, updated.trackingProtectionLevel)
         assertFalse(updated.globalPrivacyControlEnabled)
-        assertFalse(updated.blockPrivateScreenshotsEnabled)
+        assertTrue(updated.blockPrivateScreenshotsEnabled)
         assertEquals(CookieBannerMode.REJECT_OR_ACCEPT, updated.cookieBannerModeNormal)
         assertEquals(CookieBannerMode.REJECT_OR_ACCEPT, updated.cookieBannerModePrivate)
     }

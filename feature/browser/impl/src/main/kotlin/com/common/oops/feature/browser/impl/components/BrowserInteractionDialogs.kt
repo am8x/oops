@@ -15,7 +15,6 @@
  */
 package com.common.oops.feature.browser.impl.components
 
-import android.text.format.Formatter
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -49,6 +48,7 @@ import com.common.oops.core.designsystem.theme.OopsTheme
 import com.common.oops.core.designsystem.theme.ThemePreviews
 import com.common.oops.core.model.browser.BrowserInteractionRequest
 import com.common.oops.core.model.browser.SitePermissionType
+import com.common.oops.core.ui.formatDownloadFileSize
 import com.common.oops.feature.browser.impl.BrowserInteractionPreviewParameterProvider
 import com.common.oops.feature.browser.impl.R
 
@@ -368,7 +368,7 @@ private fun DownloadConfirmationDialog(
         ?.let { bytes ->
             stringResource(
                 R.string.feature_browser_impl_download_size,
-                Formatter.formatShortFileSize(context, bytes),
+                formatDownloadFileSize(context, bytes),
             )
         }
         ?: stringResource(R.string.feature_browser_impl_download_unknown_size)

@@ -1,0 +1,526 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "live_web_smoke"
+  ],
+  "items": [
+    {
+      "id": "LIVE-DEFAULT-SEARCH-001",
+      "area": "live_web_smoke",
+      "title": "Default public search engine loads app-owned browser surface",
+      "priority": "P2",
+      "source_expectation": "Minimal explicit live public web smoke subset; live variability is environment context",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "network_live"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-default-search",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "oops browser",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-submit-search",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "Page options"
+              }
+            }
+          ],
+          "timeout_ms": 15000
+        },
+        {
+          "label": "s05-capture-search",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "LIVE-HTTPS-NAV-002",
+      "area": "live_web_smoke",
+      "title": "Public HTTPS page navigation keeps app browser chrome functional",
+      "priority": "P2",
+      "source_expectation": "Minimal explicit live public web smoke subset; live variability is environment context",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "network_live"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "https://example.com",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "Page options"
+              }
+            }
+          ],
+          "timeout_ms": 15000
+        },
+        {
+          "label": "s05-capture-https",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "LIVE-NEWTAB-003",
+      "area": "live_web_smoke",
+      "title": "Live page plus new tab leaves browser usable with tab controls",
+      "priority": "P2",
+      "source_expectation": "Minimal explicit live public web smoke subset; live variability is environment context",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "network_live"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-https",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "https://example.com",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-go-https",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "Page options"
+              }
+            }
+          ],
+          "timeout_ms": 15000
+        },
+        {
+          "label": "s05-new-tab-after",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "LIVE-BACK-004",
+      "area": "live_web_smoke",
+      "title": "Live page Back navigation remains app-owned and bounded",
+      "priority": "P2",
+      "source_expectation": "Minimal explicit live public web smoke subset; live variability is environment context",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "network_live"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "https://example.org",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "Page options"
+              }
+            }
+          ],
+          "timeout_ms": 15000
+        },
+        {
+          "label": "s05-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "LIVE-REDIRECT-005",
+      "area": "live_web_smoke",
+      "title": "Live redirect variability classified as environment context, not app defect",
+      "priority": "P2",
+      "source_expectation": "Minimal explicit live public web smoke subset; live variability is environment context",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "network_live"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "https://httpbin.org/redirect/1",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "Page options"
+              }
+            }
+          ],
+          "timeout_ms": 15000
+        },
+        {
+          "label": "s05-capture-redirect",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    }
+  ]
+}

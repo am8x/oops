@@ -22,6 +22,7 @@ import android.util.LruCache
 import com.common.oops.core.browser.BrowserThumbnailCache
 import com.common.oops.core.common.network.Dispatcher
 import com.common.oops.core.common.network.OopsDispatchers
+import com.common.oops.core.model.browser.PreviewContinuityRecord
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -63,6 +64,7 @@ internal class LruTabThumbnailCache internal constructor(
 
     private val lock = Any()
     private val slots = ConcurrentHashMap<String, ThumbnailCacheSlot>()
+    private val continuityByTab = ConcurrentHashMap<String, PreviewContinuityRecord>()
 
     private val cache = object : LruCache<String, CacheEntry>(maxMemoryKb.coerceAtLeast(1)) {
         override fun sizeOf(key: String, value: CacheEntry): Int = value.sizeKb
@@ -103,6 +105,30 @@ internal class LruTabThumbnailCache internal constructor(
             cache.put(tabId, CacheEntry(bitmap = bitmap, sizeKb = sizeKb))
         }
         slot.bitmapFlow.value = bitmap
+        recordRealPreview(tabId)
+    }
+
+    override fun continuityFor(tabId: String): PreviewContinuityRecord? = continuityByTab[tabId]
+
+    override fun markTabPrivate(tabId: String, isPrivate: Boolean) {
+        if (tabId.isBlank()) return
+        continuityByTab.compute(tabId) { _, existing ->
+            when {
+                existing == null -> PreviewContinuityRecord(tabId = tabId, isPrivate = isPrivate)
+                existing.isPrivate == isPrivate -> existing
+                else -> PreviewContinuityRecord(tabId = tabId, isPrivate = isPrivate)
+            }
+        }
+    }
+
+    private fun recordRealPreview(tabId: String) {
+        continuityByTab.compute(tabId) { _, existing ->
+            val base = existing ?: PreviewContinuityRecord(tabId = tabId)
+            base.copy(
+                hasEverRenderedRealPreview = true,
+                latestPreviewToken = base.latestPreviewToken + 1L,
+            )
+        }
     }
 
     override fun removeAll(tabIds: Collection<String>) {
@@ -111,6 +137,7 @@ internal class LruTabThumbnailCache internal constructor(
             for (tabId in tabIds) {
                 cache.remove(tabId)
                 slots.remove(tabId)?.bitmapFlow?.value = null
+                continuityByTab.remove(tabId)
             }
         }
     }
@@ -132,7 +159,13 @@ internal class LruTabThumbnailCache internal constructor(
                 existing
             }
         }
+        if (stored !== decoded && !decoded.isRecycled) {
+            decoded.recycle()
+        }
         slot.bitmapFlow.value = stored
+        if (continuityByTab[tabId]?.isPrivate != true) {
+            recordRealPreview(tabId)
+        }
     }
 
     @Suppress("DEPRECATION")
@@ -172,6 +205,8 @@ internal class LruTabThumbnailCache internal constructor(
     }
 
     internal fun activeSlotCount(): Int = slots.size
+
+    internal fun activeContinuityCount(): Int = continuityByTab.size
 
     private fun decodeSampledBitmap(path: String): Bitmap? = runCatching {
         val file = File(path)

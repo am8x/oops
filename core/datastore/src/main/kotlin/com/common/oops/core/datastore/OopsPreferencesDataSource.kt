@@ -529,6 +529,12 @@ class OopsPreferencesDataSource @Inject constructor(
         }
     }
 
+    suspend fun setDeleteDownloadedFilesFromDevice(enabled: Boolean) {
+        userPreferences.updateData {
+            it.copy { deleteDownloadedFilesFromDevice = enabled }
+        }
+    }
+
     private fun validateCustomSearchEngineInput(
         trimmedName: String,
         urlValidation: CustomSearchValidationResult,

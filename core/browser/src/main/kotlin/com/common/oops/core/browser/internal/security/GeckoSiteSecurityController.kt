@@ -102,6 +102,10 @@ internal class GeckoSiteSecurityController(
         }
     }
 
+    fun onUblockBlockedCount(url: String, count: Int) {
+        stateTracker.onUblockBlockedCount(url, count)
+    }
+
     fun scheduleContentBlockingLogRefresh(tabId: String, session: EngineSessionAdapter) {
         pendingLogSessions[tabId] = session
         pendingLogJobs.remove(tabId)?.cancel()

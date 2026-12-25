@@ -227,6 +227,35 @@ class GeckoSiteSecurityControllerTest {
         assertThat(fakeGateway.contentBlockingLogCalls).isEqualTo(2)
     }
 
+    @Test
+    fun `onUblockBlockedCount combines accurately with Gecko blocked count and resets on navigation`() = runTest {
+        val store = SessionPermissionStore()
+        val controller = GeckoSiteSecurityController(
+            storageGateway = FakeEngineStorageGateway(),
+            sessionPermissionStore = store,
+            appScope = this,
+            getSelectedTabId = { "tab-1" },
+        )
+        controller.onLocationChange("tab-1", "https://example.com/page#section", emptyList(), isPrivate = false)
+        controller.onContentBlocked(
+            tabId = "tab-1",
+            event = ContentBlocking.BlockEvent("https://tracker.test/a.js", ContentBlocking.AntiTracking.AD, 0, 0, true),
+        )
+        assertThat(controller.activeSiteSecurityState.value?.blockedTrackerCount).isEqualTo(1)
+
+        controller.onUblockBlockedCount("https://example.com/page", 7)
+        assertThat(controller.activeSiteSecurityState.value?.blockedTrackerCount).isEqualTo(8)
+
+        controller.onUblockBlockedCount("https://example.com/page", 12)
+        assertThat(controller.activeSiteSecurityState.value?.blockedTrackerCount).isEqualTo(13)
+
+        controller.onUblockBlockedCount("https://other.example/", 99)
+        assertThat(controller.activeSiteSecurityState.value?.blockedTrackerCount).isEqualTo(13)
+
+        controller.onLocationChange("tab-1", "https://example.org/", emptyList(), isPrivate = false)
+        assertThat(controller.activeSiteSecurityState.value?.blockedTrackerCount).isEqualTo(0)
+    }
+
     private fun securityInfo(
         isSecure: Boolean,
         isException: Boolean = false,

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="oops-fixture" content="non_page_actions">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oops Fixture Non Page Actions</title>
+<style>
+  html, body { margin: 0; padding: 0; font-family: sans-serif; font-size: 20px; }
+  body { background: #AD1457; color: #ffffff; }
+  #oops-marker { position: fixed; inset: 0; z-index: 0; background: #AD1457; }
+  #oops-content { position: relative; z-index: 1; padding: 24px; }
+  a, button { display: inline-block; margin: 10px 0; padding: 12px 18px; font-size: 20px; }
+</style>
+</head>
+<body data-marker="#AD1457" data-marker-id="non_page_actions">
+<div id="oops-marker" aria-hidden="true"></div>
+<div id="oops-content">
+  <h1 id="page-title">Non Page Actions</h1>
+  <p id="non-page-state">No action handled yet</p>
+  <a id="link-blank" href="/page/second" target="_blank" rel="noopener">Open in new tab</a>
+  <a id="link-download" href="/download/oops_fixture_download.txt" download>Download fixture file</a>
+  <a id="link-mailto" href="mailto:fixture@example.invalid">Email fixture</a>
+  <a id="link-tel" href="tel:+10055550100">Call fixture</a>
+  <a id="link-script-intercepted" href="/page/third">Script-intercepted link</a>
+</div>
+<script>
+document.getElementById('link-script-intercepted').addEventListener('click', function (event) {
+  event.preventDefault();
+  document.getElementById('non-page-state').textContent = 'Handled by script (no navigation)';
+  fetch('/beacon?event=script_link_intercepted');
+});
+</script>
+</body>
+</html>

@@ -71,6 +71,66 @@ class OopsProgressPolicyTest {
     }
 
     @Test
+    fun `resolved first paint url ignores stale initial about blank and uses restored real url`() {
+        kotlin.test.assertEquals(
+            "https://example.org/restored",
+            OopsProgressDelegate.resolveFirstPaintPageUrl(
+                pageLoadingUrl = "about:blank",
+                currentTabUrl = "https://example.org/restored",
+            ),
+        )
+        kotlin.test.assertEquals(
+            "https://example.org/live",
+            OopsProgressDelegate.resolveFirstPaintPageUrl(
+                pageLoadingUrl = null,
+                currentTabUrl = "https://example.org/live",
+            ),
+        )
+        kotlin.test.assertNull(
+            OopsProgressDelegate.resolveFirstPaintPageUrl(
+                pageLoadingUrl = "about:blank",
+                currentTabUrl = "about:blank",
+            ),
+        )
+    }
+
+    @Test
+    fun `restored tab page stop marks first frame painted even when stale loading marker is blank`() {
+        assertTrue(
+            OopsProgressDelegate.shouldMarkFirstFramePainted(
+                pageLoadingUrl = "about:blank",
+                currentTabUrl = "https://example.org/restored",
+                success = true,
+                isInitialLoad = false,
+            ),
+        )
+        assertFalse(
+            OopsProgressDelegate.shouldMarkFirstFramePainted(
+                pageLoadingUrl = "about:blank",
+                currentTabUrl = "https://example.org/restored",
+                success = true,
+                isInitialLoad = true,
+            ),
+        )
+        assertFalse(
+            OopsProgressDelegate.shouldMarkFirstFramePainted(
+                pageLoadingUrl = "https://example.org/restored",
+                currentTabUrl = "https://example.org/restored",
+                success = false,
+                isInitialLoad = false,
+            ),
+        )
+        assertTrue(
+            OopsProgressDelegate.shouldMarkFirstFramePainted(
+                pageLoadingUrl = "https://example.org/restored",
+                currentTabUrl = "https://example.org/restored",
+                success = true,
+                isInitialLoad = true,
+            ),
+        )
+    }
+
+    @Test
     fun `initial progress floor is 25 and initial about-blank page stop is suppressed`() {
         kotlin.test.assertEquals(25, OopsProgressDelegate.PROGRESS_START)
         assertTrue(OopsProgressDelegate.shouldIgnorePageStop(isInitialLoad = true, pageLoadingUrl = "about:blank"))

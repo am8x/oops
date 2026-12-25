@@ -46,23 +46,19 @@ import com.common.oops.core.designsystem.theme.OopsTheme
 import com.common.oops.core.designsystem.theme.ThemePreviews
 import android.graphics.Paint as AndroidPaint
 
-// Canonical Oops launcher mark (Oops v1.18 Option A pill/loop) shared with
-// `ic_launcher_foreground.xml` and `ic_launcher_monochrome_foreground.xml`.
-private const val OOPS_EMBLEM_PATH_DATA =
-    "M203.81,176.56C224.914,177.674 243.842,187.027 257.42,201.425C265.994,210.515 274.755,215.952 283.232,215.954C289.947,215.954 296.696,212.42 306.249,206.819C314.701,201.864 324.544,199.024 335.017,199.023C366.483,199.023 391.996,224.526 392,255.994C392,287.463 366.486,312.977 335.017,312.977C324.544,312.975 314.701,310.136 306.249,305.181C296.696,299.58 289.947,296.045 283.232,296.045C274.754,296.048 265.994,301.494 257.42,310.585C243.842,324.984 224.913,334.325 203.81,335.439L199.56,335.555C157,335.555 122.239,302.138 120.104,260.106L120,256.006C120,212.067 155.622,176.445 199.56,176.445L203.81,176.56Z"
+// Canonical Oops launcher mark (lore v1.18 - V2 Option A Pirata One lowercase 'o') shared with
+// `ic_launcher_foreground.xml`, `ic_launcher_monochrome_foreground.xml`, and `OopsCandyStickerMark`.
+internal const val OOPS_EMBLEM_PATH_DATA =
+    "M189.80,311.60L189.80,178.80C189.80,176.93 205.00,170.40 235.40,159.20C265.80,147.73 283.27,142.00 287.80,142.00C292.33,142.00 299.13,147.47 308.20,158.40C317.53,169.33 322.20,179.20 322.20,188.00L322.20,332.80C322.20,334.93 307.53,341.73 278.20,353.20C249.13,364.40 231.27,370.00 224.60,370.00C218.20,370.00 210.73,364.27 202.20,352.80C193.93,341.33 189.80,327.60 189.80,311.60ZM258.20,333.20C263.27,333.20 268.47,331.07 273.80,326.80L273.80,208.80C273.80,189.07 267.00,179.20 253.40,179.20C248.07,179.20 242.87,181.20 237.80,185.20L237.80,303.60C237.80,323.33 244.60,333.20 258.20,333.20Z"
 
-private val AmbientShadowColor = Color(0xFF0A031A)
-private val RoseGlowShadowColor = Color(0xFFFF389E)
-private val InnerShadowRimColor = Color(0xFF330538)
+private val AmbientShadowColor = Color(0xFF094366)
+private val SkyGlowShadowColor = Color(0xFF84C4FF)
+private val InnerShadowRimColor = Color(0xFF5694D1)
 
 /**
- * Renders Oops's canonical Liquid Glass pill/loop foreground mark parsed from the `512x512`
+ * Renders Oops's canonical Pirata One lowercase 'o' foreground mark parsed from the `512x512`
  * launcher foreground vector path (`ic_launcher_foreground.xml` /
- * `ic_launcher_monochrome_foreground.xml`, Oops v1.18 Option A).
- *
- * The glyph scales proportionally inside the caller's layout bounds while preserving room
- * for its soft ambient + rose-pink drop shadow glow, frosted translucent fill, clipped
- * inner specular rim, and crisp white gradient outer stroke.
+ * `ic_launcher_monochrome_foreground.xml`, lore v1.18 - V2 Option A).
  */
 @Composable
 fun OopsForegroundEmblem(
@@ -119,7 +115,7 @@ fun OopsForegroundEmblem(
             val roseBlurPaint = if (useNativeBlur) {
                 AndroidPaint(AndroidPaint.ANTI_ALIAS_FLAG).apply {
                     style = AndroidPaint.Style.FILL
-                    color = RoseGlowShadowColor.copy(alpha = 0.22f).toArgb()
+                    color = SkyGlowShadowColor.copy(alpha = 0.22f).toArgb()
                     maskFilter = BlurMaskFilter((16f * scale).coerceAtLeast(1f), BlurMaskFilter.Blur.NORMAL)
                 }
             } else {
@@ -192,7 +188,7 @@ fun OopsForegroundEmblem(
                     )
                     drawPath(
                         path = roseGlowPath,
-                        color = RoseGlowShadowColor.copy(alpha = 0.14f),
+                        color = SkyGlowShadowColor.copy(alpha = 0.14f),
                         style = softShadowStroke,
                     )
                 }

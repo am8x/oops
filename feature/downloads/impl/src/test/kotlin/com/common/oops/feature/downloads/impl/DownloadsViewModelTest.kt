@@ -18,6 +18,7 @@ package com.common.oops.feature.downloads.impl
 import app.cash.turbine.test
 import com.common.oops.core.data.test.repository.FakeDownloadRepository
 import com.common.oops.core.data.test.repository.TestClipboardRepository
+import com.common.oops.core.data.test.repository.TestUserDataRepository
 import com.common.oops.core.domain.downloads.DownloadCategory
 import com.common.oops.core.domain.downloads.DownloadDateBucket
 import com.common.oops.core.domain.downloads.GetOrganizedDownloadsUseCase
@@ -59,6 +60,7 @@ class DownloadsViewModelTest {
         val viewModel = DownloadsViewModel(
             downloadRepository = repo,
             clipboardRepository = TestClipboardRepository(),
+            userDataRepository = TestUserDataRepository(),
             defaultDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
 
@@ -91,6 +93,7 @@ class DownloadsViewModelTest {
         val viewModel = DownloadsViewModel(
             downloadRepository = repo,
             clipboardRepository = TestClipboardRepository(),
+            userDataRepository = TestUserDataRepository(),
             defaultDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
 
@@ -165,6 +168,7 @@ class DownloadsViewModelTest {
         val viewModel = DownloadsViewModel(
             downloadRepository = repo,
             clipboardRepository = TestClipboardRepository(),
+            userDataRepository = TestUserDataRepository(),
             defaultDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
 
@@ -196,6 +200,7 @@ class DownloadsViewModelTest {
         val viewModel = DownloadsViewModel(
             downloadRepository = repo,
             clipboardRepository = TestClipboardRepository(),
+            userDataRepository = TestUserDataRepository(),
             defaultDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
 
@@ -237,6 +242,7 @@ class DownloadsViewModelTest {
         val viewModel = DownloadsViewModel(
             downloadRepository = repo,
             clipboardRepository = TestClipboardRepository(),
+            userDataRepository = TestUserDataRepository(),
             defaultDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
 
@@ -263,6 +269,7 @@ class DownloadsViewModelTest {
         val viewModel = DownloadsViewModel(
             downloadRepository = repo,
             clipboardRepository = TestClipboardRepository(),
+            userDataRepository = TestUserDataRepository(),
             defaultDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
 
@@ -310,6 +317,7 @@ class DownloadsViewModelTest {
         val viewModel = DownloadsViewModel(
             downloadRepository = repo,
             clipboardRepository = TestClipboardRepository(),
+            userDataRepository = TestUserDataRepository(),
             defaultDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
 
@@ -423,6 +431,7 @@ class DownloadsViewModelTest {
         val viewModel = DownloadsViewModel(
             downloadRepository = repo,
             clipboardRepository = clipboard,
+            userDataRepository = TestUserDataRepository(),
             defaultDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
 
@@ -454,6 +463,7 @@ class DownloadsViewModelTest {
         val viewModel = DownloadsViewModel(
             downloadRepository = repo,
             clipboardRepository = TestClipboardRepository(),
+            userDataRepository = TestUserDataRepository(),
             defaultDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
 
@@ -469,5 +479,47 @@ class DownloadsViewModelTest {
         val progress = viewModel.progressMap.value["1"]
         assertThat(progress?.bytesDownloaded).isEqualTo(750L)
         assertThat(progress?.fraction).isWithin(0.001f).of(0.75f)
+    }
+
+    @Test
+    fun `selection toggle reuses organized content without rebuilding sections`() = runTest {
+        val repo = FakeDownloadRepository()
+        val first = DownloadRecord(
+            id = "1",
+            fileName = "guide.pdf",
+            url = "https://example.org/guide.pdf",
+            status = DownloadStatus.COMPLETED,
+            createdAtEpochMs = 200L,
+        )
+        val second = DownloadRecord(
+            id = "2",
+            fileName = "clip.mp4",
+            url = "https://cdn.sample.net/clip.mp4",
+            status = DownloadStatus.COMPLETED,
+            createdAtEpochMs = 100L,
+        )
+        repo.emitDownloads(listOf(first, second))
+
+        val viewModel = DownloadsViewModel(
+            downloadRepository = repo,
+            clipboardRepository = TestClipboardRepository(),
+            userDataRepository = TestUserDataRepository(),
+            defaultDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
+
+        viewModel.uiState.test {
+            val initial = awaitItem() as DownloadsUiState.Content
+            viewModel.onToggleSelection("1")
+            val selected = awaitItem() as DownloadsUiState.Content
+            assertThat(selected.sections).isSameInstanceAs(initial.sections)
+            assertThat(selected.downloads).isSameInstanceAs(initial.downloads)
+            assertThat(selected.selectedIds).containsExactly("1")
+
+            viewModel.onClearSelection()
+            val cleared = awaitItem() as DownloadsUiState.Content
+            assertThat(cleared.sections).isSameInstanceAs(initial.sections)
+            assertThat(cleared.selectedIds).isEmpty()
+            cancelAndIgnoreRemainingEvents()
+        }
     }
 }

@@ -67,6 +67,7 @@ internal fun SiteSettingsSheetContent(
     onToggleBlockAds: (enabled: Boolean) -> Unit,
     onToggleForceDarkTheme: (enabled: Boolean) -> Unit,
     onClearSiteData: () -> Unit,
+    onOpenSettings: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var showClearConfirmDialog by remember { mutableStateOf(false) }
@@ -168,22 +169,37 @@ internal fun SiteSettingsSheetContent(
             }
 
             if (securityInfo.baseDomain.isNotBlank()) {
-                SegmentedListItem(
-                    onClick = { showClearConfirmDialog = true },
-                    shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
-                    colors = ListItemDefaults.segmentedColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f),
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                        leadingContentColor = MaterialTheme.colorScheme.onErrorContainer,
-                    ),
-                    leadingContent = {
-                        Icon(
-                            painter = painterResource(OopsIcons.Delete),
-                            contentDescription = null,
-                        )
-                    },
-                ) {
-                    Text(text = stringResource(R.string.feature_browser_impl_security_clear_site_data))
+                Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+                    SegmentedListItem(
+                        onClick = { showClearConfirmDialog = true },
+                        shapes = ListItemDefaults.segmentedShapes(index = 0, count = 2),
+                        colors = ListItemDefaults.segmentedColors(
+                            containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f),
+                            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                            leadingContentColor = MaterialTheme.colorScheme.onErrorContainer,
+                        ),
+                        leadingContent = {
+                            Icon(
+                                painter = painterResource(OopsIcons.Delete),
+                                contentDescription = null,
+                            )
+                        },
+                    ) {
+                        Text(text = stringResource(R.string.feature_browser_impl_security_clear_site_data))
+                    }
+                    SegmentedListItem(
+                        onClick = onOpenSettings,
+                        shapes = ListItemDefaults.segmentedShapes(index = 1, count = 2),
+                        colors = itemColors,
+                        leadingContent = {
+                            Icon(
+                                painter = painterResource(OopsIcons.SettingsFilled),
+                                contentDescription = null,
+                            )
+                        },
+                    ) {
+                        Text(text = stringResource(R.string.feature_browser_impl_security_open_settings))
+                    }
                 }
             }
         }

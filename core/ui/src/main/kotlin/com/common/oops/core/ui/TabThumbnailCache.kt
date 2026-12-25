@@ -16,6 +16,7 @@
 package com.common.oops.core.ui
 
 import android.graphics.Bitmap
+import com.common.oops.core.model.browser.PreviewContinuityRecord
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -31,4 +32,6 @@ interface TabThumbnailCache {
     fun removeAll(tabIds: Collection<String>)
 
     suspend fun prewarmFromDisk(tabId: String, thumbnailPath: String?)
+
+    fun continuityFor(tabId: String): PreviewContinuityRecord? = null
 }

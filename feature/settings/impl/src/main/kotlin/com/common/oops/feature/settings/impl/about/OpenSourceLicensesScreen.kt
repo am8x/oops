@@ -19,9 +19,11 @@ import androidx.annotation.RawRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -41,8 +43,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -181,6 +190,8 @@ internal fun OpenSourceLicenseDetailRoute(
     OpenSourceLicenseDetailScreen(
         libraryName = loaded?.detail?.name,
         licenseText = loaded?.detail?.licenseText.orEmpty(),
+        description = loaded?.detail?.description.orEmpty(),
+        website = loaded?.detail?.website.orEmpty(),
         isLoading = detailState is LicenseDetailState.Loading,
         onNavigateBack = onNavigateBack,
         modifier = modifier,
@@ -194,6 +205,8 @@ internal fun OpenSourceLicenseDetailScreen(
     isLoading: Boolean,
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
+    description: String = "",
+    website: String = "",
 ) {
     SettingsSubPageScaffold(
         title = libraryName?.takeIf { it.isNotBlank() }
@@ -215,6 +228,7 @@ internal fun OpenSourceLicenseDetailScreen(
             val textToShow = licenseText.ifBlank {
                 stringResource(R.string.feature_settings_impl_help_open_source_license_unavailable)
             }
+            val uriHandler = LocalUriHandler.current
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -228,13 +242,51 @@ internal fun OpenSourceLicenseDetailScreen(
                     ),
             ) {
                 SelectionContainer {
-                    Text(
-                        text = textToShow,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            fontFamily = FontFamily.Monospace,
-                        ),
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
+                    Column {
+                        if (description.isNotEmpty()) {
+                            Text(
+                                text = description,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
+                        if (website.isNotEmpty()) {
+                            val linkColor = MaterialTheme.colorScheme.primary
+                            Text(
+                                text = buildAnnotatedString {
+                                    withLink(
+                                        LinkAnnotation.Url(
+                                            url = website,
+                                            styles = TextLinkStyles(
+                                                style = SpanStyle(
+                                                    color = linkColor,
+                                                    textDecoration = TextDecoration.Underline,
+                                                ),
+                                            ),
+                                            linkInteractionListener = { link ->
+                                                val url = (link as? LinkAnnotation.Url)?.url ?: website
+                                                runCatching { uriHandler.openUri(url) }
+                                            },
+                                        ),
+                                    ) {
+                                        append(website)
+                                    }
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+                        } else if (description.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
+                        Text(
+                            text = textToShow,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = FontFamily.Monospace,
+                            ),
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
                 }
             }
         }
@@ -278,18 +330,12 @@ private fun OpenSourceLicenseDetailScreenPreview() {
     OopsTheme {
         OopsBackground {
             OpenSourceLicenseDetailScreen(
-                libraryName = "AndroidX Core KTX",
+                libraryName = "uBlock Origin (modified)",
+                description = "Modified copy of uBlock Origin 1.76.2 bundled as a GeckoView WebExtension under GPL-3.0-only.",
+                website = "https://github.com/Gemoed/oops/tree/main/core/browser/src/main/assets/ublock_origin",
                 licenseText = """
-                    Apache License
-                    Version 2.0, January 2004
-                    http://www.apache.org/licenses/
-
-                    TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-                    1. Definitions.
-
-                    "License" shall mean the terms and conditions for use, reproduction,
-                    and distribution as defined by Sections 1 through 9 of this document.
+                    GNU GENERAL PUBLIC LICENSE
+                    Version 3, 29 June 2007
                 """.trimIndent(),
                 isLoading = false,
                 onNavigateBack = {},

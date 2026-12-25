@@ -37,7 +37,7 @@ internal data class PrivacySlice(
     val globalPrivacyControlEnabled: Boolean = true,
     val cookieBannerModeNormal: CookieBannerMode = CookieBannerMode.REJECT_ALL,
     val cookieBannerModePrivate: CookieBannerMode = CookieBannerMode.REJECT_ALL,
-    val blockPrivateScreenshotsEnabled: Boolean = true,
+    val blockPrivateScreenshotsEnabled: Boolean = false,
 )
 
 @HiltViewModel

@@ -59,6 +59,8 @@ internal abstract class BrowserDomainPortsModule {
             override fun removeAll(tabIds: Collection<String>) = delegate.removeAll(tabIds)
 
             override suspend fun prewarmFromDisk(tabId: String, thumbnailPath: String?) = delegate.prewarmFromDisk(tabId, thumbnailPath)
+
+            override fun continuityFor(tabId: String) = delegate.continuityFor(tabId)
         }
     }
 }

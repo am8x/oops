@@ -58,7 +58,10 @@ import com.common.oops.core.ui.rememberOopsChromeHaptics
 import com.common.oops.feature.browser.impl.R
 import com.common.oops.feature.browser.impl.components.chrome.PillGestureDecision
 import com.common.oops.feature.browser.impl.components.chrome.PillGesturePolicy
+import com.common.oops.feature.browser.impl.components.chrome.StackedPreviewSlots
 import com.common.oops.feature.browser.impl.components.chrome.StackedTabPreviewsButton
+import com.common.oops.feature.browser.impl.components.chrome.TabSwipeController
+import com.common.oops.feature.browser.impl.components.chrome.tabSwipeToSwitchTabs
 import kotlinx.coroutines.flow.StateFlow
 
 /** Maximum height of the compact browser bottom bar (`<= 64.dp`). */
@@ -83,6 +86,7 @@ data class BrowserChromeVisibilityState(
     val isPrivate: Boolean = false,
     val activeTabCount: Int = 0,
     val tabPreviews: List<TabSummary> = emptyList(),
+    val stackedPreviewSlots: StackedPreviewSlots? = null,
     val currentUrl: String = "",
     val addressBarDisplayText: String = "",
     val addressBarFaviconUrl: String? = null,
@@ -100,11 +104,11 @@ data class BrowserChromeVisibilityState(
         get() = mode == FloatingBottomChromeMode.TWO_BUTTON_OVERVIEW
 }
 
-internal val DockedBarHorizontalPadding = 20.dp
+internal val DockedBarHorizontalPadding = 36.dp
 private val TopOutlineHairlineWidth = 0.75.dp
 private val TopInnerHighlightHeight = 1.5.dp
-private val DockedPlusButtonWidth = 80.dp
-private val DockedPlusButtonHeight = 46.dp
+internal val DockedPlusButtonWidth = 80.dp
+internal val DockedPlusButtonHeight = 46.dp
 private const val DOCKED_PLUS_CONTAINER_ALPHA = 0.72f
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -112,6 +116,7 @@ private const val DOCKED_PLUS_CONTAINER_ALPHA = 0.72f
 internal fun BrowserBottomBar(
     activeTabCount: Int,
     tabPreviews: List<TabSummary>,
+    stackedPreviewSlots: StackedPreviewSlots? = null,
     currentUrl: String = "",
     isPrivate: Boolean = false,
     addressBarDisplayText: String = "",
@@ -123,18 +128,19 @@ internal fun BrowserBottomBar(
     onOpenTabs: () -> Unit,
     onOpenNewTabSearch: () -> Unit,
     onOpenPageOptions: () -> Unit,
-    onSwipeToAdjacentTab: ((Boolean) -> Unit)? = null,
+    swipeController: TabSwipeController? = null,
     modifier: Modifier = Modifier,
     scrollBehavior: BottomAppBarScrollBehavior? = null,
 ) {
     DockedBrowserBottomBar(
         activeTabCount = activeTabCount,
         tabPreviews = tabPreviews,
+        stackedPreviewSlots = stackedPreviewSlots,
         isPrivate = isPrivate,
         onOpenTabs = onOpenTabs,
         onOpenNewTabSearch = onOpenNewTabSearch,
         onOpenPageOptions = onOpenPageOptions,
-        onSwipeToAdjacentTab = onSwipeToAdjacentTab,
+        swipeController = swipeController,
         scrollBehavior = scrollBehavior,
         progressStateFlow = progressStateFlow,
         modifier = modifier,
@@ -155,13 +161,14 @@ internal fun BrowserBottomBar(
 internal fun DockedBrowserBottomBar(
     activeTabCount: Int,
     tabPreviews: List<TabSummary>,
+    stackedPreviewSlots: StackedPreviewSlots? = null,
     isPrivate: Boolean,
     onOpenTabs: () -> Unit,
     onOpenNewTabSearch: () -> Unit,
     onOpenPageOptions: () -> Unit,
     modifier: Modifier = Modifier,
     scrollBehavior: BottomAppBarScrollBehavior? = null,
-    onSwipeToAdjacentTab: ((Boolean) -> Unit)? = null,
+    swipeController: TabSwipeController? = null,
     controlsEnabled: Boolean = true,
     showCenterPlusButton: Boolean = true,
     stackedCardsScaleProvider: () -> Float = { 1f },
@@ -180,7 +187,14 @@ internal fun DockedBrowserBottomBar(
     }
     val pageOptionsDescription = stringResource(R.string.feature_browser_impl_page_options_button)
 
-    Box(modifier = modifier.fillMaxWidth()) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .tabSwipeToSwitchTabs(
+                controller = swipeController,
+                enabled = controlsEnabled,
+            ),
+    ) {
         FlexibleBottomAppBar(
             modifier = Modifier
                 .fillMaxWidth()
@@ -211,10 +225,12 @@ internal fun DockedBrowserBottomBar(
         ) {
             StackedTabPreviewsButton(
                 tabPreviews = tabPreviews,
+                stackedPreviewSlots = stackedPreviewSlots,
                 totalCount = activeTabCount.coerceAtLeast(tabPreviews.size),
                 isPrivate = isPrivate,
                 enabled = controlsEnabled,
                 showContainerBackground = false,
+                swipeController = if (controlsEnabled) swipeController else null,
                 cardsScaleProvider = stackedCardsScaleProvider,
                 cardsAlphaProvider = stackedCardsAlphaProvider,
                 onClick = {
@@ -228,7 +244,6 @@ internal fun DockedBrowserBottomBar(
                     onClick = onOpenNewTabSearch,
                     enabled = controlsEnabled,
                     onOpenPageOptions = onOpenPageOptions,
-                    onSwipeToAdjacentTab = onSwipeToAdjacentTab,
                 )
             } else {
                 Spacer(
@@ -286,7 +301,6 @@ internal fun DockedCenterPlusButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onOpenPageOptions: (() -> Unit)? = null,
-    onSwipeToAdjacentTab: ((Boolean) -> Unit)? = null,
 ) {
     val chromeHaptics = rememberOopsChromeHaptics()
     val newTabDescription = stringResource(R.string.feature_browser_impl_new_tab_search_button)
@@ -307,7 +321,7 @@ internal fun DockedCenterPlusButton(
         enabled = enabled,
         modifier = modifier
             .size(width = DockedPlusButtonWidth, height = DockedPlusButtonHeight)
-            .pointerInput(enabled, onOpenPageOptions, onSwipeToAdjacentTab, thresholds) {
+            .pointerInput(enabled, onOpenPageOptions, thresholds) {
                 if (!enabled) return@pointerInput
                 var totalDx = 0f
                 var totalDy = 0f
@@ -328,14 +342,8 @@ internal fun DockedCenterPlusButton(
                                     totalDxPx = totalDx,
                                     totalDyPx = totalDy,
                                     thresholds = thresholds,
-                                    swipeToAdjacentTabEnabled = onSwipeToAdjacentTab != null,
                                 )
                             ) {
-                                is PillGestureDecision.SwipeToAdjacentTab -> {
-                                    triggered = true
-                                    onSwipeToAdjacentTab?.invoke(decision.next)
-                                }
-
                                 PillGestureDecision.OpenPageOptions -> {
                                     triggered = true
                                     onOpenPageOptions?.invoke()

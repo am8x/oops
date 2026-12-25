@@ -164,19 +164,18 @@ fun OopsSearchInputPill(
     val hasText by remember(state) {
         derivedStateOf { state.text.isNotEmpty() }
     }
-    val isFadingTextContent by remember(voiceActive, idleContentAlphaState) {
-        derivedStateOf {
-            hasText && (voiceActive || idleContentAlphaState.value < 0.999f)
+    // Avoid reading idleContentAlphaState.value in composition (which recomposes the whole TextField
+    // and allocates TextFieldColors.copy every animation frame). Snap text color cleanly to hidden
+    // when voice capture owns the pill; placeholder still fades smoothly in graphicsLayer.
+    val colors = remember(defaultColors, pillContentColor, voiceActive, hasText) {
+        if (voiceActive && hasText) {
+            defaultColors.copy(
+                focusedTextColor = Color.Transparent,
+                unfocusedTextColor = Color.Transparent,
+            )
+        } else {
+            defaultColors
         }
-    }
-    val colors = if (isFadingTextContent) {
-        val alpha = idleContentAlphaState.value
-        defaultColors.copy(
-            focusedTextColor = pillContentColor.copy(alpha = alpha),
-            unfocusedTextColor = pillContentColor.copy(alpha = alpha),
-        )
-    } else {
-        defaultColors
     }
 
     val interactionSource = remember { MutableInteractionSource() }

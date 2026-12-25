@@ -34,6 +34,12 @@ interface BrowserTabController {
 
     fun selectTab(tabId: String)
 
+    /**
+     * Selects [tabId] when the caller has already awaited a fresh thumbnail capture of the
+     * previous active tab, avoiding a second racing capture after the view switches sessions.
+     */
+    fun selectTabWithoutThumbnailCapture(tabId: String) = selectTab(tabId)
+
     fun closeTab(tabId: String, selectParentIfExists: Boolean = true): Boolean
 
     fun closeTabs(tabIds: Set<String>): Int

@@ -39,6 +39,12 @@ interface BrowserSessionPersistenceBridge {
 
     fun flushActiveSessionState()
 
+    /** Notifies the engine that the host activity returned to the foreground. */
+    fun onAppForegrounded() = Unit
+
+    /** Notifies the engine that the host activity moved to the background. */
+    fun onAppStopped() = Unit
+
     fun trimMemory(level: Int)
 
     fun warmUp() = Unit

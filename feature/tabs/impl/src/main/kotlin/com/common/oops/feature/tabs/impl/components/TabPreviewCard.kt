@@ -22,7 +22,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDp
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -33,10 +32,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
@@ -67,7 +64,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.ViewConfiguration
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
@@ -83,9 +79,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.common.oops.core.common.url.OopsUrlUtils
-import com.common.oops.core.designsystem.component.fluid.FluidBackdropController
-import com.common.oops.core.designsystem.component.fluid.LocalFluidBackdropController
-import com.common.oops.core.designsystem.icon.OopsIcons
+import com.common.oops.core.designsystem.component.rememberIsDarkThemeSurface
+import com.common.oops.core.model.browser.BrowserErrorType
 import com.common.oops.core.model.browser.TabSummary
 import com.common.oops.core.ui.LocalBrowserNavAnimatedVisibilityScope
 import com.common.oops.core.ui.LocalSuppressBrowserSharedTransition
@@ -108,7 +103,7 @@ import kotlinx.coroutines.launch
  * - Header: site favicon, single-line truncated title, and an accessible trailing close button
  *   with brisk ease-out slide-in on entry and fade-out when held in gather mode.
  * - Surface: display-proportional rounded preview card participating in `sharedBounds` viewport
- *   transitions. Private tabs render a solid black surface with centered [OopsIcons.EyesFilled].
+ *   transitions. Private tabs render their live preview identical to normal tabs.
  * - Gestures: tap to select, upward swipe to close single tab, or press-and-hold to gather all
  *   cards with optional continuous upward swipe to clear all tabs.
  */
@@ -123,14 +118,14 @@ internal fun TabPreviewCard(
     modifier: Modifier = Modifier,
     isLoadingProvider: () -> Boolean = { false },
     activeLoadingTabIdFlow: StateFlow<String?>? = null,
+    activeLoadingTabIdProvider: (() -> String?)? = null,
+    useDarkBackdrop: Boolean = rememberIsDarkThemeSurface(),
     headerAlpha: () -> Float = { 1f },
     isPagerScrolling: () -> Boolean = { false },
     onInterruptGatherAnimation: () -> Unit = {},
     onGatherStart: () -> Unit = {},
     onGatherDrag: (Float) -> Unit = {},
     onGatherRelease: (shouldClearAll: Boolean) -> Unit = {},
-    fluidController: FluidBackdropController? = LocalFluidBackdropController.current,
-    tabsFluidCoupling: TabsFluidCouplingState? = null,
     context: Context = LocalContext.current,
     density: Density = LocalDensity.current,
     haptic: HapticFeedback = LocalHapticFeedback.current,
@@ -146,8 +141,6 @@ internal fun TabPreviewCard(
     val singleDragOffsetY = remember(tab.id) { Animatable(0f) }
     var activeSwipeJob by remember(tab.id) { mutableStateOf<Job?>(null) }
     var rawSingleDragY by remember(tab.id) { mutableFloatStateOf(0f) }
-    var lastEmittedSingleY by remember(tab.id) { mutableFloatStateOf(0f) }
-    var cardCenterX by remember { mutableFloatStateOf(0f) }
     var cardBaseCenterY by remember { mutableFloatStateOf(0f) }
     var isActivelySingleDragging by remember(tab.id) { mutableStateOf(false) }
     var isSingleSwipeInProgress by remember(tab.id) { mutableStateOf(false) }
@@ -212,15 +205,13 @@ internal fun TabPreviewCard(
                     }
                     if (liveY != 0f) {
                         rawSingleDragY = liveY
-                        lastEmittedSingleY = liveY
                         isActivelySingleDragging = true
                     } else {
                         isSingleSwipeInProgress = false
                     }
                     liveY
                 },
-                onCardBoundsResolved = { centerX, baseCenterY ->
-                    cardCenterX = centerX
+                onCardBoundsResolved = { _, baseCenterY ->
                     cardBaseCenterY = baseCenterY
                 },
                 onSingleSwipeStart = {
@@ -229,22 +220,12 @@ internal fun TabPreviewCard(
                 },
                 onSingleSwipeDrag = { dragY ->
                     rawSingleDragY = dragY
-                    val dy = dragY - lastEmittedSingleY
-                    lastEmittedSingleY = dragY
-                    tabsFluidCoupling?.emitSingleCardDelta(
-                        fluidController = fluidController,
-                        cardCenterX = cardCenterX,
-                        cardCenterY = cardBaseCenterY + dragY,
-                        deltaY = dy,
-                        isDismissing = false,
-                    )
                 },
                 onSingleSwipeRelease = { releaseOffsetY, velocityY, shouldDismiss ->
                     activeSwipeJob?.cancel()
                     isSingleSwipeInProgress = true
                     activeSwipeJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
                         singleDragOffsetY.snapTo(releaseOffsetY)
-                        lastEmittedSingleY = releaseOffsetY
                         isActivelySingleDragging = false
                         if (shouldDismiss) {
                             val offscreenClearancePx = if (cardBaseCenterY > 0f) {
@@ -258,15 +239,6 @@ internal fun TabPreviewCard(
                                 initialVelocity = velocityY.coerceAtMost(-900f),
                                 animationSpec = dismissSpatialSpec,
                             ) {
-                                val dy = value - lastEmittedSingleY
-                                lastEmittedSingleY = value
-                                tabsFluidCoupling?.emitSingleCardDelta(
-                                    fluidController = fluidController,
-                                    cardCenterX = cardCenterX,
-                                    cardCenterY = cardBaseCenterY + value,
-                                    deltaY = dy,
-                                    isDismissing = true,
-                                )
                                 // Dispatch close immediately once the card clears the top edge so
                                 // neighboring cards reflow without waiting on off-screen settle.
                                 if (!closeDispatched && value <= -offscreenClearancePx) {
@@ -282,17 +254,7 @@ internal fun TabPreviewCard(
                                 targetValue = 0f,
                                 initialVelocity = velocityY,
                                 animationSpec = snapBackSpatialSpec,
-                            ) {
-                                val dy = value - lastEmittedSingleY
-                                lastEmittedSingleY = value
-                                tabsFluidCoupling?.emitSingleCardDelta(
-                                    fluidController = fluidController,
-                                    cardCenterX = cardCenterX,
-                                    cardCenterY = cardBaseCenterY + value,
-                                    deltaY = dy,
-                                    isDismissing = false,
-                                )
-                            }
+                            )
                             isSingleSwipeInProgress = false
                         }
                     }
@@ -319,6 +281,7 @@ internal fun TabPreviewCard(
                 host = host,
                 navVisibilityScope = activeNavVisibilityScope,
                 alphaProvider = headerAlpha,
+                useDarkBackdrop = useDarkBackdrop,
                 context = context,
                 density = density,
                 motionScheme = motionScheme,
@@ -343,13 +306,6 @@ internal fun TabPreviewCard(
             }
             val shape = remember(cornerRadiusProvider) {
                 DynamicTabCardShape(cornerRadiusProvider)
-            }
-            val borderStroke = remember(tab.isPrivate) {
-                if (tab.isPrivate) {
-                    BorderStroke(width = 0.75.dp, color = Color.White.copy(alpha = 0.14f))
-                } else {
-                    null
-                }
             }
             var isCardVisibleInViewport by remember(tab.id) { mutableStateOf(isSelected) }
             val sharedBoundsModifier = if (
@@ -384,38 +340,31 @@ internal fun TabPreviewCard(
                         customActions = a11yCustomActions
                     },
                 shape = shape,
-                color = if (tab.isPrivate) Color.Black else cs.surfaceContainerHigh,
-                border = borderStroke,
+                color = cs.surfaceContainerHigh,
                 shadowElevation = 0.dp,
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
-                    if (tab.isPrivate) {
-                        PrivateTabCardContent(cardWidth = metrics.cardWidth)
-                    } else {
-                        val thumbnailFlow = remember(tab.id, thumbnailCache) {
-                            thumbnailCache.observeThumbnail(tab.id)
-                        }
-                        val cachedBitmap = rememberTabThumbnail(
-                            tabId = tab.id,
-                            thumbnailPath = tab.thumbnailPath,
-                            thumbnailFlow = thumbnailFlow,
-                            onWarmFromDisk = thumbnailCache::prewarmFromDisk,
+                    val thumbnailFlow = remember(tab.id, thumbnailCache) {
+                        thumbnailCache.observeThumbnail(tab.id)
+                    }
+                    val cachedBitmap = rememberTabThumbnail(
+                        tabId = tab.id,
+                        thumbnailPath = tab.thumbnailPath,
+                        thumbnailFlow = thumbnailFlow,
+                        onWarmFromDisk = thumbnailCache::prewarmFromDisk,
+                    )
+                    if (cachedBitmap != null) {
+                        Image(
+                            bitmap = cachedBitmap,
+                            contentDescription = tab.displayTitleOrNull(),
+                            contentScale = ContentScale.FillWidth,
+                            alignment = Alignment.TopCenter,
+                            modifier = Modifier.fillMaxSize(),
                         )
-                        if (cachedBitmap != null) {
-                            Image(
-                                bitmap = cachedBitmap,
-                                contentDescription = tab.displayTitleOrNull(),
-                                contentScale = ContentScale.FillWidth,
-                                alignment = Alignment.TopCenter,
-                                modifier = Modifier.fillMaxSize(),
-                            )
-                        } else {
-                            TabPreviewFallback(
-                                tab = tab,
-                                host = host,
-                                context = context,
-                                density = density,
-                            )
+                    } else {
+                        val errorType = tab.errorType
+                        if (errorType != null) {
+                            TabErrorFallback(errorType = errorType)
                         }
                     }
 
@@ -424,6 +373,7 @@ internal fun TabPreviewCard(
                         isPrivate = tab.isPrivate,
                         isLoadingProvider = isLoadingProvider,
                         activeLoadingTabIdFlow = activeLoadingTabIdFlow,
+                        activeLoadingTabIdProvider = activeLoadingTabIdProvider,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(3.dp)
@@ -441,12 +391,13 @@ private fun TabCardLoadingIndicator(
     isPrivate: Boolean,
     isLoadingProvider: () -> Boolean,
     activeLoadingTabIdFlow: StateFlow<String?>?,
+    activeLoadingTabIdProvider: (() -> String?)? = null,
     modifier: Modifier = Modifier,
 ) {
-    val isLoading = if (activeLoadingTabIdFlow != null) {
-        activeLoadingTabIdFlow.collectSliceWithLifecycle(key = tabId) { it == tabId }.value
-    } else {
-        isLoadingProvider()
+    val isLoading = when {
+        activeLoadingTabIdProvider != null -> activeLoadingTabIdProvider() == tabId
+        activeLoadingTabIdFlow != null -> activeLoadingTabIdFlow.collectSliceWithLifecycle(key = tabId) { it == tabId }.value
+        else -> isLoadingProvider()
     }
     if (isLoading) {
         val cs = MaterialTheme.colorScheme
@@ -459,29 +410,7 @@ private fun TabCardLoadingIndicator(
 }
 
 @Composable
-private fun PrivateTabCardContent(cardWidth: Dp) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            painter = painterResource(OopsIcons.EyesFilled),
-            contentDescription = null,
-            tint = Color.White.copy(alpha = 0.92f),
-            modifier = Modifier.size((cardWidth * 0.22f).coerceIn(44.dp, 68.dp)),
-        )
-    }
-}
-
-@Composable
-private fun TabPreviewFallback(
-    tab: TabSummary,
-    host: String,
-    context: Context,
-    density: Density,
-) {
+private fun TabErrorFallback(errorType: BrowserErrorType) {
     val cs = MaterialTheme.colorScheme
     Box(
         modifier = Modifier
@@ -494,40 +423,18 @@ private fun TabPreviewFallback(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            val errorType = tab.errorType
-            if (errorType != null) {
-                TabErrorPlaceholder(
-                    size = 56.dp,
-                    color = cs.onSurfaceVariant.copy(alpha = 0.42f),
-                )
-                Text(
-                    text = stringResource(tabErrorTitleRes(errorType)),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = cs.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Center,
-                )
-            } else {
-                TabFaviconBadge(
-                    faviconUrl = tab.faviconUrl,
-                    host = host,
-                    isPrivate = tab.isPrivate,
-                    size = 56.dp,
-                    context = context,
-                    density = density,
-                )
-                if (host.isNotBlank()) {
-                    Text(
-                        text = host,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = cs.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-            }
+            TabErrorPlaceholder(
+                size = 56.dp,
+                color = cs.onSurfaceVariant.copy(alpha = 0.42f),
+            )
+            Text(
+                text = stringResource(tabErrorTitleRes(errorType)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = cs.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }

@@ -17,10 +17,12 @@
 <resources>
     <style name="Theme.Oops" parent="android:Theme.Material.Light.NoActionBar" />
 
+    <!-- Pre-Android 12 splash: full Option T Aurora Twilight backdrop + settled pearl 'o' icon. -->
     <style name="Theme.Oops.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_oops</item>
-        <item name="windowSplashScreenAnimationDuration">650</item>
+        <item name="windowSplashScreenAnimationDuration">900</item>
+        <item name="android:windowBackground">@drawable/splash_window_background</item>
         <item name="postSplashScreenTheme">@style/Theme.Oops</item>
     </style>
 </resources>

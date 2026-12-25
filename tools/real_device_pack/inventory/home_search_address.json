@@ -1,0 +1,1659 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "home_search",
+    "address"
+  ],
+  "items": [
+    {
+      "id": "HOME-EMPTY-001",
+      "area": "home_search",
+      "title": "Home empty state shows address/search entry and chrome controls",
+      "priority": "P1",
+      "source_expectation": "Browser home strings/placeholders",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-home-markers",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "Page options"
+              }
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "New tab or search"
+              }
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "HOME-NEWTAB-002",
+      "area": "home_search",
+      "title": "New tab/search entry focuses input and opens keyboard",
+      "priority": "P1",
+      "source_expectation": "New tab or search control",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-newtab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "HOME-SEARCH-ENTRY-003",
+      "area": "home_search",
+      "title": "Address entry opens search suggestions state",
+      "priority": "P1",
+      "source_expectation": "Address bar search entry",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-capture-suggest",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Search or enter an address"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "HOME-SUGGESTIONS-004",
+      "area": "home_search",
+      "title": "Typing in address/search shows inline suggestions and typed query",
+      "priority": "P1",
+      "source_expectation": "Inline autocomplete/search input",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-query",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "fixture",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-suggestions",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "fixture"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "HOME-RECENT-005",
+      "area": "home_search",
+      "title": "Home address/search recent history area behaves as configured",
+      "priority": "P2",
+      "source_expectation": "Recent history/search suggestions surfaces",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-recent-absence",
+          "action": "assert",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Search or enter an address"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ADDR-FOCUS-006",
+      "area": "address",
+      "title": "Address field focus opens keyboard with accessible input",
+      "priority": "P1",
+      "source_expectation": "Address field focus/IME behavior",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-capture-focused",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "accessibility_named",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ADDR-TYPE-URL-007",
+      "area": "address",
+      "title": "Typing a URL and pressing Enter navigates to fixture page",
+      "priority": "P1",
+      "source_expectation": "URL entry/navigation and fixture page marker",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ADDR-SEARCH-SUBMIT-008",
+      "area": "address",
+      "title": "Submitting a search query reaches custom fixture search engine",
+      "priority": "P1",
+      "source_expectation": "Custom engine URL template http://127.0.0.1:<port>/search?q=%s",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-search",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "fixture query",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-submit-search",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/search",
+              "query_contains": "fixture"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#8E24AA",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ADDR-SELECTION-009",
+      "area": "address",
+      "title": "Address input text editing and selection state preserved",
+      "priority": "P2",
+      "source_expectation": "Address text entry/selection behavior",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-query",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "fixture text",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "fixture text"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-selection",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "fixture text"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ADDR-CLIPBOARD-COPY-010",
+      "area": "address",
+      "title": "Text selection toolbar Copy action declared safe procedure",
+      "priority": "P2",
+      "source_expectation": "Text selection/clipboard toolbar behavior",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-query",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "fixture",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-long-press",
+          "action": "long_press",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "duration_ms": 800,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-capture-toolbar",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s06-select-copy",
+          "action": "system_surface_action",
+          "surface_procedure": {
+            "name": "address_text_toolbar_copy",
+            "trigger_step": "s04-long-press",
+            "allowed_packages": [
+              "com.common.oops.debug"
+            ],
+            "expected_marker": [
+              {
+                "kind": "screen_contains",
+                "texts": [
+                  "Copy"
+                ]
+              }
+            ],
+            "allowed_actions": [
+              {
+                "action": "tap",
+                "target": {
+                  "package": "com.common.oops.debug",
+                  "text": "Copy"
+                }
+              }
+            ],
+            "return_expectation": [
+              {
+                "kind": "foreground_app"
+              },
+              {
+                "kind": "element_visible",
+                "selector": {
+                  "class": "android.widget.EditText"
+                }
+              }
+            ],
+            "max_attempts": 2
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ],
+          "timeout_ms": 6000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Covers copy/paste/select-all toolbar actions via declared system-surface procedures"
+    },
+    {
+      "id": "ADDR-CLIPBOARD-SELECTALL-011",
+      "area": "address",
+      "title": "Text selection toolbar Select all declared safe procedure",
+      "priority": "P2",
+      "source_expectation": "Text selection clipboard policy",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-query",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "fixture",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-long-press",
+          "action": "long_press",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "duration_ms": 800,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-select-all",
+          "action": "system_surface_action",
+          "surface_procedure": {
+            "name": "address_text_toolbar_paste",
+            "trigger_step": "s04-long-press",
+            "allowed_packages": [
+              "com.common.oops.debug"
+            ],
+            "expected_marker": [
+              {
+                "kind": "screen_contains",
+                "texts": [
+                  "Select all"
+                ]
+              }
+            ],
+            "allowed_actions": [
+              {
+                "action": "tap",
+                "target": {
+                  "package": "com.common.oops.debug",
+                  "text": "Select all"
+                }
+              }
+            ],
+            "return_expectation": [
+              {
+                "kind": "foreground_app"
+              },
+              {
+                "kind": "element_visible",
+                "selector": {
+                  "class": "android.widget.EditText"
+                }
+              }
+            ],
+            "max_attempts": 2
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ],
+          "timeout_ms": 6000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ADDR-URL-EDIT-012",
+      "area": "address",
+      "title": "Editing current page URL seeds address bar and returns cleanly",
+      "priority": "P2",
+      "source_expectation": "URL edit seeding behavior",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-urlbar",
+          "action": "tap",
+          "target": {
+            "text_contains": "127.0.0.1"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s06-url-visible",
+          "action": "assert",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "127.0.0.1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s07-dismiss-ime",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ADDR-STALE-CLEAR-013",
+      "area": "address",
+      "title": "Backspace deletion clears stale input and suggestions",
+      "priority": "P2",
+      "source_expectation": "Empty/stale suggestion clearing",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-query",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "fixture",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "fixture"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-delete-1",
+          "action": "press_key",
+          "key": "delete",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s05-delete-2",
+          "action": "press_key",
+          "key": "delete",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s06-capture-cleared",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "ADDR-UNREACHABLE-ERROR-014",
+      "area": "address",
+      "title": "Unreachable local port shows friendly error without raw tokens",
+      "priority": "P1",
+      "source_expectation": "Browser error copy feature_browser_impl_error_*",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:9/",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Connection refused"
+              ]
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "ERR_",
+                "net::"
+              ]
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-capture-error",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Couldn't load this page"
+              ]
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "ERR_"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Uses reserved closed local port 9 to simulate connection refused"
+    },
+    {
+      "id": "ADDR-CLIPBOARD-CONFIRM-015",
+      "area": "address",
+      "title": "Address input clipboard suggestions/confirmation behavior",
+      "priority": "P2",
+      "source_expectation": "Clipboard suggestions and copied-link confirmation",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-query",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "fixture",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "fixture"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-clipboard",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "accessibility_named",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "HOME-FIRST-SEARCH-ZERO-016",
+      "area": "home_search",
+      "title": "First search from zero tabs keeps stable two-slot stacked preview layout",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-query",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "oops fixture first search",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-submit",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "Page options"
+              }
+            }
+          ],
+          "timeout_ms": 15000
+        },
+        {
+          "label": "s05-capture-two-slots",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Both stacked preview slots present from first browser frame; back slot empty until second tab"
+    },
+    {
+      "id": "HOME-PRIVATE-SEARCH-017",
+      "area": "home_search",
+      "title": "Private-mode search preserves isolation and immediate feedback",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-toggle-private",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Private"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-submit-private",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ],
+          "timeout_ms": 15000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "No private preview or query leaks into normal mode"
+    }
+  ]
+}

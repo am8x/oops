@@ -36,12 +36,11 @@ internal object DomainAutocompleteMatcher {
         userData: UserData,
         dedupedHistory: List<HistoryEntry>,
         domainAutocompleteRepository: DomainAutocompleteRepository,
-        isPrivate: Boolean = false,
     ): UrlAutocompleteResult? {
         if (!userData.autocompleteUrls || query.isBlank() || isBackspacing(previousQuery, query)) {
             return null
         }
-        val allowHistoryDomains = userData.searchBrowsingHistory && !isPrivate
+        val allowHistoryDomains = userData.searchBrowsingHistory
         return domainAutocompleteRepository.autocomplete(
             input = query,
             historyUrls = if (allowHistoryDomains) dedupedHistory.map { it.url } else emptyList(),

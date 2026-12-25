@@ -18,6 +18,7 @@ package com.common.oops.feature.onboarding.impl.components
 import android.os.Build
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -25,6 +26,7 @@ import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.BlurredEdgeTreatment
@@ -37,14 +39,18 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.common.oops.core.designsystem.icon.OopsIcons
 import com.common.oops.core.designsystem.theme.OopsOnboardingTheme
 import com.common.oops.core.designsystem.theme.OopsTheme
@@ -162,11 +168,25 @@ internal fun OnboardingEmblemSticker(
                     Modifier
                 },
             )
-        Image(
-            painter = painterResource(OopsIcons.LauncherBackground),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = backdropModifier,
+        val context = LocalContext.current
+        // Use ContextCompat so <layer-list> launcher backgrounds (e.g. vector + tiled grain)
+        // render cleanly; Compose's painterResource() only supports VectorDrawable/raster types.
+        val backgroundDrawable = remember(context) {
+            ContextCompat.getDrawable(context, OopsIcons.LauncherBackground)?.mutate()
+        }
+        Spacer(
+            modifier = backdropModifier.drawWithCache {
+                val widthPx = this.size.width.toInt().coerceAtLeast(1)
+                val heightPx = this.size.height.toInt().coerceAtLeast(1)
+                backgroundDrawable?.setBounds(0, 0, widthPx, heightPx)
+                onDrawBehind {
+                    backgroundDrawable?.let { drawable ->
+                        drawIntoCanvas { canvas ->
+                            drawable.draw(canvas.nativeCanvas)
+                        }
+                    }
+                }
+            },
         )
         Image(
             painter = painterResource(OopsIcons.LauncherForeground),

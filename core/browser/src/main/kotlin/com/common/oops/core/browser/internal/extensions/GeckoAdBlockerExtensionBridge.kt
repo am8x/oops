@@ -32,24 +32,29 @@ internal interface AdBlockerExtensionTransport {
     fun ensureInstalled(
         onPortConnected: (AdBlockerNativePort) -> Unit,
         onPortDisconnected: (AdBlockerNativePort) -> Unit,
+        onBlockedCount: (url: String, count: Int) -> Unit = { _, _ -> },
         onInstallFailed: () -> Unit = {},
     )
 }
 
 /**
- * Installs and manages Oops's bundled uBlock Origin built-in WebExtension and pushes
- * [AdBlockerPolicy] updates over the `oopsUblockBridge` native messaging port.
+ * Installs and manages Oops's bundled uBlock Origin built-in WebExtension, pushes
+ * [AdBlockerPolicy] updates over the `oopsUblockBridge` native messaging port, and forwards
+ * per-page blocked request counts back to site security tracking.
  */
 internal class GeckoAdBlockerExtensionBridge internal constructor(
     private val runOnMainThread: (() -> Unit) -> Unit,
     private val transport: AdBlockerExtensionTransport,
+    private val onBlockedCount: (url: String, count: Int) -> Unit = { _, _ -> },
 ) {
     constructor(
         runtime: Lazy<GeckoRuntime>,
         mainThreadDispatcher: MainThreadDispatcher,
+        onBlockedCount: (url: String, count: Int) -> Unit = { _, _ -> },
     ) : this(
         runOnMainThread = mainThreadDispatcher::run,
         transport = GeckoWebExtensionAdBlockerTransport(runtime),
+        onBlockedCount = onBlockedCount,
     )
 
     @Volatile
@@ -73,6 +78,7 @@ internal class GeckoAdBlockerExtensionBridge internal constructor(
                             activePort = null
                         }
                     },
+                    onBlockedCount = onBlockedCount,
                     onInstallFailed = {
                         installRequested = false
                     },
@@ -101,6 +107,7 @@ private class GeckoWebExtensionAdBlockerTransport(
     override fun ensureInstalled(
         onPortConnected: (AdBlockerNativePort) -> Unit,
         onPortDisconnected: (AdBlockerNativePort) -> Unit,
+        onBlockedCount: (url: String, count: Int) -> Unit,
         onInstallFailed: () -> Unit,
     ) {
         val controller = runtime.get().webExtensionController
@@ -129,7 +136,15 @@ private class GeckoWebExtensionAdBlockerTransport(
                             }
                             port.setDelegate(
                                 object : WebExtension.PortDelegate {
-                                    override fun onPortMessage(message: Any, port: WebExtension.Port) = Unit
+                                    override fun onPortMessage(message: Any, port: WebExtension.Port) {
+                                        val json = message as? JSONObject ?: return
+                                        if (json.optString("type") != "blockedCount") return
+                                        val url = json.optString("url").trim()
+                                        val count = json.optInt("count", -1)
+                                        if (url.isNotEmpty() && count >= 0) {
+                                            onBlockedCount(url, count)
+                                        }
+                                    }
 
                                     override fun onDisconnect(disconnectedPort: WebExtension.Port) {
                                         onPortDisconnected(nativePort)

@@ -20,6 +20,8 @@ import com.common.oops.core.browser.internal.controller.GeckoBrowserController
 import com.common.oops.core.browser.internal.finder.FindInPageMapper
 import com.common.oops.core.browser.internal.security.SessionPermissionStore
 import com.common.oops.core.model.browser.BrowserExternalUriEvent
+import com.common.oops.core.model.browser.NavigationTrigger
+import com.common.oops.core.model.browser.isSameDocumentFragmentNavigation
 import kotlinx.coroutines.flow.MutableSharedFlow
 import org.mozilla.geckoview.AllowOrDeny
 import org.mozilla.geckoview.GeckoResult
@@ -57,9 +59,16 @@ internal class OopsNavigationDelegate(
         }
 
         controller.markNonInitialLoad(tabId)
+        val previousSnapshotUrl = controller.currentUrlForTab(tabId)
+        val isSameDocumentFragment = isSameDocumentFragmentNavigation(previousSnapshotUrl, url)
+        // Replace any stale initial about:blank loading marker once a real location arrives
+        // (notably after restoring a persisted session state). Same-document fragment changes
+        // keep the existing document load state intact.
+        if (!isSameDocumentFragment) {
+            controller.setPageLoadingUrl(tabId, url)
+        }
         val defaultFavicon = deriveDefaultFaviconUrl(url)
         val newHost = Uri.parse(url).host
-        val previousSnapshotUrl = controller.currentUrlForTab(tabId)
         val previousSnapshotHost = previousSnapshotUrl.takeIf { it.isNotBlank() }?.let { Uri.parse(it).host }
         var urlChanged = false
         controller.updateTabRecord(tabId) { record ->
@@ -79,13 +88,17 @@ internal class OopsNavigationDelegate(
                 faviconUrl = nextFavicon,
                 sessionState = record.sessionState.copy(
                     currentUrl = url,
-                    title = if (urlChanged) "" else record.sessionState.title,
-                    error = null,
-                    findInPage = if (urlChanged) FindInPageMapper.cleared() else record.sessionState.findInPage,
+                    title = if (urlChanged && !isSameDocumentFragment) "" else record.sessionState.title,
+                    error = if (isSameDocumentFragment) record.sessionState.error else null,
+                    findInPage = if (urlChanged && !isSameDocumentFragment) {
+                        FindInPageMapper.cleared()
+                    } else {
+                        record.sessionState.findInPage
+                    },
                 ),
             )
         }
-        if (urlChanged) {
+        if (urlChanged && !isSameDocumentFragment) {
             val origin = SessionPermissionStore.extractOrigin(url)
             controller.onCrossOriginNavigation(tabId, origin)
             controller.clearFinderForTab(tabId)
@@ -115,9 +128,24 @@ internal class OopsNavigationDelegate(
         )
         if (decision == RequestDecision.ALLOW) {
             appRedirectUrl = ""
+            val targetNewWindow = request.target == GeckoSession.NavigationDelegate.TARGET_WINDOW_NEW
+            val trigger = classifyNavigationTrigger(
+                sourceUrl = currentUrl,
+                destinationUrl = request.uri,
+                targetWindowNew = targetNewWindow,
+                isRedirect = request.isRedirect,
+                hasUserGesture = request.hasUserGesture,
+                opensExternalScheme = false,
+            )
+            if (trigger == NavigationTrigger.NonPageAction) {
+                controller.onNonPageAction(tabId)
+            } else if (!request.isRedirect) {
+                controller.onNavigationRequested(tabId, trigger)
+            }
             lastLoadRequestUri = request.uri
             return GeckoResult.allow()
         }
+        controller.onNonPageAction(tabId)
         if (decision == RequestDecision.EXTERNAL_APP) {
             appRedirectUrl = lastLoadRequestUri
             externalUriEvents.tryEmit(
@@ -259,6 +287,35 @@ internal class OopsNavigationDelegate(
                 }
             }
             return RequestDecision.ALLOW
+        }
+
+        /**
+         * Classifies a main-frame load request into the typed navigation trigger. Non-page
+         * actions (`target=_blank`, external schemes, downloads, script-intercepted) bypass
+         * feedback entirely; same-document fragment changes map to [NavigationTrigger.InPageFragment].
+         */
+        fun classifyNavigationTrigger(
+            sourceUrl: String?,
+            destinationUrl: String,
+            targetWindowNew: Boolean = false,
+            isRedirect: Boolean = false,
+            hasUserGesture: Boolean = false,
+            opensExternalScheme: Boolean = false,
+            opensDownload: Boolean = false,
+            interceptedByScript: Boolean = false,
+        ): NavigationTrigger {
+            if (targetWindowNew || opensExternalScheme || opensDownload || interceptedByScript) {
+                return NavigationTrigger.NonPageAction
+            }
+            val scheme = extractScheme(destinationUrl)
+            if (scheme != null && scheme !in BROWSER_SCHEMES) {
+                return NavigationTrigger.NonPageAction
+            }
+            if (!sourceUrl.isNullOrBlank() && isSameDocumentFragmentNavigation(sourceUrl, destinationUrl)) {
+                return NavigationTrigger.InPageFragment
+            }
+            if (isRedirect || hasUserGesture) return NavigationTrigger.LinkTap
+            return NavigationTrigger.LinkTap
         }
 
         internal fun extractScheme(uri: String): String? {

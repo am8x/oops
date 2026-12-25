@@ -413,7 +413,7 @@ internal fun SearchCommitTransitionVeilContent(
     )
 }
 
-internal const val COMMIT_PAGE_READY_FALLBACK_TIMEOUT_MS = 420L
+internal const val COMMIT_PAGE_READY_FALLBACK_TIMEOUT_MS = 5_000L
 private const val COMMIT_SHEET_EXIT_SAFETY_MARGIN_MS = 220L
 private const val CURTAIN_FEATHER_FRACTION = 0.38f
 

@@ -191,11 +191,7 @@ internal fun SettingsScreen(
         modifier = modifier,
     ) { padding ->
         val itemColors = settingsSegmentedColors()
-        val defaultBrowserColors = if (uiState.isDefaultBrowser) {
-            itemColors
-        } else {
-            settingsPrimarySegmentedColors()
-        }
+        val defaultBrowserColors = settingsPrimarySegmentedColors()
 
         LazyColumn(
             modifier = Modifier
@@ -216,50 +212,33 @@ internal fun SettingsScreen(
                 )
             }
 
-            item(key = "item-default-browser", contentType = "default_browser") {
-                SegmentedListItem(
-                    onClick = onRequestDefaultBrowser,
-                    shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
-                    colors = defaultBrowserColors,
-                    contentPadding = SettingsSegmentedContentPadding,
-                    leadingContent = {
-                        SettingsIconBadge(
-                            iconRes = OopsIcons.LanguageFilled,
-                            seedColor = SettingsBadgeSeeds.DefaultBrowser,
-                        )
-                    },
-                    supportingContent = {
+            if (!uiState.isDefaultBrowser) {
+                item(key = "item-default-browser", contentType = "default_browser") {
+                    SegmentedListItem(
+                        onClick = onRequestDefaultBrowser,
+                        shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
+                        colors = defaultBrowserColors,
+                        contentPadding = SettingsSegmentedContentPadding,
+                        leadingContent = {
+                            SettingsIconBadge(
+                                iconRes = OopsIcons.LanguageFilled,
+                                seedColor = SettingsBadgeSeeds.DefaultBrowser,
+                            )
+                        },
+                        supportingContent = {
+                            Text(
+                                text = stringResource(
+                                    R.string.feature_settings_impl_default_browser_not_default_subtitle,
+                                ),
+                            )
+                        },
+                    ) {
                         Text(
                             text = stringResource(
-                                if (uiState.isDefaultBrowser) {
-                                    R.string.feature_settings_impl_default_browser_is_default
-                                } else {
-                                    R.string.feature_settings_impl_default_browser_not_default_subtitle
-                                },
+                                R.string.feature_settings_impl_default_browser_not_default,
                             ),
                         )
-                    },
-                    trailingContent = if (uiState.isDefaultBrowser) {
-                        {
-                            Icon(
-                                painter = painterResource(OopsIcons.Check),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                    } else {
-                        null
-                    },
-                ) {
-                    Text(
-                        text = stringResource(
-                            if (uiState.isDefaultBrowser) {
-                                R.string.feature_settings_impl_default_browser
-                            } else {
-                                R.string.feature_settings_impl_default_browser_not_default
-                            },
-                        ),
-                    )
+                    }
                 }
             }
 

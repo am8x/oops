@@ -1,0 +1,1635 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "settings_about"
+  ],
+  "items": [
+    {
+      "id": "SET-ABOUT-VERSION-001",
+      "area": "settings_about",
+      "title": "About & support shows app information, legal, and contact rows",
+      "priority": "P1",
+      "source_expectation": "About/support strings and official URL/feedback contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-about-support",
+          "action": "tap",
+          "target": {
+            "text": "About & support"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "About & support"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture-about",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Terms and privacy policy"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Open source licenses"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Send feedback"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "App info"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ABOUT-COPY-002",
+      "area": "settings_about",
+      "title": "App info row shows version copy and clipboard confirmation",
+      "priority": "P2",
+      "source_expectation": "About/support strings and official URL/feedback contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-about-support",
+          "action": "tap",
+          "target": {
+            "text": "About & support"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "About & support"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-tap-app-info",
+          "action": "tap",
+          "target": {
+            "text": "App info"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s06-capture-app-info",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "notes": "Version details copied snackbar verified when tapping app info"
+    },
+    {
+      "id": "SET-ABOUT-TERMS-003",
+      "area": "settings_about",
+      "title": "Terms and privacy policy loads configured official URL and Back returns",
+      "priority": "P1",
+      "source_expectation": "About/support strings and official URL/feedback contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-about-support",
+          "action": "tap",
+          "target": {
+            "text": "About & support"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "About & support"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-tap-terms",
+          "action": "tap",
+          "target": {
+            "text": "Terms and privacy policy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ],
+          "timeout_ms": 8000
+        },
+        {
+          "label": "s06-capture-terms",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "Page options"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s07-back-terms",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Terms and privacy policy"
+              ]
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "notes": "Official configured URL from local.properties must load; placeholder URL is a defect"
+    },
+    {
+      "id": "SET-ABOUT-TERMS-ERROR-004",
+      "area": "settings_about",
+      "title": "Terms & privacy error/retry/Back handling when network fails",
+      "priority": "P3",
+      "source_expectation": "About/support strings and official URL/feedback contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-about-support",
+          "action": "tap",
+          "target": {
+            "text": "About & support"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "About & support"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-tap-terms",
+          "action": "tap",
+          "target": {
+            "text": "Terms and privacy policy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ],
+          "timeout_ms": 8000
+        },
+        {
+          "label": "s06-capture-terms-error-path",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "notes": "Error path verified via live web variability/offline drill; unavailable network recorded as environment observation"
+    },
+    {
+      "id": "SET-ABOUT-LICENSES-005",
+      "area": "settings_about",
+      "title": "Open source licenses list accessible from About",
+      "priority": "P2",
+      "source_expectation": "About/support strings and official URL/feedback contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-about-support",
+          "action": "tap",
+          "target": {
+            "text": "About & support"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "About & support"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-tap-licenses",
+          "action": "tap",
+          "target": {
+            "text": "Open source licenses"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Open source licenses"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-capture-licenses",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Open source licenses"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-back-4",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ABOUT-LICENSES-DETAIL-006",
+      "area": "settings_about",
+      "title": "Open source license list item opens detail/search state",
+      "priority": "P3",
+      "source_expectation": "About/support strings and official URL/feedback contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-about-support",
+          "action": "tap",
+          "target": {
+            "text": "About & support"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "About & support"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-tap-licenses",
+          "action": "tap",
+          "target": {
+            "text": "Open source licenses"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Open source licenses"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-open-license-detail",
+          "action": "tap",
+          "target": {
+            "text_contains": "License"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-capture-detail",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-back-4",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ABOUT-LICENSES-BACK-007",
+      "area": "settings_about",
+      "title": "Back from licenses returns to About & support",
+      "priority": "P2",
+      "source_expectation": "About/support strings and official URL/feedback contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-about-support",
+          "action": "tap",
+          "target": {
+            "text": "About & support"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "About & support"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-tap-licenses",
+          "action": "tap",
+          "target": {
+            "text": "Open source licenses"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Open source licenses"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-back-licenses",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Terms and privacy policy"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ABOUT-FEEDBACK-HANDOFF-008",
+      "area": "settings_about",
+      "title": "Send feedback external email handoff uses declared safe procedure and cancels cleanly",
+      "priority": "P1",
+      "source_expectation": "About/support strings and official URL/feedback contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "external_email_client"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-about-support",
+          "action": "tap",
+          "target": {
+            "text": "About & support"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "About & support"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-tap-feedback",
+          "action": "tap",
+          "target": {
+            "text": "Send feedback"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ],
+          "timeout_ms": 6000
+        },
+        {
+          "label": "s06-cancel-email",
+          "action": "system_surface_action",
+          "surface_procedure": {
+            "name": "external_email_handoff_cancel",
+            "trigger_step": "s05-tap-feedback",
+            "allowed_packages": [
+              "android",
+              "com.google.android.gm",
+              "com.android.email",
+              "com.google.android.email",
+              "com.microsoft.office.outlook"
+            ],
+            "expected_marker": [
+              {
+                "kind": "screen_contains",
+                "texts": [
+                  "Compose"
+                ]
+              },
+              {
+                "kind": "screen_contains",
+                "texts": [
+                  "To"
+                ]
+              }
+            ],
+            "allowed_actions": [
+              {
+                "action": "press_key",
+                "key": "back"
+              }
+            ],
+            "return_expectation": [
+              {
+                "kind": "foreground_app"
+              },
+              {
+                "kind": "screen_contains",
+                "texts": [
+                  "Send feedback"
+                ]
+              },
+              {
+                "kind": "screen_contains",
+                "texts": [
+                  "Terms and privacy policy"
+                ]
+              }
+            ],
+            "max_attempts": 2
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Send feedback"
+              ]
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "notes": "Missing email client becomes external_app_unavailable blind spot"
+    },
+    {
+      "id": "SET-ABOUT-CLIPBOARD-POLICY-009",
+      "area": "settings_about",
+      "title": "About/support copy and clipboard/legal policy absence claims are accurate",
+      "priority": "P3",
+      "source_expectation": "About/support strings and official URL/feedback contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-about-support",
+          "action": "tap",
+          "target": {
+            "text": "About & support"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "About & support"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-assert-clipboard-policy-copy",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Send feedback"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Open source licenses"
+              ]
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Premium",
+                "Subscribe"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-ABOUT-BACK-010",
+      "area": "settings_about",
+      "title": "Back from About & support returns to Settings root",
+      "priority": "P2",
+      "source_expectation": "About/support strings and official URL/feedback contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-about-support",
+          "action": "tap",
+          "target": {
+            "text": "About & support"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "About & support"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-back-settings",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

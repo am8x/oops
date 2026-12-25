@@ -40,11 +40,11 @@ class RuntimeSettingsMapperTest {
     }
 
     @Test
-    fun `UserData defaults to REJECT_ALL cookie banner modes and private screenshot blocking enabled`() {
+    fun `UserData defaults to REJECT_ALL cookie banner modes and private screenshot blocking disabled`() {
         val defaults = UserData()
         assertThat(defaults.cookieBannerModeNormal).isEqualTo(CookieBannerMode.REJECT_ALL)
         assertThat(defaults.cookieBannerModePrivate).isEqualTo(CookieBannerMode.REJECT_ALL)
-        assertThat(defaults.blockPrivateScreenshotsEnabled).isTrue()
+        assertThat(defaults.blockPrivateScreenshotsEnabled).isFalse()
     }
 
     @Test

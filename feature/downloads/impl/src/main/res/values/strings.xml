@@ -41,7 +41,7 @@
     <string name="feature_downloads_impl_status_cancelled">Canceled</string>
     <string name="feature_downloads_impl_pause">Pause</string>
     <string name="feature_downloads_impl_resume">Resume</string>
-    <string name="feature_downloads_impl_cancel">Call it off</string>
+    <string name="feature_downloads_impl_cancel">Cancel</string>
     <string name="feature_downloads_impl_retry">Try again</string>
     <string name="feature_downloads_impl_open">Open file</string>
     <string name="feature_downloads_impl_share">Send</string>
@@ -72,7 +72,6 @@
     <string name="feature_downloads_impl_delete_dialog_title_multi">Delete these %d downloads?</string>
     <string name="feature_downloads_impl_delete_dialog_body_single">Remove this item from your downloads list.</string>
     <string name="feature_downloads_impl_delete_dialog_body_multi">Remove these items from your downloads list.</string>
-    <string name="feature_downloads_impl_delete_from_device">Delete the file from this device too</string>
     <string name="feature_downloads_impl_rename_dialog_title">Give it a new name</string>
     <string name="feature_downloads_impl_rename_dialog_label">New name</string>
     <string name="feature_downloads_impl_rename_action">Save</string>

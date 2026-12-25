@@ -70,12 +70,13 @@ internal fun PinnedSitesRow(
     modifier: Modifier = Modifier,
 ) {
     val containerColor = browserSheetItemContainerColor()
+    val fallbackIconTint = MaterialTheme.colorScheme.onSurfaceVariant
     val itemColors = ListItemDefaults.segmentedColors(
         containerColor = containerColor,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        supportingContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        leadingContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        trailingContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        supportingContentColor = fallbackIconTint,
+        leadingContentColor = fallbackIconTint,
+        trailingContentColor = fallbackIconTint,
     )
 
     if (pinnedSites.size <= MAX_VISIBLE_EQUAL_PINNED_SITES) {
@@ -89,6 +90,7 @@ internal fun PinnedSitesRow(
                     index = index,
                     count = pinnedSites.size,
                     colors = itemColors,
+                    fallbackIconTint = fallbackIconTint,
                     onClick = { onPinnedSiteClick(bookmark) },
                     modifier = Modifier.weight(1f),
                 )
@@ -114,6 +116,7 @@ internal fun PinnedSitesRow(
                             index = index,
                             count = pinnedSites.size,
                             colors = itemColors,
+                            fallbackIconTint = fallbackIconTint,
                             onClick = { onPinnedSiteClick(bookmark) },
                         )
                     }
@@ -169,11 +172,17 @@ private fun PinnedSiteSegmentedItem(
     index: Int,
     count: Int,
     colors: ListItemColors,
+    fallbackIconTint: androidx.compose.ui.graphics.Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val faviconUrl = remember(bookmark.url) {
         OopsUrlUtils.deriveDefaultFaviconUrl(bookmark.url)
+    }
+    val displayTitle = remember(bookmark.title, bookmark.url) {
+        bookmark.title.ifBlank {
+            OopsUrlUtils.extractDisplayHost(bookmark.url)
+        }
     }
     SegmentedListItem(
         onClick = onClick,
@@ -190,14 +199,12 @@ private fun PinnedSiteSegmentedItem(
             FaviconLeadingIcon(
                 faviconUrl = faviconUrl,
                 fallbackIcon = OopsIcons.Globe,
-                fallbackTint = MaterialTheme.colorScheme.onSurfaceVariant,
+                fallbackTint = fallbackIconTint,
                 iconSize = 24.dp,
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = bookmark.title.ifBlank {
-                    OopsUrlUtils.extractDisplayHost(bookmark.url)
-                },
+                text = displayTitle,
                 style = MaterialTheme.typography.labelMedium,
                 textAlign = TextAlign.Center,
                 maxLines = 1,

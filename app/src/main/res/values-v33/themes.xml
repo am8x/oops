@@ -15,10 +15,11 @@
      limitations under the License.
 -->
 <resources>
+    <!-- Android 13+ system splash: keeps the animated icon preferred over the app icon. -->
     <style name="Theme.Oops.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_oops</item>
-        <item name="windowSplashScreenAnimationDuration">650</item>
+        <item name="windowSplashScreenAnimationDuration">900</item>
         <item name="android:windowSplashScreenBehavior">icon_preferred</item>
         <item name="postSplashScreenTheme">@style/Theme.Oops</item>
     </style>

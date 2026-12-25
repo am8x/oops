@@ -119,6 +119,7 @@ class GeckoPrivacyPolicyCoordinatorTest {
                 override fun ensureInstalled(
                     onPortConnected: (AdBlockerNativePort) -> Unit,
                     onPortDisconnected: (AdBlockerNativePort) -> Unit,
+                    onBlockedCount: (url: String, count: Int) -> Unit,
                     onInstallFailed: () -> Unit,
                 ) = Unit
             },

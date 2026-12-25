@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright 2026 Oops Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          https://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:ordering="sequentially">
+    <set android:ordering="together">
+        <objectAnimator android:propertyName="scaleX" android:duration="240" android:valueFrom="0.8" android:valueTo="1.04" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="scaleY" android:duration="240" android:valueFrom="0.76" android:valueTo="1.045" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="translateY" android:duration="240" android:valueFrom="18" android:valueTo="-4" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="rotation" android:duration="240" android:valueFrom="-7" android:valueTo="1.0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+    </set>
+    <set android:ordering="together">
+        <objectAnimator android:propertyName="scaleX" android:duration="190" android:valueFrom="1.04" android:valueTo="0.978" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="scaleY" android:duration="190" android:valueFrom="1.045" android:valueTo="0.962" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="translateY" android:duration="190" android:valueFrom="-4" android:valueTo="1.6" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="rotation" android:duration="190" android:valueFrom="1.0" android:valueTo="-0.42" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+    </set>
+    <set android:ordering="together">
+        <objectAnimator android:propertyName="scaleX" android:duration="160" android:valueFrom="0.978" android:valueTo="1.01" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="scaleY" android:duration="160" android:valueFrom="0.962" android:valueTo="1.016" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="translateY" android:duration="160" android:valueFrom="1.6" android:valueTo="-0.5" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="rotation" android:duration="160" android:valueFrom="-0.42" android:valueTo="0.16" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+    </set>
+    <set android:ordering="together">
+        <objectAnimator android:propertyName="scaleX" android:duration="130" android:valueFrom="1.01" android:valueTo="1.0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="scaleY" android:duration="130" android:valueFrom="1.016" android:valueTo="1.0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="translateY" android:duration="130" android:valueFrom="-0.5" android:valueTo="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        <objectAnimator android:propertyName="rotation" android:duration="130" android:valueFrom="0.16" android:valueTo="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in" />
+    </set>
+</set>

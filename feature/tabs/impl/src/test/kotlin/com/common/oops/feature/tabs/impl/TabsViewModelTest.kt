@@ -58,7 +58,7 @@ class TabsViewModelTest {
     }
 
     @Test
-    fun `uiState partitions normal session excluding private tabs with active tab rightmost and purges 30 day expired tabs`() = runTest {
+    fun `uiState shows normal and private tabs in one unified space with active tab rightmost and purges 30 day expired tabs`() = runTest {
         val now = System.currentTimeMillis()
         controller.mutableTabsState.value = BrowserTabsSnapshot(
             tabs = listOf(
@@ -103,7 +103,7 @@ class TabsViewModelTest {
 
         assertEquals(listOf(setOf("expired")), controller.purgedBatches)
         val ready = assertIs<TabsUiState.Ready>(viewModel.uiState.value)
-        assertEquals(listOf("n2", "n1"), ready.tabs.map { it.id })
+        assertEquals(listOf("p1", "n2", "n1"), ready.tabs.map { it.id })
         assertEquals("n1", ready.selectedTabId)
         assertEquals(false, ready.isPrivateSession)
 
@@ -138,7 +138,7 @@ class TabsViewModelTest {
     }
 
     @Test
-    fun `private session partitions only private tabs with selected private tab rightmost`() = runTest {
+    fun `private session still displays all open tabs in one unified space with selected private tab rightmost`() = runTest {
         val now = System.currentTimeMillis()
         controller.mutableTabsState.value = BrowserTabsSnapshot(
             tabs = listOf(
@@ -154,8 +154,7 @@ class TabsViewModelTest {
         }
 
         val ready = assertIs<TabsUiState.Ready>(viewModel.uiState.value)
-        assertEquals(listOf("p2", "p1"), ready.tabs.map { it.id })
-        assertTrue(ready.tabs.all { it.isPrivate })
+        assertEquals(listOf("n1", "p2", "p1"), ready.tabs.map { it.id })
         assertEquals("p1", ready.selectedTabId)
         assertTrue(ready.isPrivateSession)
     }
@@ -178,7 +177,7 @@ class TabsViewModelTest {
     }
 
     @Test
-    fun `onTabClick rejects cross-mode and unknown tab ids without dismissing`() = runTest {
+    fun `onTabClick allows switching across normal and private tabs while rejecting unknown ids`() = runTest {
         val now = System.currentTimeMillis()
         controller.mutableTabsState.value = BrowserTabsSnapshot(
             tabs = listOf(
@@ -188,15 +187,18 @@ class TabsViewModelTest {
             selectedTabId = "p1",
         )
         viewModel.events.test {
-            viewModel.onTabClick("n1")
             viewModel.onTabClick("missing")
             expectNoEvents()
             assertTrue(controller.selectedTabCalls.isEmpty())
+
+            viewModel.onTabClick("n1")
+            assertEquals(listOf("n1"), controller.selectedTabCalls)
+            assertEquals(TabsEvent.DismissSheet, awaitItem())
         }
     }
 
     @Test
-    fun `onCloseTab emits Undo for normal tab, selects same-mode fallback, and private close never crosses boundary`() = runTest {
+    fun `onCloseTab emits Undo for normal tab, skips Undo for private tab, and falls back to remaining open tabs`() = runTest {
         val now = System.currentTimeMillis()
         controller.mutableTabsState.value = BrowserTabsSnapshot(
             tabs = listOf(
@@ -230,17 +232,22 @@ class TabsViewModelTest {
             assertEquals(listOf("t2", "p1"), controller.tabsState.value.tabs.filterNot { it.isArchived }.map { it.id })
             expectNoEvents()
 
-            // Switch to private mode, close the only private tab: non-undoable, dismisses, no normal selection.
+            // Switch to private tab, close it: non-undoable, falls back to remaining normal tab t2.
             controller.mutableTabsState.value = controller.tabsState.value.copy(selectedTabId = "p1")
             viewModel.onCloseTab("p1")
+            expectNoEvents()
+            assertEquals("t2", controller.tabsState.value.selectedTabId)
+
+            // Closing the last remaining tab dismisses the sheet.
+            viewModel.onCloseTab("t2")
+            assertIs<TabsEvent.ShowUndoSnackbar>(awaitItem())
             assertEquals(TabsEvent.DismissSheet, awaitItem())
             assertNull(controller.tabsState.value.selectedTabId)
-            assertTrue(controller.selectedTabCalls.isEmpty())
         }
     }
 
     @Test
-    fun `onClearAllTabs clears only tabs in the visible session partition and dismisses sheet`() = runTest {
+    fun `onClearAllTabs clears both normal and private tabs and dismisses sheet`() = runTest {
         val now = System.currentTimeMillis()
         controller.mutableTabsState.value = BrowserTabsSnapshot(
             tabs = listOf(
@@ -264,7 +271,7 @@ class TabsViewModelTest {
                     isPrivate = true,
                 ),
             ),
-            selectedTabId = "n1",
+            selectedTabId = "p1",
         )
 
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
@@ -277,9 +284,8 @@ class TabsViewModelTest {
         }
         val ready = assertIs<TabsUiState.Ready>(viewModel.uiState.value)
         assertTrue(ready.tabs.isEmpty())
-        // Normal clear must not archive/remove the private tab.
-        assertEquals(setOf("n1", "n2"), controller.archivedBatchHistory.last())
-        assertTrue(controller.tabsState.value.tabs.any { it.id == "p1" && !it.isArchived })
+        assertEquals(setOf("n1", "n2", "p1"), controller.archivedBatchHistory.last())
+        assertTrue(controller.tabsState.value.tabs.none { !it.isArchived })
     }
 
     @Test
@@ -361,14 +367,14 @@ class TabsViewModelTest {
         )
 
         // Initial value (before uiState collection) uses cachedUserData HOURS_12, excludes stale15h,
-        // and partitions to the private session (selected tab p1 is private).
+        // and includes both open normal and private tabs with active tab p1 rightmost.
         val initialReady = assertIs<TabsUiState.Ready>(seededVm.uiState.value)
-        assertEquals(listOf("p1"), initialReady.tabs.map { it.id })
+        assertEquals(listOf("n1", "p1"), initialReady.tabs.map { it.id })
         assertTrue(initialReady.isPrivateSession)
 
-        // Closing the last private tab when normal tab n1 remains must NOT select across the private boundary.
+        // When controller leaves selectedTabId null after closing p1, fallback selects remaining open tab n1.
         seededVm.onCloseTab("p1")
-        assertTrue(controller.selectedTabCalls.isEmpty())
+        assertEquals(listOf("n1"), controller.selectedTabCalls)
 
         // Dismissing undo snackbar triggers clearUndoSnapshot(), as does onClearAllTabs().
         seededVm.onUndoDismissed()
@@ -394,33 +400,32 @@ class TabsViewModelTest {
             viewModel.uiState.collect()
         }
 
-        // Normal session carousel shows only normal tabs; private tab is never co-mingled.
+        // Unified carousel shows both normal and private tabs with selected tab rightmost.
         assertEquals(
-            listOf("n1", "n2"),
+            listOf("n1", "p1", "n2"),
             assertIs<TabsUiState.Ready>(viewModel.uiState.value).tabs.map { it.id },
         )
 
         // Closing n1 archives it while excluding it from open carousel tabs.
         viewModel.onCloseTab("n1")
         assertEquals(
-            listOf("n2"),
+            listOf("p1", "n2"),
             assertIs<TabsUiState.Ready>(viewModel.uiState.value).tabs.map { it.id },
         )
         assertTrue(controller.tabsState.value.tabs.first { it.id == "n1" }.isArchived)
 
-        // Undo restores n1 back to active tabs.
+        // Undo restores n1 back to active tabs (FakeTabControlPort appends restored tabs before moving selected rightmost).
         viewModel.onUndoClose()
         assertEquals(false, controller.tabsState.value.tabs.first { it.id == "n1" }.isArchived)
         assertEquals(
-            listOf("n1", "n2"),
+            listOf("p1", "n1", "n2"),
             assertIs<TabsUiState.Ready>(viewModel.uiState.value).tabs.map { it.id },
         )
 
-        // Clearing all normal tabs archives normal webpage tabs and leaves private tab untouched.
+        // Clearing all tabs archives normal webpage tabs and removes private tabs.
         viewModel.onClearAllTabs()
         val finalTabs = controller.tabsState.value.tabs
-        assertEquals(setOf("n1", "n2", "p1"), finalTabs.map { it.id }.toSet())
-        assertTrue(finalTabs.filter { !it.isPrivate }.all { it.isArchived })
-        assertTrue(finalTabs.first { it.id == "p1" }.let { !it.isArchived })
+        assertEquals(setOf("n1", "n2"), finalTabs.map { it.id }.toSet())
+        assertTrue(finalTabs.all { it.isArchived })
     }
 }

@@ -42,6 +42,9 @@ object OopsIcons {
     val ArrowBack = R.drawable.core_designsystem_ic_arrow_back
 
     @DrawableRes
+    val ArrowForward = R.drawable.core_designsystem_ic_arrow_forward
+
+    @DrawableRes
     val BackHand = R.drawable.core_designsystem_ic_back_hand
 
     @DrawableRes

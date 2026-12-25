@@ -456,6 +456,30 @@ internal object SettingsSearchIndex {
                 action = SettingsSearchAction.Navigate(AppearanceSettingsNavKey),
             ),
         )
+        add(
+            SettingsSearchEntry(
+                id = "appearance.delete_downloads",
+                titleRes = R.string.feature_settings_impl_delete_downloads_title,
+                subtitleRes = R.string.feature_settings_impl_delete_downloads_subtitle,
+                section = SettingsRootSection.APPEARANCE_BEHAVIOR,
+                breadcrumbRes = listOf(
+                    APPEARANCE,
+                    R.string.feature_settings_impl_appearance_subsection_downloads,
+                ),
+                keywords = listOf(
+                    "download",
+                    "downloads",
+                    "delete",
+                    "remove",
+                    "storage",
+                    "file",
+                    "files",
+                    "device",
+                    "history",
+                ),
+                action = SettingsSearchAction.Navigate(AppearanceSettingsNavKey),
+            ),
+        )
 
         // Privacy
         add(

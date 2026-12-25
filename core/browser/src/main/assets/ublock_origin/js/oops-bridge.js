@@ -1,17 +1,17 @@
 /*
- * Copyright 2026 Oops Project
+ * Copyright (C) 2026 Oops Project
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Added to Oops's modified copy of uBlock Origin 1.76.2 (2026-12) to bridge
+ * GeckoView native messaging policy updates into uBlock Origin.
  *
- *     https://www.apache.org/licenses/LICENSE-2.0
+ * This file is free software: you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free
+ * Software Foundation, version 3 of the License (GPL-3.0-only).
  *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * This program is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See LICENSE.txt or
+ * <https://www.gnu.org/licenses/gpl-3.0.html> for details.
  */
 /* global browser */
 
@@ -25,6 +25,53 @@ let activePort = null;
 let latestPolicy = null;
 let reconnectAttempts = 0;
 let reconnectTimer = null;
+let badgeHookInstalled = false;
+const lastReportedByTab = new Map();
+
+function reportBlockedCountForTab(tabId) {
+    if (activePort === null || typeof tabId !== 'number') {
+        return;
+    }
+    const pageStore = typeof µb.pageStoreFromTabId === 'function'
+        ? µb.pageStoreFromTabId(tabId)
+        : null;
+    if (!pageStore) {
+        return;
+    }
+    const rawUrl = pageStore.rawURL || (pageStore.tabContext && pageStore.tabContext.normalURL) || '';
+    if (!rawUrl || (!rawUrl.startsWith('http://') && !rawUrl.startsWith('https://'))) {
+        return;
+    }
+    const count = pageStore.isNotTrusted()
+        ? ((pageStore.counts && pageStore.counts.blocked && pageStore.counts.blocked.any) || 0)
+        : 0;
+    const prev = lastReportedByTab.get(tabId);
+    if (prev && prev.url === rawUrl && prev.count === count) {
+        return;
+    }
+    lastReportedByTab.set(tabId, { url: rawUrl, count });
+    try {
+        activePort.postMessage({
+            type: 'blockedCount',
+            url: rawUrl,
+            count,
+        });
+    } catch (_) {
+        // Port disconnected; reconnect handler will recover.
+    }
+}
+
+function installBadgeHook() {
+    if (badgeHookInstalled || typeof µb.updateToolbarIcon !== 'function') {
+        return;
+    }
+    badgeHookInstalled = true;
+    const originalUpdateToolbarIcon = µb.updateToolbarIcon.bind(µb);
+    µb.updateToolbarIcon = function(tabId, newParts) {
+        originalUpdateToolbarIcon(tabId, newParts);
+        reportBlockedCountForTab(tabId);
+    };
+}
 
 function normalizeHosts(hosts) {
     if (!Array.isArray(hosts)) {
@@ -81,6 +128,7 @@ async function applyPolicy(policy) {
     if (typeof µb.saveWhitelist === 'function') {
         µb.saveWhitelist();
     }
+    installBadgeHook();
 }
 
 function scheduleReconnect() {

@@ -16,40 +16,39 @@
 -->
 <resources>
     <string name="feature_onboarding_impl_emblem_cd">Oops logo</string>
-    <string name="feature_onboarding_impl_lets_go">Get in</string>
-    <string name="feature_onboarding_impl_highlights_cta">Show me</string>
-    <string name="feature_onboarding_impl_next">Keep going</string>
-    <string name="feature_onboarding_impl_skip">Maybe later</string>
+    <string name="feature_onboarding_impl_lets_go">Let me in</string>
+    <string name="feature_onboarding_impl_highlights_cta">Go on</string>
+    <string name="feature_onboarding_impl_next">Onward</string>
+    <string name="feature_onboarding_impl_skip">Not now</string>
     <string name="feature_onboarding_impl_set_default">Set default</string>
 
     <!-- Step 1: Welcome -->
-    <string name="feature_onboarding_impl_welcome_line_one">The web got</string>
-    <string name="feature_onboarding_impl_welcome_want">loud.</string>
-    <string name="feature_onboarding_impl_welcome_emphasis">So we</string>
-    <string name="feature_onboarding_impl_welcome_line_three">muted it.</string>
+    <string name="feature_onboarding_impl_welcome_line_one">The web,</string>
+    <string name="feature_onboarding_impl_welcome_want">on</string>
+    <string name="feature_onboarding_impl_welcome_emphasis">mute.</string>
 
     <!-- Step 2: Highlights -->
-    <string name="feature_onboarding_impl_highlights_prefix">Oops</string>
-    <string name="feature_onboarding_impl_highlights_emphasis">minds</string>
-    <string name="feature_onboarding_impl_highlights_suffix">its own business.</string>
-    <string name="feature_onboarding_impl_highlight_privacy_title">Shake the trackers</string>
-    <string name="feature_onboarding_impl_highlight_privacy_desc">Known trackers get blocked on sight</string>
-    <string name="feature_onboarding_impl_highlight_bangs_title">!bangs for the impatient</string>
-    <string name="feature_onboarding_impl_highlight_bangs_desc">Add a !bang to search a site or AI directly</string>
-    <string name="feature_onboarding_impl_highlight_navigate_title">Navigate at thumb speed</string>
-    <string name="feature_onboarding_impl_highlight_navigate_desc">Swipe anywhere. No corner to aim for</string>
-    <string name="feature_onboarding_impl_highlight_archive_title">Tab hoarding, handled</string>
-    <string name="feature_onboarding_impl_highlight_archive_desc">Forgotten tabs get archived. You were never coming back</string>
+    <string name="feature_onboarding_impl_highlights_prefix">Does the job,</string>
+    <string name="feature_onboarding_impl_highlights_line_two_prefix">then</string>
+    <string name="feature_onboarding_impl_highlights_emphasis">leaves you alone.</string>
+    <string name="feature_onboarding_impl_highlight_privacy_title">Trackers get the boot</string>
+    <string name="feature_onboarding_impl_highlight_privacy_desc">Known trackers get cut off</string>
+    <string name="feature_onboarding_impl_highlight_bangs_title">Jump there with !bangs</string>
+    <string name="feature_onboarding_impl_highlight_bangs_desc">Search a site or AI directly</string>
+    <string name="feature_onboarding_impl_highlight_navigate_title">Faster than tapping</string>
+    <string name="feature_onboarding_impl_highlight_navigate_desc">Swipe from anywhere to go back</string>
+    <string name="feature_onboarding_impl_highlight_archive_title">Hoarding tabs is optional</string>
+    <string name="feature_onboarding_impl_highlight_archive_desc">Idle tabs head to the archive</string>
 
     <!-- Step 3: Block Ads -->
-    <string name="feature_onboarding_impl_block_ads_prefix">Ads and trackers,</string>
-    <string name="feature_onboarding_impl_block_ads_emphasis">shown</string>
-    <string name="feature_onboarding_impl_block_ads_suffix">the door.</string>
+    <string name="feature_onboarding_impl_block_ads_prefix">Ads and trackers</string>
+    <string name="feature_onboarding_impl_block_ads_emphasis">aren’t on</string>
+    <string name="feature_onboarding_impl_block_ads_suffix">the list.</string>
     <string name="feature_onboarding_impl_block_ads_switch_label">Block ads and trackers</string>
-    <string name="feature_onboarding_impl_article_preview_noisy_cd">Sample article buried under ads and a cookie banner</string>
-    <string name="feature_onboarding_impl_article_preview_clean_cd">The same article, with the ads and cookie banner gone</string>
+    <string name="feature_onboarding_impl_article_preview_noisy_cd">Article cluttered with ads and a cookie banner</string>
+    <string name="feature_onboarding_impl_article_preview_clean_cd">The same article with the ads and cookie banner removed</string>
 
     <!-- Step 4: Set Default -->
-    <string name="feature_onboarding_impl_set_default_title">Group chat links,\nminus the ads.</string>
-    <string name="feature_onboarding_impl_set_default_subtitle">Every link from texts and other apps opens in Oops, ad blocking included, even the ones your uncle sends.</string>
+    <string name="feature_onboarding_impl_set_default_title">Forwarded links,\nminus the ads.</string>
+    <string name="feature_onboarding_impl_set_default_subtitle">Links from messages and other apps open in Oops with ad blocking, no matter who sent them.</string>
 </resources>

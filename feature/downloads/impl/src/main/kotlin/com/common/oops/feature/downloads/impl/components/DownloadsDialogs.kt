@@ -18,17 +18,11 @@ package com.common.oops.feature.downloads.impl.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
@@ -48,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.common.oops.core.designsystem.icon.OopsIcons
 import com.common.oops.core.designsystem.theme.OopsTheme
@@ -60,11 +53,9 @@ import com.common.oops.feature.downloads.impl.R
 internal fun DeleteDownloadsDialog(
     targetCount: Int,
     singleFileName: String?,
-    onConfirmDelete: (deleteFromDevice: Boolean) -> Unit,
+    onConfirmDelete: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var deleteFromDevice by rememberSaveable(targetCount, singleFileName) { mutableStateOf(false) }
-
     val title = if (targetCount <= 1) {
         stringResource(R.string.feature_downloads_impl_delete_dialog_title_single)
     } else {
@@ -96,44 +87,14 @@ internal fun DeleteDownloadsDialog(
         },
         title = { Text(text = title) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    text = body,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Card(
-                    onClick = { deleteFromDevice = !deleteFromDevice },
-                    shape = MaterialTheme.shapes.small,
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    ),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Checkbox(
-                            checked = deleteFromDevice,
-                            onCheckedChange = null,
-                        )
-                        Text(
-                            text = stringResource(R.string.feature_downloads_impl_delete_from_device),
-                            style = MaterialTheme.typography.bodyMedium,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-            }
+            Text(
+                text = body,
+                style = MaterialTheme.typography.bodyMedium,
+            )
         },
         confirmButton = {
             Button(
-                onClick = { onConfirmDelete(deleteFromDevice) },
+                onClick = onConfirmDelete,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.error,
                     contentColor = MaterialTheme.colorScheme.onError,

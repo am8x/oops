@@ -44,6 +44,7 @@ import com.common.oops.core.model.browser.BrowserDownloadEvent
 import com.common.oops.core.model.browser.BrowserErrorType
 import com.common.oops.core.model.browser.BrowserSessionState
 import com.common.oops.core.model.browser.ContextMenuTarget
+import com.common.oops.core.model.browser.NavigationTrigger
 import dagger.Lazy
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
@@ -147,6 +148,12 @@ internal class GeckoBrowserController private constructor(
     internal fun updateTabRecord(tabId: String, transform: (TabRecord) -> TabRecord) = graph.tabStateHolder.updateTabRecord(tabId, transform)
 
     internal fun updateTabSessionState(tabId: String, transform: (BrowserSessionState) -> BrowserSessionState) = graph.tabStateHolder.updateTabSessionState(tabId, transform)
+
+    internal fun recoverCrashedTabIfNeeded(tabId: String) = graph.tabOperationsCoordinator.recoverCrashedTabIfNeeded(tabId)
+
+    internal fun onNavigationRequested(tabId: String, trigger: NavigationTrigger) = graph.navigationCoordinator.onNavigationRequested(tabId, trigger)
+
+    internal fun onNonPageAction(tabId: String) = graph.navigationCoordinator.onNonPageAction(tabId)
 
     internal fun onPageStarted(tabId: String, progressStart: Int) = graph.navigationCoordinator.onPageStarted(tabId, progressStart)
 

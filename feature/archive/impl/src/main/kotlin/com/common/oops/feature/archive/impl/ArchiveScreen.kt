@@ -25,7 +25,6 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -33,7 +32,6 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -64,6 +62,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -78,11 +77,14 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -90,11 +92,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import com.common.oops.core.common.url.OopsUrlUtils
 import com.common.oops.core.designsystem.icon.OopsIcons
 import com.common.oops.core.model.browser.TabSummary
 import com.common.oops.core.ui.OopsEmptyStatePlaceholder
 import com.common.oops.core.ui.OopsEmptyStateShape
 import com.common.oops.core.ui.OopsMotion
+import com.common.oops.core.ui.search.FaviconImageRequests
 import com.common.oops.feature.archive.impl.components.ArchiveClearConfirmDialog
 import com.common.oops.feature.archive.impl.components.ArchiveInlineSearchBar
 import com.common.oops.feature.archive.impl.components.ArchiveListItem
@@ -103,9 +107,7 @@ import com.common.oops.feature.archive.impl.components.ArchiveSelectionFloatingT
 import com.common.oops.feature.archive.impl.components.ArchiveSelectionTopBar
 import com.common.oops.feature.archive.impl.components.ArchiveTooltipIconButton
 import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 @Composable
 internal fun ArchiveRoute(
@@ -116,11 +118,18 @@ internal fun ArchiveRoute(
     viewModel: ArchiveViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val undoLabel = stringResource(R.string.feature_archive_impl_undo)
-    val clearedMessage = stringResource(R.string.feature_archive_impl_cleared)
-    val deletedFallbackMessage = stringResource(R.string.feature_archive_impl_item_deleted_fallback)
-    val deletedFormat = stringResource(R.string.feature_archive_impl_item_deleted)
-    val deletedMultiFormat = stringResource(R.string.feature_archive_impl_items_deleted)
+    val resources = LocalResources.current
+    val context = LocalContext.current
+
+    val readySections = (uiState as? ArchiveUiState.Ready)?.sections
+    val archivedFaviconUrls = remember(readySections) {
+        readySections?.let(::archivedFaviconUrls).orEmpty()
+    }
+    LaunchedEffect(archivedFaviconUrls, context) {
+        if (archivedFaviconUrls.isNotEmpty()) {
+            FaviconImageRequests.prefetchFavicons(context, archivedFaviconUrls)
+        }
+    }
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
@@ -128,15 +137,22 @@ internal fun ArchiveRoute(
                 ArchiveEvent.OpenRestoredTab -> onTabRestored()
 
                 is ArchiveEvent.ShowDeletedUndo -> {
+                    val undoLabel = resources.getString(R.string.feature_archive_impl_undo)
                     val message = when {
-                        event.count > 1 -> String.format(deletedMultiFormat, event.count)
-                        event.itemLabel.isNotBlank() -> String.format(deletedFormat, event.itemLabel)
-                        else -> deletedFallbackMessage
+                        event.count > 1 -> resources.getString(
+                            R.string.feature_archive_impl_items_deleted,
+                            event.count,
+                        )
+
+                        event.itemLabel.isNotBlank() -> resources.getString(
+                            R.string.feature_archive_impl_item_deleted,
+                            event.itemLabel,
+                        )
+
+                        else -> resources.getString(R.string.feature_archive_impl_item_deleted_fallback)
                     }
                     launch(start = CoroutineStart.UNDISPATCHED) {
-                        val undone = withContext(NonCancellable) {
-                            onShowSnackbar(message, undoLabel)
-                        }
+                        val undone = onShowSnackbar(message, undoLabel)
                         if (undone) {
                             viewModel.onUndoDelete()
                         }
@@ -144,6 +160,7 @@ internal fun ArchiveRoute(
                 }
 
                 ArchiveEvent.ShowCleared -> {
+                    val clearedMessage = resources.getString(R.string.feature_archive_impl_cleared)
                     launch(start = CoroutineStart.UNDISPATCHED) {
                         onShowSnackbar(clearedMessage, null)
                     }
@@ -236,9 +253,11 @@ internal fun ArchiveScreen(
         }
     }
 
-    LaunchedEffect(hasAnyArchivedTabs, isSelectionMode) {
+    SideEffect {
         if (!hasAnyArchivedTabs || isSelectionMode) {
-            showOverflowMenu = false
+            if (showOverflowMenu) {
+                showOverflowMenu = false
+            }
             if (isSearchActive) {
                 onSearchActiveChange(false)
             }
@@ -391,6 +410,8 @@ internal fun ArchiveScreen(
                     val hoistedDeletePainter = painterResource(OopsIcons.Delete)
                     val restColor = MaterialTheme.colorScheme.surfaceContainerHighest
                     val dismissColor = MaterialTheme.colorScheme.errorContainer
+                    val onErrorContainerColor = MaterialTheme.colorScheme.onErrorContainer
+                    val currentSelectedIds by rememberUpdatedState(selectedIds)
 
                     Box(
                         modifier = Modifier
@@ -451,12 +472,13 @@ internal fun ArchiveScreen(
                                     contentType = { _, _ -> "archived_tab" },
                                 ) { index, tab ->
                                     val dismissState = rememberSwipeToDismissBoxState()
-                                    val itemShape = ListItemDefaults.segmentedShapes(
+                                    val segmentedShapes = ListItemDefaults.segmentedShapes(
                                         index = index,
                                         count = section.tabs.size,
-                                    ).shape
-                                    val isSelectedProvider = remember(tab.id, selectedIds) {
-                                        { tab.id in selectedIds }
+                                    )
+                                    val itemShape = segmentedShapes.shape
+                                    val isSelectedProvider = remember(tab.id) {
+                                        { tab.id in currentSelectedIds }
                                     }
                                     val onItemClick = remember(tab.id, isSelectionMode) {
                                         {
@@ -492,12 +514,12 @@ internal fun ArchiveScreen(
                                                 SwipeToDismissBoxValue.EndToStart -> Alignment.CenterEnd
                                                 SwipeToDismissBoxValue.Settled -> null
                                             }
-                                            Box(
-                                                modifier = Modifier
-                                                    .fillMaxSize()
-                                                    .clip(itemShape)
-                                                    .drawBehind {
-                                                        if (dismissState.dismissDirection != SwipeToDismissBoxValue.Settled) {
+                                            if (alignment != null) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .fillMaxSize()
+                                                        .clip(itemShape)
+                                                        .drawBehind {
                                                             drawRect(
                                                                 lerp(
                                                                     restColor,
@@ -506,14 +528,12 @@ internal fun ArchiveScreen(
                                                                 ),
                                                             )
                                                         }
-                                                    }
-                                                    .padding(horizontal = 20.dp),
-                                            ) {
-                                                if (alignment != null) {
+                                                        .padding(horizontal = 20.dp),
+                                                ) {
                                                     Icon(
                                                         painter = hoistedDeletePainter,
                                                         contentDescription = hoistedDeleteLabel,
-                                                        tint = MaterialTheme.colorScheme.onErrorContainer,
+                                                        tint = onErrorContainerColor,
                                                         modifier = Modifier
                                                             .fillMaxSize()
                                                             .wrapContentSize(alignment)
@@ -539,12 +559,14 @@ internal fun ArchiveScreen(
                                             index = index,
                                             count = section.tabs.size,
                                             isSelectedProvider = isSelectedProvider,
+                                            isSelectionMode = isSelectionMode,
                                             onClick = onItemClick,
                                             onLongClick = onItemLongClick,
                                             context = hoistedContext,
                                             density = hoistedDensity,
                                             longClickLabel = hoistedLongClickLabel,
                                             untitledLabel = hoistedUntitledLabel,
+                                            segmentedShapes = segmentedShapes,
                                         )
                                     }
                                 }
@@ -572,18 +594,28 @@ private fun ArchiveImeSafeEmptyState(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    BoxWithConstraints(
+    val scrollState = rememberScrollState()
+    Layout(
         modifier = modifier.fillMaxSize(),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .heightIn(min = maxHeight),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            content()
+        content = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(scrollState),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                content()
+            }
+        },
+    ) { measurables, constraints ->
+        val minHeight = if (constraints.hasBoundedHeight) constraints.maxHeight else constraints.minHeight
+        val maxHeight = if (constraints.hasBoundedHeight) constraints.maxHeight else Constraints.Infinity
+        val placeable = measurables.first().measure(
+            constraints.copy(minHeight = minHeight, maxHeight = maxHeight),
+        )
+        layout(placeable.width, placeable.height) {
+            placeable.placeRelative(0, 0)
         }
     }
 }
@@ -592,4 +624,11 @@ private enum class ArchiveTopBarMode {
     NORMAL,
     SEARCH,
     SELECTION,
+}
+
+internal fun archivedFaviconUrls(sections: List<ArchiveTimeGroupSection>): List<String> = sections.flatMap { section ->
+    section.tabs.mapNotNull { tab ->
+        tab.faviconUrl?.takeIf { it.isNotBlank() }
+            ?: OopsUrlUtils.deriveDefaultFaviconUrl(tab.url)
+    }
 }

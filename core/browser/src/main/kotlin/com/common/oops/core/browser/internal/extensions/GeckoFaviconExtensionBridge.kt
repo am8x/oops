@@ -34,6 +34,35 @@ internal class GeckoFaviconExtensionBridge(
     private var faviconExtensionRequested = false
     private val pendingAttachments = mutableListOf<(WebExtension) -> Unit>()
 
+    fun prewarm() {
+        mainThreadDispatcher.run {
+            ensureExtensionRequested()
+        }
+    }
+
+    private fun ensureExtensionRequested() {
+        if (faviconExtension != null || faviconExtensionRequested) return
+        faviconExtensionRequested = true
+        runtime.get().webExtensionController
+            .ensureBuiltIn(FAVICON_EXTENSION_LOCATION, FAVICON_EXTENSION_ID)
+            .accept(
+                { ext ->
+                    if (ext != null) {
+                        faviconExtension = ext
+                        pendingAttachments.forEach { it(ext) }
+                        pendingAttachments.clear()
+                    } else {
+                        faviconExtensionRequested = false
+                        pendingAttachments.clear()
+                    }
+                },
+                {
+                    faviconExtensionRequested = false
+                    pendingAttachments.clear()
+                },
+            )
+    }
+
     fun attachFaviconExtension(
         session: GeckoSession,
         onFaviconFound: (url: String, pageOrigin: String) -> Unit,
@@ -69,27 +98,7 @@ internal class GeckoFaviconExtensionBridge(
                 attach(existing)
             } else {
                 pendingAttachments += attach
-                if (!faviconExtensionRequested) {
-                    faviconExtensionRequested = true
-                    runtime.get().webExtensionController
-                        .ensureBuiltIn(FAVICON_EXTENSION_LOCATION, FAVICON_EXTENSION_ID)
-                        .accept(
-                            { ext ->
-                                if (ext != null) {
-                                    faviconExtension = ext
-                                    pendingAttachments.forEach { it(ext) }
-                                    pendingAttachments.clear()
-                                } else {
-                                    faviconExtensionRequested = false
-                                    pendingAttachments.clear()
-                                }
-                            },
-                            {
-                                faviconExtensionRequested = false
-                                pendingAttachments.clear()
-                            },
-                        )
-                }
+                ensureExtensionRequested()
             }
         }
     }

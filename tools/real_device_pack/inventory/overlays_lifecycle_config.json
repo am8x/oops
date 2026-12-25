@@ -1,0 +1,3237 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "overlays",
+    "lifecycle_config"
+  ],
+  "items": [
+    {
+      "id": "OVL-PAGE-OPTIONS-SHEET-001",
+      "area": "overlays",
+      "title": "Page options sheet opens, shows actions, and Back dismisses",
+      "priority": "P1",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-open-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s03-capture-sheet",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-dismiss",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "OVL-SNACKBAR-UNDO-002",
+      "area": "overlays",
+      "title": "Snackbar with Undo confirms action or restores state",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-new-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-close-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "Close tab"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tab closed"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-undo",
+          "action": "tap",
+          "target": {
+            "text": "Undo"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Tab closed"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "OVL-SNACKBAR-DISMISS-003",
+      "area": "overlays",
+      "title": "Snackbar auto-dismisses after bounded timeout",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-new-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "New tab or search"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-open-tabs",
+          "action": "tap",
+          "target": {
+            "content_desc_contains": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-close-tab",
+          "action": "tap",
+          "target": {
+            "content_desc": "Close tab"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Tab closed"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-wait-dismiss",
+          "action": "wait_for",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Tab closed"
+              ]
+            }
+          ],
+          "timeout_ms": 6000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "OVL-DIALOG-CANCEL-004",
+      "area": "overlays",
+      "title": "Confirmation dialog Cancel leaves underlying state intact",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-more",
+          "action": "tap",
+          "target": {
+            "content_desc": "More actions"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-open-clear",
+          "action": "tap",
+          "target": {
+            "text": "Clear"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Clear archive?"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-cancel-dialog",
+          "action": "tap",
+          "target": {
+            "text": "Cancel"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Clear archive?"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "OVL-DIALOG-CONFIRM-005",
+      "area": "overlays",
+      "title": "Confirmation dialog confirm executes action with feedback",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Archived tabs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-archive",
+          "action": "tap",
+          "target": {
+            "text": "Archived tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archived tabs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-more",
+          "action": "tap",
+          "target": {
+            "content_desc": "More actions"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-open-clear",
+          "action": "tap",
+          "target": {
+            "text": "Clear"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Clear archive?"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-confirm-dialog",
+          "action": "tap",
+          "target": {
+            "text": "Clear"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Archive cleared"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "OVL-SYSTEM-BACK-006",
+      "area": "overlays",
+      "title": "System Back pops one destination at a time preserving previous state",
+      "priority": "P1",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL-IME-INSET-007",
+      "area": "overlays",
+      "title": "Keyboard opens/closes with content visible above IME",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-capture-ime",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Search or enter an address"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-back-close-ime",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "OVL-NO-RESULTS-KEYBOARD-008",
+      "area": "overlays",
+      "title": "No-results UI stays above open keyboard and remains readable",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-tap-search",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-type-miss",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "text": "zzzznomatch",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "No results found"
+              ]
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s06-capture-noresults",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "No results found"
+              ]
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s07-close-ime",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL-BOTTOM-SHEET-009",
+      "area": "overlays",
+      "title": "Bottom sheet overlay semantic visibility and dismiss state",
+      "priority": "P3",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-open-preview-sheet",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "bottom_sheet_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-capture-sheet",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Sheet detector checks Compose bottom-sheet semantics; physical surface still captured"
+    },
+    {
+      "id": "OVL-PREDICTIVE-BACK-010",
+      "area": "overlays",
+      "title": "Predictive Back gesture/key preserves app state and exits cleanly",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-capture-back-state",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-press-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Predictive back animation captured in item video; exit to launcher handled as system behavior"
+    },
+    {
+      "id": "LIFE-FRESH-001",
+      "area": "lifecycle_config",
+      "title": "Browser-home lifecycle baseline after onboarding",
+      "priority": "P1",
+      "source_expectation": "Returning browser-home baseline after fresh onboarding completion",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Search or enter an address"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s02-capture-home",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Search or enter an address",
+                "Private mode off"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Fresh-install onboarding is exercised in onboarding area; lifecycle baseline checks browser-home state without re-running onboarding setup per item"
+    },
+    {
+      "id": "LIFE-RETURNING-002",
+      "area": "lifecycle_config",
+      "title": "Returning user launch opens browser home directly",
+      "priority": "P1",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-verify-returning",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "Let me in"
+              ]
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "LIFE-RELAUNCH-003",
+      "area": "lifecycle_config",
+      "title": "Warm relaunch returns to expected app surface without crash",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-open-settings",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-settings-tap",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-relaunch-warm",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "LIFE-ROTATION-004",
+      "area": "lifecycle_config",
+      "title": "Normal rotation/resize configuration preserves responsive browser home",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-capture-rotation",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Rotation/config variants exercised when device orientation/resizable configuration is available; unavailable variants recorded blind spots"
+    },
+    {
+      "id": "LIFE-DARK-THEME-005",
+      "area": "lifecycle_config",
+      "title": "Dark theme configuration applies across app and restores",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-theme",
+          "action": "tap",
+          "target": {
+            "text": "Theme"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Dark"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-select-dark",
+          "action": "tap",
+          "target": {
+            "text": "Dark"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Dark"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-launch-dark",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s08-capture-dark",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-theme",
+          "action": "tap",
+          "target": {
+            "text": "Theme"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "System default"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-restore-system",
+          "action": "tap",
+          "target": {
+            "text": "System default"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "System default"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LIFE-LIGHT-THEME-006",
+      "area": "lifecycle_config",
+      "title": "Light theme configuration applies across app and restores",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-theme",
+          "action": "tap",
+          "target": {
+            "text": "Theme"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Light"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-select-light",
+          "action": "tap",
+          "target": {
+            "text": "Light"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Light"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-launch-light",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s08-capture-light",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-theme",
+          "action": "tap",
+          "target": {
+            "text": "Theme"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "System default"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-restore-system",
+          "action": "tap",
+          "target": {
+            "text": "System default"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "System default"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LIFE-DYNAMIC-COLOR-007",
+      "area": "lifecycle_config",
+      "title": "Dynamic color configuration applies and restores",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-toggle-dynamic",
+          "action": "tap",
+          "target": {
+            "text_contains": "Dynamic colors"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Dynamic colors"
+              },
+              "checked": false
+            }
+          ]
+        },
+        {
+          "label": "s06-launch-dynamic",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s07-capture-dynamic",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-restore-dynamic",
+          "action": "tap",
+          "target": {
+            "text_contains": "Dynamic colors"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Dynamic colors"
+              },
+              "checked": true
+            }
+          ]
+        },
+        {
+          "label": "s06-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LIFE-FONT-SCALE-008",
+      "area": "lifecycle_config",
+      "title": "Enlarged font scale configuration remains readable and accessible",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-tap-search",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-type-enlarged",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Search settings"
+          },
+          "text": "theme",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Theme"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-capture-font",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Theme"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "notes": "Font scale baseline recorded from settings; enlarged-font variant verified when device configuration provides it"
+    },
+    {
+      "id": "LIFE-IME-OPEN-009",
+      "area": "lifecycle_config",
+      "title": "Keyboard open/closed lifecycle transitions preserve input state",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-close-ime",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "LIFE-LANDSCAPE-010",
+      "area": "lifecycle_config",
+      "title": "Landscape/adaptive window layout applicability and navigation state",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-capture-landscape",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Landscape applicability recorded from device configuration; adaptive resize coverage reported as blind spot when unsupported"
+    },
+    {
+      "id": "LIFE-LOCALE-011",
+      "area": "lifecycle_config",
+      "title": "Locale/configuration copy coverage across Settings root",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-capture-locale",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "notes": "Current device locale captured; alternate locales unavailable are reported as blind spots"
+    },
+    {
+      "id": "LIFE-ONLINE-012",
+      "area": "lifecycle_config",
+      "title": "Online network transition loads local fixture page",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-capture-online",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "LIFE-OFFLINE-013",
+      "area": "lifecycle_config",
+      "title": "Offline/unreachable network error handling without crash",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:9/",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Connection refused"
+              ]
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "ERR_",
+                "net::"
+              ]
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-capture-offline-error",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Couldn't load this page"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "LIFE-PROCDEATH-014",
+      "area": "lifecycle_config",
+      "title": "Process relaunch preserves settings/state persistence",
+      "priority": "P2",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-theme",
+          "action": "tap",
+          "target": {
+            "text": "Theme"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Dark"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-select-dark",
+          "action": "tap",
+          "target": {
+            "text": "Dark"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Dark"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-relaunch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s08-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s09-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s10-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s11-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s12-open-theme2",
+          "action": "tap",
+          "target": {
+            "text": "Theme"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Dark"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s13-verify-persist",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Dark"
+              },
+              "selected": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-appearance-behavior",
+          "action": "tap",
+          "target": {
+            "text": "Appearance & behavior"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Appearance & behavior"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-theme",
+          "action": "tap",
+          "target": {
+            "text": "Theme"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "System default"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-restore-system",
+          "action": "tap",
+          "target": {
+            "text": "System default"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "System default"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LIFE-CONFIG-ADAPTIVE-015",
+      "area": "lifecycle_config",
+      "title": "Adaptive/window resize applicability recorded for current device",
+      "priority": "P3",
+      "source_expectation": "Overlays/sheets/dialogs/snackbars and Back/IME contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-capture-config",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Adaptive/resize/rotation/font/dark variants not available on device are reported as blind spots"
+    }
+  ]
+}

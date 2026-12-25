@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -174,5 +175,51 @@ class TabPreviewCardTest {
 
         assertThat(closeCount).isEqualTo(1)
         assertThat(selectCount).isEqualTo(0)
+    }
+
+    @Test
+    fun headerWithLongTitle_isInsetNarrowerThanPreviewCard() {
+        val longTitle = "A very long tab title that should ellipsize before reaching the card edges"
+        val tab = tab().copy(title = longTitle)
+        composeTestRule.setContent {
+            OopsTheme {
+                Box(contentAlignment = Alignment.Center) {
+                    TabPreviewCard(
+                        tab = tab,
+                        isSelected = false,
+                        metrics = metrics,
+                        onClick = {},
+                        onClose = {},
+                        modifier = Modifier.testTag("tab-card"),
+                    )
+                }
+            }
+        }
+
+        val cardBounds = composeTestRule.onNodeWithTag("tab-card").getUnclippedBoundsInRoot()
+        val titleBounds = composeTestRule.onNodeWithText(longTitle).getUnclippedBoundsInRoot()
+
+        assertThat(titleBounds.right.value).isAtMost(cardBounds.right.value - 24f + 1f)
+        assertThat(titleBounds.left.value).isGreaterThan(cardBounds.left.value + 24f)
+    }
+
+    @Test
+    fun missingPreviewThumbnail_doesNotRenderHostUrlInsideCard() {
+        val tab = tab()
+        composeTestRule.setContent {
+            OopsTheme {
+                Box(contentAlignment = Alignment.Center) {
+                    TabPreviewCard(
+                        tab = tab,
+                        isSelected = false,
+                        metrics = metrics,
+                        onClick = {},
+                        onClose = {},
+                    )
+                }
+            }
+        }
+
+        composeTestRule.onNodeWithText("example.test").assertDoesNotExist()
     }
 }

@@ -73,6 +73,22 @@ internal class GeckoSessionBridge(
         mainThreadDispatcher = mainThreadDispatcher,
     )
 
+    fun prewarmBuiltInExtensions() {
+        faviconBridge.prewarm()
+        runOnMainThread { ensureZoomExtensionRequested() }
+    }
+
+    private fun ensureZoomExtensionRequested() {
+        if (zoomExtension != null || zoomExtensionRequested) return
+        zoomExtensionRequested = true
+        runtime.get().webExtensionController
+            .ensureBuiltIn(ZOOM_EXTENSION_LOCATION, ZOOM_EXTENSION_ID)
+            .accept(
+                { ext -> handleZoomExtensionResult(ext) },
+                { handleZoomExtensionResult(null) },
+            )
+    }
+
     fun createSession(
         isPrivate: Boolean,
         isDesktopMode: Boolean,
@@ -239,15 +255,7 @@ internal class GeckoSessionBridge(
                 attach(existing)
             } else {
                 pendingZoomAttachments += attach
-                if (!zoomExtensionRequested) {
-                    zoomExtensionRequested = true
-                    runtime.get().webExtensionController
-                        .ensureBuiltIn(ZOOM_EXTENSION_LOCATION, ZOOM_EXTENSION_ID)
-                        .accept(
-                            { ext -> handleZoomExtensionResult(ext) },
-                            { handleZoomExtensionResult(null) },
-                        )
-                }
+                ensureZoomExtensionRequested()
             }
         }
     }

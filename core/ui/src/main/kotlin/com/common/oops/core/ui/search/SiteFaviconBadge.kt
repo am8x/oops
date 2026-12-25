@@ -18,6 +18,7 @@ package com.common.oops.core.ui.search
 import android.content.Context
 import android.graphics.Paint
 import android.graphics.Typeface
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -42,7 +43,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import com.common.oops.core.designsystem.theme.OopsTheme
 import com.common.oops.core.designsystem.theme.ThemePreviews
 
@@ -50,6 +50,10 @@ import com.common.oops.core.designsystem.theme.ThemePreviews
  * Displays a site favicon directly (no surrounding container), clipping opaque square favicons
  * to a circle and falling back to the site's initial letter while loading or when no favicon is
  * available.
+ *
+ * Checks Coil's memory cache synchronously via [FaviconImageRequests.getCachedBitmap] (matching
+ * Firefox's `BrowserIcons.loadIconMemoryOnly`) so tab previews and archive rows display cached
+ * favicons instantaneously on frame 0.
  */
 @Composable
 fun SiteFaviconBadge(
@@ -68,16 +72,22 @@ fun SiteFaviconBadge(
     val letterColor = if (isPrivate) cs.tertiary else cs.primary
 
     if (!faviconUrl.isNullOrBlank()) {
-        val sizePx = with(density) { size.roundToPx().coerceAtLeast(1) }
+        val cachedBitmap = remember(context, faviconUrl) {
+            FaviconImageRequests.getCachedBitmap(context, faviconUrl)
+        }
+        if (cachedBitmap != null) {
+            Image(
+                bitmap = cachedBitmap,
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = modifier.size(size),
+            )
+            return
+        }
         val textSizePx = with(density) { (size.value * 0.42f).sp.toPx() }
         val letterArgb = letterColor.toArgb()
-        val request = remember(context, faviconUrl, sizePx) {
-            ImageRequest.Builder(context)
-                .data(faviconUrl)
-                .size(sizePx)
-                .transformations(CircularizeSquareFaviconTransformation)
-                .crossfade(false)
-                .build()
+        val request = remember(context, faviconUrl) {
+            FaviconImageRequests.buildRequest(context, faviconUrl)
         }
         val placeholderPainter = remember(letter, textSizePx, letterArgb) {
             FaviconInitialPainter(

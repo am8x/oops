@@ -114,7 +114,7 @@ internal class DragHapticPacer {
 
 /**
  * Physics-coupled haptic controller for the empty tab sheet stage (`OopsNoOpenTabsStage` and
- * `InteractiveOopsEmblem`), aligned with Android haptics guidelines:
+ * `EccentricCandyStickerEmblem`), aligned with Android haptics guidelines:
  * - Android 16+ (`BasicEnvelopeBuilder`) for viscous fluid swells and damped release settle.
  * - Android 11-15 (`VibrationEffect.Composition`) primitives (`Resist`, `Expand`, `Wobble`/`Bounce`).
  * - Action-oriented `View.performHapticFeedback(HapticFeedbackConstants.*)` fallback everywhere.
@@ -363,11 +363,10 @@ internal fun rememberOopsEmblemHaptics(
     val view = LocalView.current
     val isInspectionMode = LocalInspectionMode.current
     return remember(context, view, reducedMotion, isInspectionMode) {
-        val vibrator = if (isInspectionMode) null else resolveVibrator(context)
-        val capabilities = if (isInspectionMode) {
-            VibratorHapticCapabilities()
+        val (vibrator, capabilities) = if (isInspectionMode) {
+            null to VibratorHapticCapabilities()
         } else {
-            probeHapticCapabilities(vibrator)
+            resolveCachedHapticHardware(context)
         }
         OopsEmblemHaptics(
             context = context,

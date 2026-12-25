@@ -16,7 +16,7 @@
 package com.common.oops.feature.archive.impl.components
 
 import android.content.Context
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -30,12 +30,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -43,7 +43,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -72,11 +71,13 @@ internal fun ArchiveListItem(
     isSelectedProvider: () -> Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
+    isSelectionMode: Boolean = false,
     modifier: Modifier = Modifier,
     context: Context = LocalContext.current,
     density: Density = LocalDensity.current,
     longClickLabel: String? = null,
     untitledLabel: String? = null,
+    segmentedShapes: ListItemShapes = ListItemDefaults.segmentedShapes(index = index, count = count),
 ) {
     val isSelected by remember(isSelectedProvider) {
         derivedStateOf(isSelectedProvider)
@@ -85,10 +86,6 @@ internal fun ArchiveListItem(
     val resolvedUntitledLabel = untitledLabel ?: stringResource(R.string.feature_archive_impl_untitled)
     val title = tab.title.ifBlank { domain.ifBlank { resolvedUntitledLabel } }
     val resolvedLongClickLabel = longClickLabel ?: stringResource(R.string.feature_archive_impl_select_item_hint)
-    val segmentedShapes = ListItemDefaults.segmentedShapes(
-        index = index,
-        count = count,
-    )
     val itemShape = if (isSelected) segmentedShapes.selectedShape else segmentedShapes.shape
     val colorScheme = MaterialTheme.colorScheme
     val unselectedContainerColor = colorScheme.surfaceVariant
@@ -99,9 +96,10 @@ internal fun ArchiveListItem(
     } else {
         colorScheme.onSurfaceVariant
     }
-    val rowModifier = if (!isSelected) {
+    val rowModifier = if (!isSelectionMode) {
         modifier
             .fillMaxWidth()
+            .clip(itemShape)
             .background(color = unselectedContainerColor, shape = itemShape)
             .combinedClickable(
                 onClick = onClick,
@@ -115,25 +113,16 @@ internal fun ArchiveListItem(
                 end = 20.dp,
             )
     } else {
-        val selectionEffectsSpec = OopsMotion.standard.fastEffectsSpec<Float>()
-        val selectionProgress = remember { Animatable(0f) }
-        LaunchedEffect(Unit) {
-            selectionProgress.animateTo(
-                targetValue = 1f,
-                animationSpec = selectionEffectsSpec,
-            )
-        }
+        val animatedContainerColor = animateColorAsState(
+            targetValue = if (isSelected) selectedContainerColor else unselectedContainerColor,
+            animationSpec = OopsMotion.standard.fastEffectsSpec(),
+            label = "ArchiveItemContainerColor",
+        )
         modifier
             .fillMaxWidth()
             .clip(itemShape)
             .drawBehind {
-                drawRect(
-                    lerp(
-                        unselectedContainerColor,
-                        selectedContainerColor,
-                        selectionProgress.value,
-                    ),
-                )
+                drawRect(animatedContainerColor.value)
             }
             .combinedClickable(
                 onClick = onClick,
@@ -166,8 +155,12 @@ internal fun ArchiveListItem(
                     )
                 }
             } else {
+                val resolvedFaviconUrl = remember(tab.faviconUrl, tab.url) {
+                    tab.faviconUrl?.takeIf { it.isNotBlank() }
+                        ?: OopsUrlUtils.deriveDefaultFaviconUrl(tab.url)
+                }
                 SiteFaviconBadge(
-                    faviconUrl = tab.faviconUrl,
+                    faviconUrl = resolvedFaviconUrl,
                     host = domain,
                     isPrivate = tab.isPrivate,
                     size = ArchiveFaviconSize,

@@ -15,36 +15,19 @@
  */
 package com.common.oops.feature.browser.impl.components.search
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -52,19 +35,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.common.oops.core.common.url.OopsUrlUtils
@@ -83,6 +59,13 @@ import com.common.oops.core.ui.search.BangTriggerBadge
 import com.common.oops.feature.browser.impl.R
 import com.common.oops.feature.browser.impl.SearchSheetState
 import com.common.oops.feature.browser.impl.SearchSheetTarget
+
+private val SuggestionsListShape = RoundedCornerShape(
+    topStart = 18.dp,
+    topEnd = 18.dp,
+    bottomStart = 24.dp,
+    bottomEnd = 24.dp,
+)
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -104,9 +87,11 @@ internal fun SearchSheetSuggestionsContent(
 
     LaunchedEffect(listState) {
         snapshotFlow {
-            listState.isScrollInProgress to
-                (listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0)
-        }.collect { (scrolling, offsetFromTop) ->
+            val offsetFromTop = listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
+            (if (listState.isScrollInProgress) 2 else 0) or (if (offsetFromTop) 1 else 0)
+        }.collect { flags ->
+            val scrolling = (flags and 2) != 0
+            val offsetFromTop = (flags and 1) != 0
             if (scrolling && offsetFromTop) {
                 userScrolledAway = true
             } else if (!offsetFromTop) {
@@ -134,324 +119,257 @@ internal fun SearchSheetSuggestionsContent(
         }
     }
 
-    val slideOffsetPx = with(LocalDensity.current) { 28.dp.roundToPx() }
-    val isIncognitoEmpty = state.isPrivate && state.query.isBlank() && state.activeBang == null
-    val lastNormalStateHolder = remember { NormalSheetStateHolder(state) }
-    if (!isIncognitoEmpty) {
-        lastNormalStateHolder.value = state
-    }
-
-    val expressiveMotionScheme = OopsMotion.expressive
-    AnimatedContent(
-        targetState = isIncognitoEmpty,
-        modifier = modifier,
-        transitionSpec = {
-            (
-                slideInVertically(
-                    animationSpec = expressiveMotionScheme.fastSpatialSpec(),
-                ) { slideOffsetPx } +
-                    fadeIn(
-                        animationSpec = expressiveMotionScheme.fastEffectsSpec(),
-                    ) +
-                    scaleIn(
-                        initialScale = 0.90f,
-                        transformOrigin = TransformOrigin.Center,
-                        animationSpec = expressiveMotionScheme.fastSpatialSpec(),
-                    )
-                ).togetherWith(
-                slideOutVertically(
-                    animationSpec = expressiveMotionScheme.fastSpatialSpec(),
-                ) { slideOffsetPx } +
-                    fadeOut(
-                        animationSpec = expressiveMotionScheme.fastEffectsSpec(),
-                    ) +
-                    scaleOut(
-                        targetScale = 0.90f,
-                        transformOrigin = TransformOrigin.Center,
-                        animationSpec = expressiveMotionScheme.fastSpatialSpec(),
-                    ),
-            ).using(SizeTransform(clip = false))
-        },
-        label = "SearchSheetIncognitoContent",
-    ) { showIncognitoEmpty ->
-        if (showIncognitoEmpty) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 24.dp, vertical = 16.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        text = stringResource(R.string.feature_browser_impl_gone_incognito_title),
-                        style = MaterialTheme.typography.titleLargeEmphasized,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-            }
+    val suggestionTypedColor = MaterialTheme.colorScheme.onSurface
+    val suggestionSuffixColor = MaterialTheme.colorScheme.outline
+    RoundedScrollingLazyColumn(
+        state = listState,
+        modifier = modifier
+            .fillMaxSize()
+            .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+        shape = SuggestionsListShape,
+        contentPadding = PaddingValues(top = 2.dp, bottom = 0.dp),
+        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+    ) {
+        // Permanent zero-height top anchor prevents Compose LazyColumn key-anchoring from
+        // scrolling downward when asynchronous suggestions prepend above the fallback row.
+        item(key = "suggestions-top-anchor", contentType = "anchor") {
+            Spacer(modifier = Modifier.height(0.dp))
+        }
+        if (state.query.isBlank() && state.activeBang == null) {
+            blankQuerySuggestionItems(
+                contentState = state,
+                onBookmarkClick = onBookmarkClick,
+                onOpenClipboardLink = onOpenClipboardLink,
+                onSelectSearchSuggestion = onSelectSearchSuggestion,
+                onDeleteRecentSearch = onDeleteRecentSearch,
+                onHistoryItemClick = onHistoryItemClick,
+                onDeleteHistoryItem = onDeleteHistoryItem,
+            )
         } else {
-            val contentState = if (isIncognitoEmpty) lastNormalStateHolder.value else state
-            val suggestionTypedColor = MaterialTheme.colorScheme.onSurface
-            val suggestionSuffixColor = MaterialTheme.colorScheme.outline
-            RoundedScrollingLazyColumn(
-                state = listState,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                shape = RoundedCornerShape(
-                    topStart = 18.dp,
-                    topEnd = 18.dp,
-                    bottomStart = 24.dp,
-                    bottomEnd = 24.dp,
-                ),
-                contentPadding = PaddingValues(top = 2.dp, bottom = 0.dp),
-                verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
-            ) {
-                // Permanent zero-height top anchor prevents Compose LazyColumn key-anchoring from
-                // scrolling downward when asynchronous suggestions prepend above the fallback row.
-                item(key = "suggestions-top-anchor", contentType = "anchor") {
-                    Spacer(modifier = Modifier.height(0.dp))
-                }
-                if (contentState.query.isBlank() && contentState.activeBang == null) {
-                    blankQuerySuggestionItems(
-                        contentState = contentState,
-                        onBookmarkClick = onBookmarkClick,
-                        onOpenClipboardLink = onOpenClipboardLink,
-                        onSelectSearchSuggestion = onSelectSearchSuggestion,
-                        onDeleteRecentSearch = onDeleteRecentSearch,
-                        onHistoryItemClick = onHistoryItemClick,
-                        onDeleteHistoryItem = onDeleteHistoryItem,
+            var hasPreviousSection = false
+            state.typedInput?.let { typed ->
+                item(key = "typed-input", contentType = "typed-input") {
+                    SearchSheetListItem(
+                        title = typed.query,
+                        subtitle = null,
+                        index = 0,
+                        count = 1,
+                        leadingContent = {
+                            LeadingDrawableIcon(
+                                icon = OopsIcons.Search,
+                                tint = if (state.isPrivate) {
+                                    MaterialTheme.colorScheme.tertiary
+                                } else {
+                                    MaterialTheme.colorScheme.primary
+                                },
+                            )
+                        },
+                        onClick = { onSubmit(textFieldTextProvider()) },
+                        isPrivate = state.isPrivate,
+                        modifier = Modifier.suggestionAnimateItem(this),
                     )
-                } else {
-                    var hasPreviousSection = false
-                    contentState.typedInput?.let { typed ->
-                        item(key = "typed-input", contentType = "typed-input") {
-                            SearchSheetListItem(
-                                title = typed.query,
-                                subtitle = null,
-                                index = 0,
-                                count = 1,
-                                leadingContent = {
-                                    LeadingDrawableIcon(
-                                        icon = OopsIcons.Search,
-                                        tint = if (contentState.isPrivate) {
-                                            MaterialTheme.colorScheme.tertiary
-                                        } else {
-                                            MaterialTheme.colorScheme.primary
-                                        },
-                                    )
-                                },
-                                onClick = { onSubmit(textFieldTextProvider()) },
-                                isPrivate = contentState.isPrivate,
-                                modifier = Modifier.suggestionAnimateItem(this),
-                            )
-                        }
-                        hasPreviousSection = true
-                    }
+                }
+                hasPreviousSection = true
+            }
 
-                    contentState.directNavigationUrl?.let { directUrl ->
-                        val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
-                        item(key = "direct-url", contentType = "direct-url") {
-                            val faviconUrl = remember(directUrl) {
-                                OopsUrlUtils.deriveDefaultFaviconUrl(directUrl)
-                            }
-                            SearchSheetListItem(
-                                title = stringResource(R.string.feature_browser_impl_go_to_url, directUrl),
-                                subtitle = directUrl,
-                                index = 0,
-                                count = 1,
-                                leadingContent = {
-                                    FaviconLeadingIcon(
-                                        faviconUrl = faviconUrl,
-                                        fallbackIcon = OopsIcons.History,
-                                        fallbackTint = MaterialTheme.colorScheme.primary,
-                                    )
-                                },
-                                onClick = { onSubmit(textFieldTextProvider()) },
-                                isPrivate = contentState.isPrivate,
-                                modifier = Modifier
-                                    .padding(top = sectionGap)
-                                    .suggestionAnimateItem(this),
-                            )
-                        }
-                        hasPreviousSection = true
+            state.directNavigationUrl?.let { directUrl ->
+                val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
+                item(key = "direct-url", contentType = "direct-url") {
+                    val faviconUrl = remember(directUrl) {
+                        OopsUrlUtils.deriveDefaultFaviconUrl(directUrl)
                     }
+                    SearchSheetListItem(
+                        title = stringResource(R.string.feature_browser_impl_go_to_url, directUrl),
+                        subtitle = directUrl,
+                        index = 0,
+                        count = 1,
+                        leadingContent = {
+                            FaviconLeadingIcon(
+                                faviconUrl = faviconUrl,
+                                fallbackIcon = OopsIcons.History,
+                                fallbackTint = MaterialTheme.colorScheme.primary,
+                            )
+                        },
+                        onClick = { onSubmit(textFieldTextProvider()) },
+                        isPrivate = state.isPrivate,
+                        modifier = Modifier
+                            .padding(top = sectionGap)
+                            .suggestionAnimateItem(this),
+                    )
+                }
+                hasPreviousSection = true
+            }
 
-                    if (contentState.bangSuggestions.isNotEmpty() && contentState.activeBang == null) {
-                        val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
-                        itemsIndexed(
-                            items = contentState.bangSuggestions,
-                            key = { _, suggestion ->
-                                "bang:${suggestion.shortcut.id}:${suggestion.shortcut.trigger}"
-                            },
-                            contentType = { _, _ -> "bang-suggestion" },
-                        ) { index, suggestion ->
-                            val shortcut = suggestion.shortcut
-                            val isAi = shortcut.category == BangCategory.AI
-                            SearchSheetListItem(
-                                title = shortcut.siteName,
-                                subtitle = null,
-                                index = index,
-                                count = contentState.bangSuggestions.size,
-                                leadingContent = {
-                                    LeadingDrawableIcon(
-                                        icon = OopsIcons.Search,
-                                        tint = if (isAi) {
-                                            MaterialTheme.colorScheme.tertiary
-                                        } else {
-                                            MaterialTheme.colorScheme.primary
-                                        },
-                                    )
+            if (state.bangSuggestions.isNotEmpty() && state.activeBang == null) {
+                val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
+                itemsIndexed(
+                    items = state.bangSuggestions,
+                    key = { _, suggestion ->
+                        "bang:${suggestion.shortcut.id}:${suggestion.shortcut.trigger}"
+                    },
+                    contentType = { _, _ -> "bang-suggestion" },
+                ) { index, suggestion ->
+                    val shortcut = suggestion.shortcut
+                    val isAi = shortcut.category == BangCategory.AI
+                    SearchSheetListItem(
+                        title = shortcut.siteName,
+                        subtitle = null,
+                        index = index,
+                        count = state.bangSuggestions.size,
+                        leadingContent = {
+                            LeadingDrawableIcon(
+                                icon = OopsIcons.Search,
+                                tint = if (isAi) {
+                                    MaterialTheme.colorScheme.tertiary
+                                } else {
+                                    MaterialTheme.colorScheme.primary
                                 },
-                                trailingContent = {
-                                    BangTriggerBadge(
-                                        trigger = shortcut.trigger,
-                                    )
-                                },
-                                onClick = { onSelectBangSuggestion(shortcut) },
-                                isPrivate = contentState.isPrivate,
-                                modifier = Modifier
-                                    .padding(top = if (index == 0) sectionGap else 0.dp)
-                                    .suggestionAnimateItem(this),
                             )
-                        }
-                        hasPreviousSection = true
-                    }
+                        },
+                        trailingContent = {
+                            BangTriggerBadge(
+                                trigger = shortcut.trigger,
+                            )
+                        },
+                        onClick = { onSelectBangSuggestion(shortcut) },
+                        isPrivate = state.isPrivate,
+                        modifier = Modifier
+                            .padding(top = if (index == 0) sectionGap else 0.dp)
+                            .suggestionAnimateItem(this),
+                    )
+                }
+                hasPreviousSection = true
+            }
 
-                    if (contentState.recentSearches.isNotEmpty()) {
-                        val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
-                        itemsIndexed(
-                            items = contentState.recentSearches,
-                            key = { _, recent -> "recent-match:${recent.query}" },
-                            contentType = { _, _ -> "recent-search" },
-                        ) { index, recent ->
-                            SwipeableSearchSheetListItem(
-                                title = recent.query,
-                                subtitle = null,
-                                index = index,
-                                count = contentState.recentSearches.size,
-                                leadingContent = {
-                                    RecentSearchLeadingIcon(recent = recent)
-                                },
-                                onClick = { onSelectSearchSuggestion(recent.query) },
-                                onDelete = { onDeleteRecentSearch(recent.query) },
-                                isPrivate = contentState.isPrivate,
-                                modifier = Modifier
-                                    .padding(top = if (index == 0) sectionGap else 0.dp)
-                                    .suggestionAnimateItem(this),
-                            )
-                        }
-                        hasPreviousSection = true
-                    }
+            if (state.recentSearches.isNotEmpty()) {
+                val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
+                itemsIndexed(
+                    items = state.recentSearches,
+                    key = { _, recent -> "recent-match:${recent.query}" },
+                    contentType = { _, _ -> "recent-search" },
+                ) { index, recent ->
+                    SwipeableSearchSheetListItem(
+                        title = recent.query,
+                        subtitle = null,
+                        index = index,
+                        count = state.recentSearches.size,
+                        leadingContent = {
+                            RecentSearchLeadingIcon(recent = recent)
+                        },
+                        onClick = { onSelectSearchSuggestion(recent.query) },
+                        onDelete = { onDeleteRecentSearch(recent.query) },
+                        isPrivate = state.isPrivate,
+                        modifier = Modifier
+                            .padding(top = if (index == 0) sectionGap else 0.dp)
+                            .suggestionAnimateItem(this),
+                    )
+                }
+                hasPreviousSection = true
+            }
 
-                    if (contentState.searchSuggestions.isNotEmpty()) {
-                        val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
-                        itemsIndexed(
-                            items = contentState.searchSuggestions,
-                            key = { _, suggestion -> "suggest:${suggestion.query}" },
-                            contentType = { _, _ -> "search-suggestion" },
-                        ) { index, suggestion ->
-                            val styledTitle = remember(
-                                suggestion.query,
-                                contentState.query,
-                                suggestionTypedColor,
-                                suggestionSuffixColor,
-                            ) {
-                                buildSearchSuggestionAnnotatedString(
-                                    suggestion = suggestion.query,
-                                    query = contentState.query,
-                                    typedColor = suggestionTypedColor,
-                                    suggestionSuffixColor = suggestionSuffixColor,
-                                )
-                            }
-                            SearchSheetListItem(
-                                title = styledTitle,
-                                subtitle = null,
-                                index = index,
-                                count = contentState.searchSuggestions.size,
-                                leadingContent = {
-                                    LeadingDrawableIcon(
-                                        icon = OopsIcons.Search,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                },
-                                onClick = { onSelectSearchSuggestion(suggestion.query) },
-                                isPrivate = contentState.isPrivate,
-                                modifier = Modifier
-                                    .padding(top = if (index == 0) sectionGap else 0.dp)
-                                    .suggestionAnimateItem(this),
-                            )
-                        }
-                        hasPreviousSection = true
+            if (state.searchSuggestions.isNotEmpty()) {
+                val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
+                itemsIndexed(
+                    items = state.searchSuggestions,
+                    key = { _, suggestion -> "suggest:${suggestion.query}" },
+                    contentType = { _, _ -> "search-suggestion" },
+                ) { index, suggestion ->
+                    val styledTitle = remember(
+                        suggestion.query,
+                        state.query,
+                        suggestionTypedColor,
+                        suggestionSuffixColor,
+                    ) {
+                        buildSearchSuggestionAnnotatedString(
+                            suggestion = suggestion.query,
+                            query = state.query,
+                            typedColor = suggestionTypedColor,
+                            suggestionSuffixColor = suggestionSuffixColor,
+                        )
                     }
+                    SearchSheetListItem(
+                        title = styledTitle,
+                        subtitle = null,
+                        index = index,
+                        count = state.searchSuggestions.size,
+                        leadingContent = {
+                            LeadingDrawableIcon(
+                                icon = OopsIcons.Search,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        },
+                        onClick = { onSelectSearchSuggestion(suggestion.query) },
+                        isPrivate = state.isPrivate,
+                        modifier = Modifier
+                            .padding(top = if (index == 0) sectionGap else 0.dp)
+                            .suggestionAnimateItem(this),
+                    )
+                }
+                hasPreviousSection = true
+            }
 
-                    if (contentState.bookmarkMatches.isNotEmpty()) {
-                        val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
-                        itemsIndexed(
-                            items = contentState.bookmarkMatches,
-                            key = { _, bookmark -> "bm:${bookmark.id}" },
-                            contentType = { _, _ -> "bookmark" },
-                        ) { index, bookmark ->
-                            val faviconUrl = remember(bookmark.url) {
-                                OopsUrlUtils.deriveDefaultFaviconUrl(bookmark.url)
-                            }
-                            SearchSheetListItem(
-                                title = bookmark.title.ifBlank { bookmark.url },
-                                subtitle = bookmark.url,
-                                index = index,
-                                count = contentState.bookmarkMatches.size,
-                                leadingContent = {
-                                    FaviconLeadingIcon(
-                                        faviconUrl = faviconUrl,
-                                        fallbackIcon = OopsIcons.Globe,
-                                        fallbackTint = MaterialTheme.colorScheme.primary,
-                                    )
-                                },
-                                onClick = { onBookmarkClick(bookmark) },
-                                isPrivate = contentState.isPrivate,
-                                modifier = Modifier
-                                    .padding(top = if (index == 0) sectionGap else 0.dp)
-                                    .suggestionAnimateItem(this),
-                            )
-                        }
-                        hasPreviousSection = true
+            if (state.bookmarkMatches.isNotEmpty()) {
+                val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
+                itemsIndexed(
+                    items = state.bookmarkMatches,
+                    key = { _, bookmark -> "bm:${bookmark.id}" },
+                    contentType = { _, _ -> "bookmark" },
+                ) { index, bookmark ->
+                    val faviconUrl = remember(bookmark.url) {
+                        OopsUrlUtils.deriveDefaultFaviconUrl(bookmark.url)
                     }
+                    SearchSheetListItem(
+                        title = bookmark.title.ifBlank { bookmark.url },
+                        subtitle = bookmark.url,
+                        index = index,
+                        count = state.bookmarkMatches.size,
+                        leadingContent = {
+                            FaviconLeadingIcon(
+                                faviconUrl = faviconUrl,
+                                fallbackIcon = OopsIcons.Globe,
+                                fallbackTint = MaterialTheme.colorScheme.primary,
+                            )
+                        },
+                        onClick = { onBookmarkClick(bookmark) },
+                        isPrivate = state.isPrivate,
+                        modifier = Modifier
+                            .padding(top = if (index == 0) sectionGap else 0.dp)
+                            .suggestionAnimateItem(this),
+                    )
+                }
+                hasPreviousSection = true
+            }
 
-                    if (contentState.historyItems.isNotEmpty()) {
-                        val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
-                        itemsIndexed(
-                            items = contentState.historyItems,
-                            key = { _, entry -> "hist:${entry.id}" },
-                            contentType = { _, _ -> "history" },
-                        ) { index, entry ->
-                            val faviconUrl = remember(entry.url) {
-                                OopsUrlUtils.deriveDefaultFaviconUrl(entry.url)
-                            }
-                            SwipeableSearchSheetListItem(
-                                title = entry.title.ifBlank {
-                                    stringResource(R.string.feature_browser_impl_untitled_page)
-                                },
-                                subtitle = entry.url,
-                                index = index,
-                                count = contentState.historyItems.size,
-                                leadingContent = {
-                                    FaviconLeadingIcon(
-                                        faviconUrl = faviconUrl,
-                                        fallbackIcon = OopsIcons.History,
-                                    )
-                                },
-                                onClick = { onHistoryItemClick(entry) },
-                                onDelete = { onDeleteHistoryItem(entry) },
-                                isPrivate = contentState.isPrivate,
-                                modifier = Modifier
-                                    .padding(top = if (index == 0) sectionGap else 0.dp)
-                                    .suggestionAnimateItem(this),
-                            )
-                        }
+            if (state.historyItems.isNotEmpty()) {
+                val sectionGap = if (hasPreviousSection) 12.dp else 0.dp
+                itemsIndexed(
+                    items = state.historyItems,
+                    key = { _, entry -> "hist:${entry.id}" },
+                    contentType = { _, _ -> "history" },
+                ) { index, entry ->
+                    val faviconUrl = remember(entry.url) {
+                        OopsUrlUtils.deriveDefaultFaviconUrl(entry.url)
                     }
+                    SwipeableSearchSheetListItem(
+                        title = entry.title.ifBlank {
+                            stringResource(R.string.feature_browser_impl_untitled_page)
+                        },
+                        subtitle = entry.url,
+                        index = index,
+                        count = state.historyItems.size,
+                        leadingContent = {
+                            FaviconLeadingIcon(
+                                faviconUrl = faviconUrl,
+                                fallbackIcon = OopsIcons.History,
+                            )
+                        },
+                        onClick = { onHistoryItemClick(entry) },
+                        onDelete = { onDeleteHistoryItem(entry) },
+                        isPrivate = state.isPrivate,
+                        modifier = Modifier
+                            .padding(top = if (index == 0) sectionGap else 0.dp)
+                            .suggestionAnimateItem(this),
+                    )
                 }
             }
         }
@@ -490,8 +408,6 @@ internal fun buildSearchSuggestionAnnotatedString(
         }
     }
 }
-
-private class NormalSheetStateHolder(var value: SearchSheetState)
 
 @ThemePreviews
 @Composable

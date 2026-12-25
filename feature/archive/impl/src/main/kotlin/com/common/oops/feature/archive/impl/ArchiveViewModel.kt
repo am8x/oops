@@ -87,28 +87,93 @@ class ArchiveViewModel internal constructor(
     private val _events = MutableSharedFlow<ArchiveEvent>(extraBufferCapacity = 16)
     val events: Flow<ArchiveEvent> = _events.asSharedFlow()
 
+    private data class ArchiveContent(
+        val query: String,
+        val sections: List<ArchiveTimeGroupSection>,
+        val hasAnyArchivedTabs: Boolean,
+        val allArchivedTabIds: Set<String>,
+        val visibleTabIds: Set<String>,
+    )
+
+    private fun buildContent(
+        snapshot: BrowserTabsSnapshot,
+        autoArchiveDuration: AutoArchiveDuration,
+        query: String,
+    ): ArchiveContent {
+        val organized = getArchivedTabs(
+            snapshot = snapshot,
+            autoArchiveDuration = autoArchiveDuration,
+            searchQuery = query,
+            nowMs = calendarProvider().timeInMillis,
+            calendarProvider = calendarProvider,
+        )
+        val sections = organized.sections.map { section ->
+            ArchiveTimeGroupSection(
+                group = section.bucket.toUiGroup(),
+                tabs = section.tabs,
+            )
+        }
+        val visibleIds = sections.flatMapTo(HashSet()) { section ->
+            section.tabs.map { it.id }
+        }
+        return ArchiveContent(
+            query = query,
+            sections = sections,
+            hasAnyArchivedTabs = organized.totalArchivedCount > 0,
+            allArchivedTabIds = organized.allArchivedTabIds,
+            visibleTabIds = visibleIds,
+        )
+    }
+
+    private fun applySelectionToReadyState(
+        content: ArchiveContent,
+        searchActive: Boolean,
+        currentSelectedIds: Set<String>,
+    ): ArchiveUiState.Ready = ArchiveUiState.Ready(
+        query = content.query,
+        isSearchActive = searchActive,
+        hasAnyArchivedTabs = content.hasAnyArchivedTabs,
+        sections = content.sections,
+        allArchivedTabIds = content.allArchivedTabIds,
+        selectedIds = if (currentSelectedIds.isEmpty()) {
+            emptySet()
+        } else {
+            currentSelectedIds.intersect(content.visibleTabIds)
+        },
+    )
+
     private val initialUiState: ArchiveUiState = userDataRepository.cachedUserData?.let { cached ->
-        buildReadyState(
-            snapshot = browserController.tabsState.value,
-            autoArchiveDuration = cached.autoArchiveDuration,
-            query = "",
+        applySelectionToReadyState(
+            content = buildContent(
+                snapshot = browserController.tabsState.value,
+                autoArchiveDuration = cached.autoArchiveDuration,
+                query = "",
+            ),
             searchActive = false,
             currentSelectedIds = emptySet(),
         )
     } ?: ArchiveUiState.Loading
 
-    val uiState: StateFlow<ArchiveUiState> = combine(
+    private val contentFlow = combine(
         browserController.tabsState,
         userDataRepository.userData.map { it.autoArchiveDuration }.distinctUntilChanged(),
         searchQuery.debounce { query -> if (query.isBlank()) 0L else 150L }.distinctUntilChanged(),
-        isSearchActive,
-        selectedIds,
-    ) { snapshot, autoArchiveDuration, query, searchActive, currentSelectedIds ->
+    ) { snapshot, autoArchiveDuration, query ->
         latestAutoArchiveDuration = autoArchiveDuration
-        buildReadyState(
+        buildContent(
             snapshot = snapshot,
             autoArchiveDuration = autoArchiveDuration,
             query = query,
+        )
+    }
+
+    val uiState: StateFlow<ArchiveUiState> = combine(
+        contentFlow,
+        isSearchActive,
+        selectedIds,
+    ) { content, searchActive, currentSelectedIds ->
+        applySelectionToReadyState(
+            content = content,
             searchActive = searchActive,
             currentSelectedIds = currentSelectedIds,
         )
@@ -205,40 +270,5 @@ class ArchiveViewModel internal constructor(
         if (closed > 0) {
             _events.tryEmit(ArchiveEvent.ShowCleared)
         }
-    }
-
-    private fun buildReadyState(
-        snapshot: BrowserTabsSnapshot,
-        autoArchiveDuration: AutoArchiveDuration,
-        query: String,
-        searchActive: Boolean,
-        currentSelectedIds: Set<String>,
-    ): ArchiveUiState.Ready {
-        val organized = getArchivedTabs(
-            snapshot = snapshot,
-            autoArchiveDuration = autoArchiveDuration,
-            searchQuery = query,
-            nowMs = calendarProvider().timeInMillis,
-            calendarProvider = calendarProvider,
-        )
-        val sections = organized.sections.map { section ->
-            ArchiveTimeGroupSection(
-                group = section.bucket.toUiGroup(),
-                tabs = section.tabs,
-            )
-        }
-        val visibleIds = sections.flatMapTo(HashSet()) { section ->
-            section.tabs.map { it.id }
-        }
-        val validSelectedIds = currentSelectedIds.intersect(visibleIds)
-
-        return ArchiveUiState.Ready(
-            query = query,
-            isSearchActive = searchActive,
-            hasAnyArchivedTabs = organized.totalArchivedCount > 0,
-            sections = sections,
-            allArchivedTabIds = organized.allArchivedTabIds,
-            selectedIds = validSelectedIds,
-        )
     }
 }

@@ -55,6 +55,13 @@ internal class GeckoTabStateHolder(
     val stateStore = MultiTabStateStore()
     val sessionHolders = mutableMapOf<String, GeckoSessionHolder>()
 
+    @Volatile
+    var isAppForeground: Boolean = true
+
+    fun updateAppForeground(foreground: Boolean) {
+        isAppForeground = foreground
+    }
+
     private val _tabsState = MutableStateFlow(BrowserTabsSnapshot())
     val tabsState: StateFlow<BrowserTabsSnapshot> = _tabsState.asStateFlow()
 
@@ -84,6 +91,9 @@ internal class GeckoTabStateHolder(
     private var emissionGeneration = 0L
     private var lastPublishedGeneration = 0L
     private val publishLock = Any()
+    private var lastPersistedSnapshot: List<PersistedTab>? = null
+    private var lastSiteSecurityTabId: String? = null
+    private var siteSecurityInitialized = false
 
     fun selectedTabId(): String? = synchronized(stateLock) { stateStore.selectedTabId }
 
@@ -140,13 +150,55 @@ internal class GeckoTabStateHolder(
 
     fun updateTabRecord(tabId: String, transform: (TabRecord) -> TabRecord) {
         val emission = synchronized(stateLock) {
-            if (stateStore.updateTab(tabId, transform)) {
-                prepareSnapshotEmissionLocked()
+            val before = stateStore.getTab(tabId)
+            if (!stateStore.updateTab(tabId, transform)) {
+                return@synchronized null
+            }
+            val after = stateStore.getTab(tabId)
+            // No-op callbacks (identical state updates) must not allocate/publish snapshots.
+            if (after == before) return@synchronized null
+            val summaryChanged = before?.cachedSummary != after?.cachedSummary
+            val persistedChanged = before != null &&
+                after != null &&
+                persistedFieldsChanged(before, after)
+            if (summaryChanged) {
+                prepareSnapshotEmissionLocked(notifyPersistence = persistedChanged)
             } else {
-                null
+                prepareNavigationOnlyEmissionLocked(notifyPersistence = persistedChanged)
             }
         }
         emission?.let(::publishSnapshotEmission)
+    }
+
+    private fun persistedFieldsChanged(before: TabRecord, after: TabRecord): Boolean = before.id != after.id ||
+        before.createdAtEpochMs != after.createdAtEpochMs ||
+        before.lastAccessedAtEpochMs != after.lastAccessedAtEpochMs ||
+        before.parentTabId != after.parentTabId ||
+        before.faviconUrl != after.faviconUrl ||
+        before.thumbnailPath != after.thumbnailPath ||
+        before.serializedSessionState != after.serializedSessionState ||
+        before.isPrivate != after.isPrivate ||
+        before.isArchived != after.isArchived ||
+        before.sessionState.currentUrl != after.sessionState.currentUrl ||
+        before.sessionState.title != after.sessionState.title
+
+    /**
+     * Builds a navigation-only emission reusing the already-published tabs snapshot, avoiding a
+     * full tab list allocation/rebuild on transient session callbacks.
+     */
+    private fun prepareNavigationOnlyEmissionLocked(notifyPersistence: Boolean): SnapshotEmission {
+        val persisted = if (notifyPersistence) {
+            buildPersistedSnapshotLocked().takeIf { it != lastPersistedSnapshot }
+        } else {
+            null
+        }
+        return SnapshotEmission(
+            generation = ++emissionGeneration,
+            tabs = _tabsState.value,
+            nav = stateStore.toActiveNavigationState(),
+            selectedId = stateStore.selectedTabId,
+            persisted = persisted,
+        )
     }
 
     fun updateTabSessionState(
@@ -181,7 +233,8 @@ internal class GeckoTabStateHolder(
         val holder = sessionHolders[persisted.id]
         val latestState = holder?.lastKnownSessionState
         if (!latestState.isNullOrBlank()) {
-            val latestSig = sessionStateSignature(latestState)
+            val latestSig = holder.lastKnownSessionStateSignature
+                ?: sessionStateSignature(latestState)
             if (holder.persistedSessionStateSignature != latestSig) {
                 persisted.copy(serializedSessionState = latestState)
             } else {
@@ -203,7 +256,9 @@ internal class GeckoTabStateHolder(
                 holder.persistedSessionStateSignature = signature
                 if (clearSuspendedInMemoryCopy && holder.session == null) {
                     val current = holder.lastKnownSessionState
-                    if (current != null && sessionStateSignature(current) == signature) {
+                    val currentSig = holder.lastKnownSessionStateSignature
+                        ?: current?.let(::sessionStateSignature)
+                    if (current != null && currentSig == signature) {
                         holder.lastKnownSessionState = null
                     }
                 }
@@ -216,32 +271,51 @@ internal class GeckoTabStateHolder(
         tabs = stateStore.toTabsSnapshot(),
         nav = stateStore.toActiveNavigationState(),
         selectedId = stateStore.selectedTabId,
-        persisted = if (notifyPersistence) buildPersistedSnapshotLocked() else null,
+        persisted = if (notifyPersistence) {
+            buildPersistedSnapshotLocked().takeIf { it != lastPersistedSnapshot }
+        } else {
+            null
+        },
     )
 
     fun publishSnapshotEmission(emission: SnapshotEmission) {
         synchronized(publishLock) {
             if (emission.generation < lastPublishedGeneration) return
             lastPublishedGeneration = emission.generation
-            if (_tabsState.value != emission.tabs) _tabsState.value = emission.tabs
-            if (_activeNavigationState.value != emission.nav) _activeNavigationState.value = emission.nav
-            emission.persisted?.let { persistedSnapshotFlow.tryEmit(it) }
+            // StateFlow already conflates equal values; skip the extra deep structural compare.
+            _tabsState.value = emission.tabs
+            _activeNavigationState.value = emission.nav
+            emission.persisted?.let {
+                lastPersistedSnapshot = it
+                persistedSnapshotFlow.tryEmit(it)
+            }
         }
-        siteSecurityController.onActiveTabChanged(emission.selectedId)
+        if (!siteSecurityInitialized || lastSiteSecurityTabId != emission.selectedId) {
+            siteSecurityInitialized = true
+            lastSiteSecurityTabId = emission.selectedId
+            siteSecurityController.onActiveTabChanged(emission.selectedId)
+        }
     }
 
     fun emitSnapshotsLocked(notifyPersistence: Boolean = true) {
         val selectedId = stateStore.selectedTabId
-        val newTabs = stateStore.toTabsSnapshot()
-        if (_tabsState.value != newTabs) _tabsState.value = newTabs
+        _tabsState.value = stateStore.toTabsSnapshot()
 
         val newNav = stateStore.toActiveNavigationState()
-        if (_activeNavigationState.value != newNav) _activeNavigationState.value = newNav
+        _activeNavigationState.value = newNav
 
-        siteSecurityController.onActiveTabChanged(selectedId)
+        if (!siteSecurityInitialized || lastSiteSecurityTabId != selectedId) {
+            siteSecurityInitialized = true
+            lastSiteSecurityTabId = selectedId
+            siteSecurityController.onActiveTabChanged(selectedId)
+        }
 
         if (notifyPersistence) {
-            persistedSnapshotFlow.tryEmit(buildPersistedSnapshotLocked())
+            val persisted = buildPersistedSnapshotLocked()
+            if (persisted != lastPersistedSnapshot) {
+                lastPersistedSnapshot = persisted
+                persistedSnapshotFlow.tryEmit(persisted)
+            }
         }
     }
 }

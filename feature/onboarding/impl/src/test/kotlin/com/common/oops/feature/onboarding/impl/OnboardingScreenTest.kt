@@ -28,6 +28,7 @@ import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
@@ -70,7 +71,7 @@ class OnboardingScreenTest {
         }
 
         composeTestRule.mainClock.advanceTimeByFrame()
-        composeTestRule.onNodeWithText(context.getString(R.string.feature_onboarding_impl_lets_go))
+        composeTestRule.onNodeWithContentDescription(context.getString(R.string.feature_onboarding_impl_lets_go))
             .assertIsDisplayed()
             .performClick()
 
@@ -130,7 +131,7 @@ class OnboardingScreenTest {
             }
         }
 
-        composeTestRule.onNodeWithText(context.getString(R.string.feature_onboarding_impl_lets_go))
+        composeTestRule.onNodeWithContentDescription(context.getString(R.string.feature_onboarding_impl_lets_go))
             .assertIsDisplayed()
             .performClick()
 

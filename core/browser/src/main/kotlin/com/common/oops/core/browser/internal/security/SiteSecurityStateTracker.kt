@@ -36,6 +36,9 @@ internal class SiteSecurityStateTracker(
     private val getSelectedTabId: () -> String?,
 ) {
     private val securityByTabId = ConcurrentHashMap<String, SiteSecurityInfo>()
+    private val locationUrlByTabId = ConcurrentHashMap<String, String>()
+    private val geckoBlockedByTabId = ConcurrentHashMap<String, Int>()
+    private val ublockBlockedByTabId = ConcurrentHashMap<String, Int>()
     private val locationPermsByTabId = ConcurrentHashMap<String, List<ContentPermission>>()
     private val httpsOnlyExceptionsByTabId = ConcurrentHashMap<String, MutableSet<String>>()
 
@@ -50,6 +53,9 @@ internal class SiteSecurityStateTracker(
 
     fun onTabClosed(tabId: String) {
         securityByTabId.remove(tabId)
+        locationUrlByTabId.remove(tabId)
+        geckoBlockedByTabId.remove(tabId)
+        ublockBlockedByTabId.remove(tabId)
         locationPermsByTabId.remove(tabId)
         httpsOnlyExceptionsByTabId.remove(tabId)
         if (getSelectedTabId() == null) {
@@ -83,6 +89,9 @@ internal class SiteSecurityStateTracker(
         isPrivate: Boolean,
     ): String {
         locationPermsByTabId[tabId] = perms
+        locationUrlByTabId[tabId] = url
+        geckoBlockedByTabId[tabId] = 0
+        ublockBlockedByTabId[tabId] = 0
         val host = SiteSecurityMapper.extractHost(url)
         val isInternal = SiteSecurityMapper.isInternalUrl(url)
         val origin = if (isInternal) "" else SessionPermissionStore.extractOrigin(url)
@@ -130,8 +139,11 @@ internal class SiteSecurityStateTracker(
 
     fun onContentBlocked(tabId: String, event: ContentBlocking.BlockEvent) {
         if (event.isBlocking) {
+            val nextGecko = (geckoBlockedByTabId[tabId] ?: 0) + 1
+            geckoBlockedByTabId[tabId] = nextGecko
+            val ublock = ublockBlockedByTabId[tabId] ?: 0
             updateTabSecurity(tabId) { info ->
-                info.copy(blockedTrackerCount = info.blockedTrackerCount + 1)
+                info.copy(blockedTrackerCount = nextGecko + ublock)
             }
         } else {
             updateTabSecurity(tabId) { info ->
@@ -145,12 +157,31 @@ internal class SiteSecurityStateTracker(
         entries: List<ContentBlockingController.LogEntry>,
     ) {
         val summary = SiteSecurityMapper.summarizeContentBlockingLogs(entries)
+        val nextGecko = maxOf(geckoBlockedByTabId[tabId] ?: 0, summary.blockedCount)
+        geckoBlockedByTabId[tabId] = nextGecko
+        val ublock = ublockBlockedByTabId[tabId] ?: 0
         updateTabSecurity(tabId) { info ->
             info.copy(
-                blockedTrackerCount = maxOf(info.blockedTrackerCount, summary.blockedCount),
+                blockedTrackerCount = nextGecko + ublock,
                 loadedTrackerCount = maxOf(info.loadedTrackerCount, summary.loadedCount),
                 replacedTrackerCount = maxOf(info.replacedTrackerCount, summary.replacedCount),
             )
+        }
+    }
+
+    fun onUblockBlockedCount(url: String, count: Int) {
+        val cleanUrl = url.trim()
+        if (cleanUrl.isEmpty() || count < 0) return
+        val normalizedTarget = cleanUrl.substringBefore('#')
+        val matchingTabs = locationUrlByTabId.entries.filter { (_, tabUrl) ->
+            tabUrl.substringBefore('#') == normalizedTarget
+        }.map { it.key }
+        for (tabId in matchingTabs) {
+            ublockBlockedByTabId[tabId] = count
+            val gecko = geckoBlockedByTabId[tabId] ?: 0
+            updateTabSecurity(tabId) { info ->
+                info.copy(blockedTrackerCount = gecko + count)
+            }
         }
     }
 

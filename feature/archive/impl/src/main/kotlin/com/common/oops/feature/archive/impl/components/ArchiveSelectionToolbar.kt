@@ -141,41 +141,52 @@ internal fun ArchiveSelectionMenuContent(
         shapes = MenuDefaults.groupShape(index = 0, count = 1),
         containerColor = MenuDefaults.groupVibrantContainerColor,
         modifier = modifier
-            .widthIn(min = 180.dp, max = 240.dp)
+            .widthIn(min = 220.dp, max = 280.dp)
             .width(IntrinsicSize.Max),
     ) {
-        DropdownMenuItem(
-            text = {
-                Text(
-                    text = stringResource(
-                        if (isAllSelected) {
-                            R.string.feature_archive_impl_clear_selection
-                        } else {
-                            R.string.feature_archive_impl_select_all
-                        },
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
-            shape = MenuDefaults.itemShape(0, 1).shape,
-            colors = MenuDefaults.itemVibrantColors(),
-            trailingContent = {
-                Icon(
-                    painter = painterResource(
-                        if (isAllSelected) {
-                            OopsIcons.CloseSmall
-                        } else {
-                            OopsIcons.DoneAll
-                        },
-                    ),
-                    contentDescription = null,
-                    modifier = Modifier.size(MenuDefaults.LeadingIconSize),
-                )
-            },
-            onClick = if (isAllSelected) onClearSelection else onSelectAll,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        if (isAllSelected) {
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        text = stringResource(R.string.feature_archive_impl_clear_selection),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+                shape = MenuDefaults.itemShape(0, 1).shape,
+                colors = MenuDefaults.itemVibrantColors(),
+                trailingContent = {
+                    Icon(
+                        painter = painterResource(OopsIcons.CloseSmall),
+                        contentDescription = null,
+                        modifier = Modifier.size(MenuDefaults.LeadingIconSize),
+                    )
+                },
+                onClick = onClearSelection,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else {
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        text = stringResource(R.string.feature_archive_impl_select_all),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+                shape = MenuDefaults.itemShape(0, 1).shape,
+                colors = MenuDefaults.itemVibrantColors(),
+                trailingContent = {
+                    Icon(
+                        painter = painterResource(OopsIcons.DoneAll),
+                        contentDescription = null,
+                        modifier = Modifier.size(MenuDefaults.LeadingIconSize),
+                    )
+                },
+                onClick = onSelectAll,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 

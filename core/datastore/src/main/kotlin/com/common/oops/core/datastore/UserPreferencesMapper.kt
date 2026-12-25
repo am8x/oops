@@ -256,7 +256,7 @@ internal fun UserPreferences.toUserData(): UserData {
         blockPrivateScreenshotsEnabled = if (this.hasBlockPrivateScreenshotsEnabled()) {
             this.blockPrivateScreenshotsEnabled
         } else {
-            true
+            false
         },
         cookieBannerModeNormal = this.cookieBannerModeNormal.toDomain(),
         cookieBannerModePrivate = this.cookieBannerModePrivate.toDomain(),
@@ -283,6 +283,11 @@ internal fun UserPreferences.toUserData(): UserData {
             .map(AdBlockerPolicy::normalizeHost)
             .filter { it.isNotBlank() }
             .toSet(),
+        deleteDownloadedFilesFromDevice = if (this.hasDeleteDownloadedFilesFromDevice()) {
+            this.deleteDownloadedFilesFromDevice
+        } else {
+            false
+        },
     )
 }
 

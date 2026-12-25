@@ -23,6 +23,7 @@ import com.common.oops.core.model.browser.BrowserExternalUriEvent
 import com.common.oops.core.model.browser.BrowserInteractionRequest
 import com.common.oops.core.model.browser.BrowserTabsSnapshot
 import com.common.oops.core.model.browser.ContextMenuTarget
+import com.common.oops.core.model.browser.NavigationTrigger
 import com.common.oops.core.model.browser.PersistedTab
 import com.common.oops.core.model.browser.SitePermissionEntry
 import com.common.oops.core.model.browser.SitePermissionScope
@@ -65,6 +66,13 @@ class FakeBrowserController @Inject constructor(
     val mutableActiveProgressState = MutableStateFlow(ActiveTabProgressState())
     override val activeProgressState: StateFlow<ActiveTabProgressState> = mutableActiveProgressState.asStateFlow()
 
+    var navigationFrameRenderedCount: Int = 0
+        private set
+
+    override fun onNavigationFrameRendered() {
+        navigationFrameRenderedCount++
+    }
+
     val mutableActiveLoadingTabId = MutableStateFlow<String?>(null)
     val activeLoadingTabId: StateFlow<String?> = mutableActiveLoadingTabId.asStateFlow()
 
@@ -103,6 +111,7 @@ class FakeBrowserController @Inject constructor(
     override val privateSessionEndedEvents: Flow<Unit> = _privateSessionEndedEvents.asSharedFlow()
 
     val loadedUrls = mutableListOf<String>()
+    val navigationTriggers = mutableListOf<Pair<String, NavigationTrigger>>()
     val openedUrls = mutableListOf<String>()
     val openedTabs = mutableListOf<OpenedTabCall>()
     val selectedTabCalls = mutableListOf<String>()
@@ -224,6 +233,11 @@ class FakeBrowserController @Inject constructor(
             )
         }
         return id
+    }
+
+    override fun navigate(url: String, trigger: NavigationTrigger) {
+        navigationTriggers += url to trigger
+        openUrlInActiveOrNewTab(url)
     }
 
     override fun openUrlInActiveOrNewTab(url: String) {

@@ -110,8 +110,11 @@ internal fun DownloadsListContent(
     val longClickHint = stringResource(R.string.feature_downloads_impl_select_item_hint)
     val deleteContentDescription = stringResource(R.string.feature_downloads_impl_delete)
     val deletePainter = painterResource(OopsIcons.Delete)
+    val closePainter = painterResource(OopsIcons.Close)
+    val moreVertPainter = painterResource(OopsIcons.MoreVert)
     val restColor = MaterialTheme.colorScheme.surfaceContainerHighest
     val dismissColor = MaterialTheme.colorScheme.errorContainer
+    val onErrorContainerColor = MaterialTheme.colorScheme.onErrorContainer
 
     Box(modifier = modifier.fillMaxSize()) {
         // Placed first for accessibility focus order before scrolling content.
@@ -239,10 +242,11 @@ internal fun DownloadsListContent(
                         contentType = { _, _ -> "download_item" },
                     ) { index, record ->
                         val dismissState = rememberSwipeToDismissBoxState()
-                        val itemShape = ListItemDefaults.segmentedShapes(
+                        val segmentedShapes = ListItemDefaults.segmentedShapes(
                             index = index,
                             count = section.records.size,
-                        ).shape
+                        )
+                        val itemShape = segmentedShapes.shape
                         val dismissDirection by remember(dismissState) {
                             derivedStateOf { dismissState.dismissDirection }
                         }
@@ -257,12 +261,12 @@ internal fun DownloadsListContent(
                                     SwipeToDismissBoxValue.EndToStart -> Alignment.CenterEnd
                                     SwipeToDismissBoxValue.Settled -> null
                                 }
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .clip(itemShape)
-                                        .drawBehind {
-                                            if (dismissState.dismissDirection != SwipeToDismissBoxValue.Settled) {
+                                if (alignment != null) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .clip(itemShape)
+                                            .drawBehind {
                                                 drawRect(
                                                     lerp(
                                                         restColor,
@@ -271,14 +275,12 @@ internal fun DownloadsListContent(
                                                     ),
                                                 )
                                             }
-                                        }
-                                        .padding(horizontal = 20.dp),
-                                ) {
-                                    if (alignment != null) {
+                                            .padding(horizontal = 20.dp),
+                                    ) {
                                         Icon(
                                             painter = deletePainter,
                                             contentDescription = deleteContentDescription,
-                                            tint = MaterialTheme.colorScheme.onErrorContainer,
+                                            tint = onErrorContainerColor,
                                             modifier = Modifier
                                                 .fillMaxSize()
                                                 .wrapContentSize(alignment)
@@ -310,6 +312,9 @@ internal fun DownloadsListContent(
                                 isSelectionMode = isSelectionMode,
                                 longClickLabel = longClickHint,
                                 progressFlow = progressFlow,
+                                segmentedShapes = segmentedShapes,
+                                closePainter = closePainter,
+                                moreVertPainter = moreVertPainter,
                                 onClick = {
                                     if (isSelectionMode) {
                                         onToggleSelection(record.id)

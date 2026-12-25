@@ -225,4 +225,8 @@ internal class OfflineFirstUserDataRepository @Inject constructor(
     override suspend fun setAdBlockSiteEnabled(host: String, enabled: Boolean) {
         oopsPreferencesDataSource.setAdBlockSiteEnabled(host, enabled)
     }
+
+    override suspend fun setDeleteDownloadedFilesFromDevice(enabled: Boolean) {
+        oopsPreferencesDataSource.setDeleteDownloadedFilesFromDevice(enabled)
+    }
 }

@@ -29,27 +29,19 @@ class PillGesturePolicyTest {
     @Test
     fun `thresholds are density aware`() {
         val highDensity = PillGesturePolicy.thresholds(Density(4f), touchSlopPx = 16f)
-        assertEquals(2.625f * 36f, thresholds.horizontalPx, absoluteTolerance = 0.01f)
         assertEquals(2.625f * 24f, thresholds.verticalUpPx, absoluteTolerance = 0.01f)
-        assertTrue(highDensity.horizontalPx > thresholds.horizontalPx)
         assertTrue(highDensity.verticalUpPx > thresholds.verticalUpPx)
     }
 
     @Test
-    fun `horizontal drag left and right decide adjacent tab switch only when enabled`() {
-        val leftPx = -thresholds.horizontalPx - 1f
-        val rightPx = thresholds.horizontalPx + 1f
+    fun `horizontal drags never decide page options`() {
         assertEquals(
-            PillGestureDecision.SwipeToAdjacentTab(next = true),
-            PillGesturePolicy.decide(leftPx, 0f, thresholds, swipeToAdjacentTabEnabled = true),
-        )
-        assertEquals(
-            PillGestureDecision.SwipeToAdjacentTab(next = false),
-            PillGesturePolicy.decide(rightPx, 0f, thresholds, swipeToAdjacentTabEnabled = true),
+            PillGestureDecision.None,
+            PillGesturePolicy.decide(-thresholds.verticalUpPx * 4f, 0f, thresholds),
         )
         assertEquals(
             PillGestureDecision.None,
-            PillGesturePolicy.decide(leftPx, 0f, thresholds, swipeToAdjacentTabEnabled = false),
+            PillGesturePolicy.decide(thresholds.verticalUpPx * 4f, 0f, thresholds),
         )
     }
 
@@ -57,11 +49,7 @@ class PillGesturePolicyTest {
     fun `below threshold drag and tap are not decisions`() {
         assertEquals(
             PillGestureDecision.None,
-            PillGesturePolicy.decide(thresholds.horizontalPx - 1f, 0f, thresholds, swipeToAdjacentTabEnabled = true),
-        )
-        assertEquals(
-            PillGestureDecision.None,
-            PillGesturePolicy.decide(0f, -thresholds.verticalUpPx + 1f, thresholds, swipeToAdjacentTabEnabled = true),
+            PillGesturePolicy.decide(0f, -thresholds.verticalUpPx + 1f, thresholds),
         )
         assertFalse(PillGesturePolicy.isDraggedBeyondSlop(2f, 2f, thresholds.touchSlopPx))
         assertTrue(PillGesturePolicy.isDraggedBeyondSlop(0f, -20f, thresholds.touchSlopPx))
@@ -71,23 +59,23 @@ class PillGesturePolicyTest {
     fun `upward drag opens page options while downward drag does not`() {
         assertEquals(
             PillGestureDecision.OpenPageOptions,
-            PillGesturePolicy.decide(4f, -thresholds.verticalUpPx - 2f, thresholds, swipeToAdjacentTabEnabled = true),
+            PillGesturePolicy.decide(4f, -thresholds.verticalUpPx - 2f, thresholds),
         )
         assertEquals(
             PillGestureDecision.None,
-            PillGesturePolicy.decide(4f, thresholds.verticalUpPx + 2f, thresholds, swipeToAdjacentTabEnabled = true),
+            PillGesturePolicy.decide(4f, thresholds.verticalUpPx + 2f, thresholds),
         )
     }
 
     @Test
-    fun `dominant axis wins and no double fire after decision`() {
+    fun `dominant axis wins`() {
         assertEquals(
-            PillGestureDecision.SwipeToAdjacentTab(next = true),
-            PillGesturePolicy.decide(-thresholds.horizontalPx - 5f, -10f, thresholds, swipeToAdjacentTabEnabled = true),
+            PillGestureDecision.None,
+            PillGesturePolicy.decide(-thresholds.verticalUpPx * 3f, -10f, thresholds),
         )
         assertEquals(
             PillGestureDecision.OpenPageOptions,
-            PillGesturePolicy.decide(10f, -thresholds.verticalUpPx - 5f, thresholds, swipeToAdjacentTabEnabled = true),
+            PillGesturePolicy.decide(10f, -thresholds.verticalUpPx - 5f, thresholds),
         )
     }
 

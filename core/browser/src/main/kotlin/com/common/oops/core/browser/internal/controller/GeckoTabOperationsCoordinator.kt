@@ -29,7 +29,10 @@ import com.common.oops.core.browser.internal.state.MultiTabStateStore
 import com.common.oops.core.browser.internal.state.TabRecord
 import com.common.oops.core.browser.internal.thumbnails.GeckoTabThumbnailHelper
 import com.common.oops.core.browser.internal.thumbnails.TabThumbnailStore
+import com.common.oops.core.model.browser.BrowserError
+import com.common.oops.core.model.browser.BrowserErrorType
 import com.common.oops.core.model.browser.BrowserTabsSnapshot
+import com.common.oops.core.model.browser.NavigationTrigger
 import com.common.oops.core.model.browser.PersistedTab
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -61,6 +64,7 @@ internal class GeckoTabOperationsCoordinator(
     override val tabsState: StateFlow<BrowserTabsSnapshot> = stateHolder.tabsState
 
     private val deferredUndoThumbnailIds = mutableSetOf<String>()
+    private val crashRecoveryAttemptsMs = HashMap<String, Long>()
 
     private data class CloseTabResult(
         val removed: TabRecord,
@@ -109,17 +113,22 @@ internal class GeckoTabOperationsCoordinator(
             Triple(record, isSelected, stateHolder.prepareSnapshotEmissionLocked())
         }
         stateHolder.publishSnapshotEmission(emission)
+        if (!url.isNullOrBlank()) {
+            navigationCoordinator.onNavigationRequested(created.id, NavigationTrigger.NewTabOpen)
+        }
 
         if (!url.isNullOrBlank() || effectiveSelect) {
             val session = acquireNewTabSession(created.id, !url.isNullOrBlank())
-            if (!url.isNullOrBlank() && session != null) {
-                mainThreadDispatcher.run { session.loadUri(url) }
-            }
             if (effectiveSelect) {
                 stateHolder.lifecycleCoordinator.onTabActivated(created.id, previousSelectedId)
             }
+            syncAttachedViewForTab(stateHolder.selectedTabId())
+            if (!url.isNullOrBlank() && session != null) {
+                mainThreadDispatcher.run { session.loadUri(url) }
+            }
+        } else {
+            syncAttachedViewForTab(stateHolder.selectedTabId())
         }
-        syncAttachedViewForTab(stateHolder.selectedTabId())
         return created.id
     }
 
@@ -134,9 +143,19 @@ internal class GeckoTabOperationsCoordinator(
     }
 
     override fun selectTab(tabId: String) {
+        selectTabInternal(tabId = tabId, capturePreviousThumbnail = true)
+    }
+
+    override fun selectTabWithoutThumbnailCapture(tabId: String) {
+        selectTabInternal(tabId = tabId, capturePreviousThumbnail = false)
+    }
+
+    private fun selectTabInternal(tabId: String, capturePreviousThumbnail: Boolean) {
         val previousSelectedId = stateHolder.selectedTabId()
         if (previousSelectedId != null && previousSelectedId != tabId) {
-            thumbnailHelper.capture(previousSelectedId)
+            if (capturePreviousThumbnail) {
+                thumbnailHelper.capture(previousSelectedId)
+            }
             val prev = synchronized(stateHolder.stateLock) {
                 stateHolder.stateStore.updateTab(previousSelectedId) { record ->
                     record.copy(
@@ -157,7 +176,11 @@ internal class GeckoTabOperationsCoordinator(
             val tab = stateHolder.stateStore.getTab(tabId)
             stateHolder.progressPublisher.onTabSelected(
                 tabId = tabId,
-                defaultHasPaintedFirstFrame = tab?.sessionState?.hasPaintedFirstFrame ?: true,
+                defaultHasPaintedFirstFrame = if (tab?.isCrashed == true) {
+                    false
+                } else {
+                    tab?.sessionState?.hasPaintedFirstFrame ?: true
+                },
             )
             tab to stateHolder.prepareSnapshotEmissionLocked()
         }
@@ -165,11 +188,120 @@ internal class GeckoTabOperationsCoordinator(
         if (selectedRecord != null) {
             privacyCoordinator.onTabSelected(tabId, SiteSecurityMapper.extractHost(selectedRecord.sessionState.currentUrl))
         }
-        if (selectedRecord != null && !selectedRecord.isCrashed) {
-            sessionFactory.acquireOrCreateSession(tabId)
-            stateHolder.lifecycleCoordinator.onTabActivated(tabId, previousSelectedId)
+        if (selectedRecord != null) {
+            if (selectedRecord.isCrashed) {
+                recoverCrashedTabIfNeeded(tabId)
+            } else {
+                sessionFactory.acquireOrCreateSession(tabId)
+                stateHolder.lifecycleCoordinator.onTabActivated(tabId, previousSelectedId)
+            }
         }
         sessionCoordinator.syncAttachedView(stateHolder.selectedTabId())
+    }
+
+    fun onAppForegrounded() {
+        stateHolder.updateAppForeground(true)
+        stateHolder.selectedTabId()?.let(::recoverCrashedTabIfNeeded)
+    }
+
+    fun onAppStopped() {
+        stateHolder.updateAppForeground(false)
+    }
+
+    /**
+     * Reloads a tab whose GeckoSession was crashed/killed (for example a renderer process
+     * reclaimed by the OS while the app sat in the background). Without this recovery the
+     * attached view is left empty and the user only sees a blank canvas.
+     */
+    fun recoverCrashedTabIfNeeded(tabId: String) {
+        val now = System.currentTimeMillis()
+        var emission: GeckoTabStateHolder.SnapshotEmission? = null
+        val urlToLoad = synchronized(stateHolder.stateLock) {
+            val record = stateHolder.stateStore.getTab(tabId) ?: return
+            if (!record.isCrashed) return
+            val url = record.sessionState.currentUrl
+            val lastAttemptAt = crashRecoveryAttemptsMs[tabId] ?: 0L
+            val canRetry = url.isNotBlank() &&
+                (lastAttemptAt == 0L || now - lastAttemptAt >= CRASH_RECOVERY_RETRY_WINDOW_MS)
+            if (url.isBlank()) {
+                stateHolder.stateStore.updateTab(tabId) {
+                    it.copy(
+                        isCrashed = false,
+                        sessionState = it.sessionState.copy(isCrashed = false),
+                    )
+                }
+                emission = stateHolder.prepareSnapshotEmissionLocked()
+                return@synchronized null
+            }
+            if (!canRetry) {
+                stateHolder.stateStore.updateTab(tabId) {
+                    it.copy(
+                        isCrashed = false,
+                        sessionState = it.sessionState.copy(
+                            isCrashed = false,
+                            error = BrowserError(failingUrl = url, type = BrowserErrorType.UNKNOWN),
+                        ),
+                    )
+                }
+                emission = stateHolder.prepareSnapshotEmissionLocked()
+                return@synchronized null
+            }
+            crashRecoveryAttemptsMs[tabId] = now
+            stateHolder.sessionHolders.getOrPut(tabId) { GeckoSessionHolder() }.apply {
+                awaitingExternalOpen = false
+                isInitialLoad = true
+            }
+            stateHolder.stateStore.updateTab(tabId) {
+                it.copy(
+                    isCrashed = false,
+                    sessionState = it.sessionState.copy(
+                        isCrashed = false,
+                        error = null,
+                    ),
+                )
+            }
+            emission = stateHolder.prepareSnapshotEmissionLocked()
+            url
+        }
+        emission?.let(stateHolder::publishSnapshotEmission)
+        val url = urlToLoad ?: return
+        stateHolder.progressPublisher.setHasPaintedFirstFrame(tabId, false) {
+            stateHolder.selectedTabId() == tabId
+        }
+        val session = sessionFactory.acquireOrCreateSession(
+            tabId = tabId,
+            skipFallbackLoad = true,
+            restoreSavedState = false,
+        )
+        if (session == null) {
+            var failureEmission: GeckoTabStateHolder.SnapshotEmission? = null
+            synchronized(stateHolder.stateLock) {
+                stateHolder.stateStore.updateTab(tabId) {
+                    it.copy(
+                        sessionState = it.sessionState.copy(
+                            isLoading = false,
+                            error = BrowserError(failingUrl = url, type = BrowserErrorType.UNKNOWN),
+                        ),
+                    )
+                }
+                failureEmission = stateHolder.prepareSnapshotEmissionLocked()
+            }
+            failureEmission?.let(stateHolder::publishSnapshotEmission)
+            stateHolder.progressPublisher.setHasPaintedFirstFrame(tabId, true) {
+                stateHolder.selectedTabId() == tabId
+            }
+            return
+        }
+        val selectedId = stateHolder.selectedTabId()
+        if (selectedId == tabId) {
+            stateHolder.lifecycleCoordinator.onTabActivated(tabId, null)
+        }
+        mainThreadDispatcher.run {
+            if (session.isOpen) {
+                session.loadUri(url)
+            }
+        }
+        sessionCoordinator.syncAttachedView(selectedId)
     }
 
     override fun closeTab(tabId: String, selectParentIfExists: Boolean): Boolean {
@@ -389,7 +521,7 @@ internal class GeckoTabOperationsCoordinator(
             for (item in items) {
                 deferredUndoThumbnailIds.remove(item.id)
                 stateHolder.sessionHolders[item.id] = GeckoSessionHolder(
-                    lastKnownSessionState = item.serializedSessionState,
+                    initialLastKnownSessionState = item.serializedSessionState,
                 )
             }
             val targetId = stateHolder.stateStore.selectedTabId
@@ -579,7 +711,7 @@ internal class GeckoTabOperationsCoordinator(
             for (tab in stateHolder.stateStore.tabs) {
                 if (!tab.serializedSessionState.isNullOrBlank()) {
                     stateHolder.sessionHolders[tab.id] = GeckoSessionHolder(
-                        lastKnownSessionState = tab.serializedSessionState,
+                        initialLastKnownSessionState = tab.serializedSessionState,
                     )
                 }
             }
@@ -603,3 +735,6 @@ internal class GeckoTabOperationsCoordinator(
         stateHolder.buildPersistedSnapshotLocked()
     }
 }
+
+/** Minimum spacing between automatic crash recoveries before showing an error instead of looping. */
+private const val CRASH_RECOVERY_RETRY_WINDOW_MS = 10_000L

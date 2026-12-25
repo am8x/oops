@@ -143,6 +143,21 @@ internal fun FindInPageBar(
 
     val contentColor = MaterialTheme.colorScheme.onSurface
     val subtleContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+    val textFieldColors = OutlinedTextFieldDefaults.colors(
+        focusedContainerColor = Color.Transparent,
+        unfocusedContainerColor = Color.Transparent,
+        disabledContainerColor = Color.Transparent,
+        focusedBorderColor = Color.Transparent,
+        unfocusedBorderColor = Color.Transparent,
+        disabledBorderColor = Color.Transparent,
+        focusedTextColor = contentColor,
+        unfocusedTextColor = contentColor,
+        focusedPlaceholderColor = subtleContentColor,
+        unfocusedPlaceholderColor = subtleContentColor,
+        cursorColor = primaryColor,
+    )
     val status = FindInPageStatusFormatter.format(state)
     val statusText = when (status) {
         FindInPageStatus.None -> null
@@ -179,7 +194,7 @@ internal fun FindInPageBar(
     ) {
         Surface(
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            color = containerColor,
             contentColor = contentColor,
             modifier = Modifier.weight(1f),
         ) {
@@ -193,19 +208,7 @@ internal fun FindInPageBar(
                     },
                 lineLimits = TextFieldLineLimits.SingleLine,
                 shape = CircleShape,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent,
-                    disabledContainerColor = Color.Transparent,
-                    focusedBorderColor = Color.Transparent,
-                    unfocusedBorderColor = Color.Transparent,
-                    disabledBorderColor = Color.Transparent,
-                    focusedTextColor = contentColor,
-                    unfocusedTextColor = contentColor,
-                    focusedPlaceholderColor = subtleContentColor,
-                    unfocusedPlaceholderColor = subtleContentColor,
-                    cursorColor = MaterialTheme.colorScheme.primary,
-                ),
+                colors = textFieldColors,
                 labelPosition = TextFieldLabelPosition.Inside(),
                 placeholder = {
                     Text(text = stringResource(R.string.feature_browser_impl_find_placeholder))
@@ -254,7 +257,7 @@ internal fun FindInPageBar(
         )
         Surface(
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            color = containerColor,
             contentColor = contentColor,
             modifier = Modifier.size(closeButtonSize),
         ) {

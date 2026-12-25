@@ -49,6 +49,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -56,6 +57,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -66,7 +68,6 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -81,13 +82,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import com.common.oops.core.designsystem.component.LocalAtmosphereFlowController
 import com.common.oops.core.designsystem.component.OopsAtmosphericBackdrop
-import com.common.oops.core.designsystem.component.fluid.LocalFluidBackdropController
+import com.common.oops.core.designsystem.component.rememberIsDarkThemeSurface
 import com.common.oops.core.designsystem.icon.OopsIcons
 import com.common.oops.core.designsystem.theme.OopsTheme
 import com.common.oops.core.designsystem.theme.ThemePreviews
 import com.common.oops.core.model.browser.TabSummary
-import com.common.oops.core.ui.AtmosphericSystemBarsEffect
 import com.common.oops.core.ui.DevicePreviews
 import com.common.oops.core.ui.LocalBrowserNavAnimatedVisibilityScope
 import com.common.oops.core.ui.LocalSuppressBrowserSharedTransition
@@ -104,13 +105,10 @@ import com.common.oops.feature.tabs.impl.components.TabPreviewCard
 import com.common.oops.feature.tabs.impl.components.TabsGatherClearAllHintOverlay
 import com.common.oops.feature.tabs.impl.components.directionalTabCardEnterExitModifier
 import com.common.oops.feature.tabs.impl.components.rememberTabGatherCoordinator
-import com.common.oops.feature.tabs.impl.components.rememberTabsFluidCouplingState
 import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlin.math.abs
 
 private val SwitcherBottomChromeClearance = 64.dp
@@ -135,9 +133,7 @@ internal fun TabsRoute(
 
                 TabsEvent.ShowUndoSnackbar -> {
                     launch(start = CoroutineStart.UNDISPATCHED) {
-                        val undone = withContext(NonCancellable) {
-                            latestOnShowUndoSnackbar(tabClosedMessage, undoLabel)
-                        }
+                        val undone = latestOnShowUndoSnackbar(tabClosedMessage, undoLabel)
                         if (undone) {
                             viewModel.onUndoClose()
                         } else {
@@ -210,53 +206,42 @@ internal fun TabsSheetScreen(
         }
     }
 
-    LaunchedEffect(readyState.tabs.isEmpty()) {
-        if (readyState.tabs.isEmpty()) {
+    SideEffect {
+        if (readyState.tabs.isEmpty() && gatherCoordinator.gatherState !is TabGatherGestureState.Resting) {
             gatherCoordinator.gatherState = TabGatherGestureState.Resting
+        }
+    }
+
+    var hadTabsInSwitcherBefore by rememberSaveable { mutableStateOf(readyState.tabs.isNotEmpty()) }
+    var animateEmptyEmblemEntry by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(readyState.tabs.isNotEmpty()) {
+        if (readyState.tabs.isNotEmpty()) {
+            if (!hadTabsInSwitcherBefore) hadTabsInSwitcherBefore = true
+            if (animateEmptyEmblemEntry) animateEmptyEmblemEntry = false
+        } else if (hadTabsInSwitcherBefore) {
+            hadTabsInSwitcherBefore = false
+            animateEmptyEmblemEntry = true
         }
     }
 
     val isPrivateActive = remember(displayTabs, activeTransitionTabId) {
         displayTabs.firstOrNull { it.id == activeTransitionTabId }?.isPrivate == true
     }
+    val isDarkSurface = rememberIsDarkThemeSurface()
+    val useDarkBackdrop = isDarkSurface
 
-    val isInspectionMode = LocalInspectionMode.current
-    if (!isInspectionMode) {
-        AtmosphericSystemBarsEffect()
-    }
-    val fluidController = LocalFluidBackdropController.current
-    val tabsFluidCoupling = rememberTabsFluidCouplingState()
-
-    LaunchedEffect(gatherCoordinator, fluidController) {
-        if (fluidController == null) return@LaunchedEffect
-        snapshotFlow {
-            if (gatherCoordinator.gatherState is TabGatherGestureState.Gathered) {
-                gatherCoordinator.gatherDragY
-            } else {
-                gatherCoordinator.gatherReleaseAnimY.value
-            }
-        }.collect { offsetY ->
-            val currentGatherState = gatherCoordinator.gatherState
-            if (currentGatherState is TabGatherGestureState.Resting && offsetY == 0f) {
-                tabsFluidCoupling.resetGatherBaseline()
-            } else {
-                tabsFluidCoupling.onGatherOffsetChanged(
-                    fluidController = fluidController,
-                    offsetY = offsetY,
-                    isClearingAll = currentGatherState is TabGatherGestureState.ClearingAll,
-                )
-            }
-        }
-    }
+    // Status and navigation bar icon appearance is owned centrally by MainActivity so transient
+    // route changes never restore a stale light/dark icon style.
+    val flowController = LocalAtmosphereFlowController.current
+    var viewportWidthPx by remember { mutableIntStateOf(0) }
+    var viewportHeightPx by remember { mutableIntStateOf(0) }
 
     Box(
         modifier = modifier
             .fillMaxSize()
             .onSizeChanged { layoutSize ->
-                tabsFluidCoupling.updateViewport(
-                    widthPx = layoutSize.width.toFloat(),
-                    heightPx = layoutSize.height.toFloat(),
-                )
+                viewportWidthPx = layoutSize.width
+                viewportHeightPx = layoutSize.height
             }
             .clickable(
                 interactionSource = backgroundInteraction,
@@ -268,16 +253,18 @@ internal fun TabsSheetScreen(
         OopsAtmosphericBackdrop(
             modifier = Modifier.fillMaxSize(),
             isPrivateTintActive = isPrivateActive,
+            isDarkSurface = isDarkSurface,
         )
 
         if (displayTabs.isEmpty()) {
             if (!hideEmptyStageForClosing && readyState.tabs.isEmpty()) {
                 OopsNoOpenTabsStage(
-                    animateLogoEntry = false,
+                    animateLogoEntry = animateEmptyEmblemEntry,
                     emblemContentDescription = stringResource(R.string.feature_tabs_impl_oops_emblem_description),
                     bottomChromeClearance = SwitcherBottomChromeClearance * 0.5f,
                     renderBackdrop = false,
-                    applySystemBarsEffect = false,
+                    isPrivateTintActive = isPrivateActive,
+                    onEmblemEntryConsumed = { animateEmptyEmblemEntry = false },
                 )
             }
         } else {
@@ -346,28 +333,41 @@ internal fun TabsSheetScreen(
                             ?: displayTabs.lastIndex
                     }
                     val pagerState = rememberPagerState(initialPage = selectedIndex) { displayTabs.size }
+                    val activeLoadingTabIdState = activeLoadingTabId.collectAsStateWithLifecycle()
+                    val activeLoadingTabIdProvider = remember(activeLoadingTabIdState) {
+                        { activeLoadingTabIdState.value }
+                    }
                     val chromeHaptics = rememberOopsChromeHaptics()
                     val latestDisplayTabs by rememberUpdatedState(displayTabs)
                     LaunchedEffect(pagerState, chromeHaptics) {
                         var lastScrollTabId = latestDisplayTabs.getOrNull(pagerState.currentPage)?.id
-                        snapshotFlow {
-                            val currentId = latestDisplayTabs.getOrNull(pagerState.currentPage)?.id
-                            pagerState.isScrollInProgress to currentId
-                        }.collect { (isScrolling, currentId) ->
+                        snapshotFlow { pagerState.currentPage }.collect { pageIndex ->
+                            val currentId = latestDisplayTabs.getOrNull(pageIndex)?.id
                             if (currentId != null && currentId != lastScrollTabId) {
-                                if (isScrolling) {
+                                if (pagerState.isScrollInProgress) {
                                     chromeHaptics.performTabScrollTick()
                                 }
                                 lastScrollTabId = currentId
                             }
                         }
                     }
-                    LaunchedEffect(pagerState, fluidController, slotStridePx) {
-                        if (fluidController == null || slotStridePx <= 0f) return@LaunchedEffect
+                    LaunchedEffect(pagerState, flowController, slotStridePx) {
+                        if (flowController == null || slotStridePx <= 0f) return@LaunchedEffect
+                        var lastScrollPx = (pagerState.currentPage + pagerState.currentPageOffsetFraction) * slotStridePx
                         snapshotFlow {
                             (pagerState.currentPage + pagerState.currentPageOffsetFraction) * slotStridePx
                         }.collect { scrollPx ->
-                            tabsFluidCoupling.onPagerScrollChanged(fluidController, scrollPx)
+                            val dx = -(scrollPx - lastScrollPx)
+                            lastScrollPx = scrollPx
+                            if (viewportWidthPx > 0 && viewportHeightPx > 0 && abs(dx) > 0.5f) {
+                                flowController.addImpulse(
+                                    deltaX = dx,
+                                    deltaY = 0f,
+                                    viewportWidthPx = viewportWidthPx.toFloat(),
+                                    viewportHeightPx = viewportHeightPx.toFloat(),
+                                    strength = 0.55f,
+                                )
+                            }
                         }
                     }
                     val closingReflowOffsetX = remember { Animatable(0f) }
@@ -554,7 +554,8 @@ internal fun TabsSheetScreen(
                                 tab = tab,
                                 isSelected = tab.id == activeTransitionTabId,
                                 metrics = metrics,
-                                activeLoadingTabIdFlow = activeLoadingTabId,
+                                activeLoadingTabIdProvider = activeLoadingTabIdProvider,
+                                useDarkBackdrop = useDarkBackdrop,
                                 headerAlpha = headerAlphaProvider,
                                 isPagerScrolling = isPagerScrollingProvider,
                                 onClick = onCardClick,
@@ -563,8 +564,6 @@ internal fun TabsSheetScreen(
                                 onGatherStart = onCardGatherStart,
                                 onGatherDrag = onCardGatherDrag,
                                 onGatherRelease = onCardGatherRelease,
-                                fluidController = fluidController,
-                                tabsFluidCoupling = tabsFluidCoupling,
                                 context = hoistedContext,
                                 density = hoistedDensity,
                                 haptic = hoistedHaptic,
@@ -588,6 +587,7 @@ internal fun TabsSheetScreen(
                         statusBarTopPx = statusBarTopPx,
                         anchorCardHeightPxProvider = { anchorCardHeightPx },
                         fallbackCardHeightPx = fallbackCardHeightPx,
+                        useDarkBackdrop = useDarkBackdrop,
                     )
                 }
 

@@ -17,24 +17,51 @@ package com.common.oops.feature.browser.impl
 
 import com.common.oops.core.domain.GetPartitionedTabsUseCase
 import com.common.oops.core.model.browser.BrowserTabsSnapshot
+import com.common.oops.core.model.browser.PreviewContinuityRecord
 import com.common.oops.core.model.browser.TabSummary
 import com.common.oops.core.model.data.AutoArchiveDuration
+import com.common.oops.feature.browser.impl.components.chrome.StackedPreviewSlots
+import com.common.oops.feature.browser.impl.components.chrome.buildStackedPreviewSlots
 
 /**
- * Selects up to two preview tabs (previous most recent + active) for the persistent bottom bar stack.
+ * Delegates to the fixed two-slot [buildStackedPreviewSlots] policy so every call returns exactly
+ * `front` and `back` roles (no list-size branching for zero/one/two tabs).
  */
 internal fun selectBottomBarPreviews(
     tabs: List<TabSummary>,
     selectedTabId: String?,
-): List<TabSummary> {
-    if (tabs.isEmpty()) return emptyList()
-    if (tabs.size == 1) return listOf(tabs.first())
-    val front = tabs.firstOrNull { it.id == selectedTabId } ?: tabs.last()
-    val back = tabs
-        .asSequence()
-        .filterNot { it.id == front.id }
-        .maxByOrNull { it.lastAccessedAtEpochMs }
-    return listOfNotNull(back, front)
+    previewContinuity: (tabId: String) -> PreviewContinuityRecord? = { null },
+    isPrivateMode: Boolean = false,
+): StackedPreviewSlots = buildStackedPreviewSlots(
+    tabs = tabs,
+    selectedTabId = selectedTabId,
+    previewContinuity = previewContinuity,
+    isPrivateMode = isPrivateMode,
+)
+
+/**
+ * Resolves the adjacent visible tab for a horizontal bottom-bar swipe, mirroring Firefox's
+ * `ToolbarGestureHandler`: only tabs in the active tab's privacy group are eligible and the list
+ * does not wrap at either end.
+ */
+internal fun resolveAdjacentTab(
+    snapshot: BrowserTabsSnapshot,
+    autoArchiveDuration: AutoArchiveDuration,
+    currentIsPrivate: Boolean,
+    next: Boolean,
+    getPartitionedTabs: GetPartitionedTabsUseCase,
+): TabSummary? {
+    val partitioned = getPartitionedTabs(
+        snapshot = snapshot,
+        autoArchiveDuration = autoArchiveDuration,
+    )
+    val tabs = if (currentIsPrivate) partitioned.privateTabs else partitioned.activeTabs
+    if (tabs.size <= 1) return null
+    val selectedId = partitioned.selectedTabId ?: snapshot.selectedTabId ?: return null
+    val currentIndex = tabs.indexOfFirst { it.id == selectedId }
+    if (currentIndex < 0) return null
+    val targetIndex = if (next) currentIndex + 1 else currentIndex - 1
+    return tabs.getOrNull(targetIndex)
 }
 
 internal fun selectAdjacentTabId(
@@ -43,19 +70,10 @@ internal fun selectAdjacentTabId(
     isPrivate: Boolean,
     next: Boolean,
     getPartitionedTabs: GetPartitionedTabsUseCase,
-): String? {
-    val partitioned = getPartitionedTabs(
-        snapshot = snapshot,
-        autoArchiveDuration = autoArchiveDuration,
-    )
-    val tabs = if (isPrivate) partitioned.privateTabs else partitioned.activeTabs
-    if (tabs.size <= 1) return null
-    val currentIndex = tabs.indexOfFirst { it.id == partitioned.selectedTabId }
-    if (currentIndex < 0) return null
-    val targetIndex = if (next) {
-        (currentIndex + 1) % tabs.size
-    } else {
-        (currentIndex - 1 + tabs.size) % tabs.size
-    }
-    return tabs[targetIndex].id
-}
+): String? = resolveAdjacentTab(
+    snapshot = snapshot,
+    autoArchiveDuration = autoArchiveDuration,
+    currentIsPrivate = isPrivate,
+    next = next,
+    getPartitionedTabs = getPartitionedTabs,
+)?.id

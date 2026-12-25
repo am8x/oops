@@ -134,6 +134,13 @@ fun BangTriggerBadge(
     trigger: String,
     modifier: Modifier = Modifier,
 ) {
+    val labelStyle = MaterialTheme.typography.labelMedium
+    val badgeStyle = remember(labelStyle) {
+        labelStyle.copy(
+            fontFamily = FontFamily.Monospace,
+            fontWeight = FontWeight.SemiBold,
+        )
+    }
     Surface(
         shape = CircleShape,
         color = MaterialTheme.colorScheme.secondaryContainer,
@@ -142,10 +149,7 @@ fun BangTriggerBadge(
     ) {
         Text(
             text = "!$trigger",
-            style = MaterialTheme.typography.labelMedium.copy(
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.SemiBold,
-            ),
+            style = badgeStyle,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
         )
     }

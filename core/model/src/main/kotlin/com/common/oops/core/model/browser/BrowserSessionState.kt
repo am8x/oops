@@ -40,6 +40,7 @@ data class ActiveTabProgressState(
     val progress: Int = 0,
     val hasPaintedFirstFrame: Boolean = true,
     val pagePaintSequence: Int = 0,
+    val feedback: NavigationFeedbackState = NavigationFeedbackState(),
 )
 
 data class ActiveTabNavigationState(

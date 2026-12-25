@@ -20,21 +20,127 @@
     android:height="108dp"
     android:viewportWidth="512"
     android:viewportHeight="512">
-    <!-- Oops v1.18 Option A — Baby Sky Gradient Background (#A2D2FF -> #6BB2FA) -->
+
+    <!-- Lore v1.18 - V2 Option_T_Aurora_Twilight Backdrop (Pure Vector) -->
+
+    <!-- Base linear gradient: #192859 -> #5D427A -> #B86F9A -->
     <path android:pathData="M0,0h512v512h-512z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:endX="440"
-                android:endY="470"
-                android:startX="120"
-                android:startY="60"
+                android:endX="71.85"
+                android:endY="433.83"
+                android:startX="440.15"
+                android:startY="78.17"
                 android:type="linear">
-                <item
-                    android:color="#FFA2D2FF"
-                    android:offset="0.0" />
-                <item
-                    android:color="#FF6BB2FA"
-                    android:offset="1.0" />
+                <item android:color="#FF192859" android:offset="0" />
+                <item android:color="#FF5D427A" android:offset="0.54" />
+                <item android:color="#FFB86F9A" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- BG_Glow_Sky -->
+    <path android:pathData="M0,0h512v512h-512z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="90.0"
+                android:centerY="70.0"
+                android:gradientRadius="280.0"
+                android:type="radial">
+                <item android:color="#42A2D2FF" android:offset="0" />
+                <item android:color="#13A2D2FF" android:offset="0.55" />
+                <item android:color="#00A2D2FF" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- BG_Glow_Blush -->
+    <path android:pathData="M0,0h512v512h-512z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="445.0"
+                android:centerY="445.0"
+                android:gradientRadius="260.0"
+                android:type="radial">
+                <item android:color="#42FFAFCC" android:offset="0" />
+                <item android:color="#13FFAFCC" android:offset="0.55" />
+                <item android:color="#00FFAFCC" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- BG_Glow_Aqua -->
+    <path android:pathData="M0,0h512v512h-512z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="410.0"
+                android:centerY="30.0"
+                android:gradientRadius="220.0"
+                android:type="radial">
+                <item android:color="#24BDE0FE" android:offset="0" />
+                <item android:color="#08BDE0FE" android:offset="0.55" />
+                <item android:color="#00BDE0FE" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- BG_Glow_Center -->
+    <path android:pathData="M0,0h512v512h-512z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="256.0"
+                android:centerY="238.0"
+                android:gradientRadius="180.0"
+                android:type="radial">
+                <item android:color="#2ECDB4DB" android:offset="0" />
+                <item android:color="#0ACDB4DB" android:offset="0.55" />
+                <item android:color="#00CDB4DB" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- BG_Depth_Vignette -->
+    <path android:pathData="M0,0h512v512h-512z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="410.0"
+                android:centerY="450.0"
+                android:gradientRadius="290.0"
+                android:type="radial">
+                <item android:color="#420B1020" android:offset="0" />
+                <item android:color="#110B1020" android:offset="0.6" />
+                <item android:color="#000B1020" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- BG_Satin_Sheen -->
+    <path android:pathData="M0,0h512v512h-512z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="65.75"
+                android:endY="427.3"
+                android:startX="446.25"
+                android:startY="84.7"
+                android:type="linear">
+                <item android:color="#14FFFFFF" android:offset="0" />
+                <item android:color="#00FFFFFF" android:offset="0.5" />
+                <item android:color="#1A192859" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- BG_Mark_Halo -->
+    <path android:pathData="M0,0h512v512h-512z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="256.0"
+                android:centerY="242.0"
+                android:gradientRadius="160.0"
+                android:type="radial">
+                <item android:color="#29F4E8FF" android:offset="0" />
+                <item android:color="#09F4E8FF" android:offset="0.55" />
+                <item android:color="#00F4E8FF" android:offset="1" />
             </gradient>
         </aapt:attr>
     </path>

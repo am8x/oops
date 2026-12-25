@@ -34,7 +34,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -51,6 +50,7 @@ import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -120,7 +120,8 @@ internal fun SettingsIconBadge(
     val resolvedContainerColor: Color
     val resolvedContentColor: Color
     if (seedColor != null) {
-        val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+        val backgroundColor = MaterialTheme.colorScheme.background
+        val isDark = remember(backgroundColor) { backgroundColor.luminance() < 0.5f }
         val pair = SettingsBadgeSeeds.pairFor(seedColor)
         resolvedContainerColor = pair?.containerColor(isDark) ?: containerColor
         resolvedContentColor = pair?.contentColor(isDark) ?: contentColor
@@ -237,25 +238,12 @@ internal fun SettingsSubPageScaffold(
                 navigationIcon = {
                     if (navigationIcon != null) {
                         navigationIcon()
-                    } else if (!isRoot) {
+                    } else {
                         SettingsTooltipIconButton(
                             iconRes = OopsIcons.ArrowBack,
                             contentDescription = stringResource(R.string.feature_settings_impl_navigate_back),
                             onClick = onNavigateBack,
                         )
-                    }
-                },
-                actions = {
-                    if (isRoot) {
-                        FilledTonalIconButton(
-                            onClick = onNavigateBack,
-                            modifier = Modifier.padding(start = 4.dp, end = 8.dp),
-                        ) {
-                            Icon(
-                                painter = painterResource(OopsIcons.Close),
-                                contentDescription = stringResource(R.string.feature_settings_impl_navigate_back),
-                            )
-                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(

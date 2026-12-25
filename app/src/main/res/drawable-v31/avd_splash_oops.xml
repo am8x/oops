@@ -16,37 +16,14 @@
 -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:drawable="@drawable/vd_splash_oops">
-    <target
-        android:name="gooey_root"
-        android:animation="@animator/splash_gooey_scale" />
-    <target
-        android:name="gooey_base"
-        android:animation="@animator/splash_gooey_base_reveal" />
-    <target
-        android:name="shadow_ambient_group"
-        android:animation="@animator/splash_shadow_ambient_lift" />
-    <target
-        android:name="shadow_ambient"
-        android:animation="@animator/splash_shadow_reveal" />
-    <target
-        android:name="shadow_contact_group"
-        android:animation="@animator/splash_shadow_contact_lift" />
-    <target
-        android:name="shadow_contact"
-        android:animation="@animator/splash_shadow_reveal" />
-    <target
-        android:name="pillow_occlusion_group"
-        android:animation="@animator/splash_pillow_occlusion_shift" />
-    <target
-        android:name="pillow_occlusion"
-        android:animation="@animator/splash_pillow_occlusion_reveal" />
-    <target
-        android:name="pillow_contour_group"
-        android:animation="@animator/splash_pillow_contour_shift" />
-    <target
-        android:name="pillow_bottom_contour"
-        android:animation="@animator/splash_pillow_contour_reveal" />
-    <target
-        android:name="gooey_crisp_rim"
-        android:animation="@animator/splash_rim_reveal" />
+    <target android:name="splash_root" android:animation="@animator/splash_sk02_root_enter" />
+    <target android:name="shadow_main_group" android:animation="@animator/splash_sk02_shadow_main" />
+    <target android:name="shadow_contact_group" android:animation="@animator/splash_sk02_shadow_contact" />
+    <target android:name="sparkle_group" android:animation="@animator/splash_sk02_sparkle_pop" />
+    <target android:name="arc_bloom_rose" android:animation="@animator/splash_sk02_bloom_fade" />
+    <target android:name="arc_bloom_ice" android:animation="@animator/splash_sk02_bloom_fade_delayed" />
+    <target android:name="arc_pearl_halo" android:animation="@animator/splash_sk02_bloom_fade" />
+    <target android:name="spark_bloom_rose" android:animation="@animator/splash_sk02_bloom_fade" />
+    <target android:name="spark_bloom_ice" android:animation="@animator/splash_sk02_bloom_fade_delayed" />
+    <target android:name="spark_pearl_halo" android:animation="@animator/splash_sk02_bloom_fade" />
 </animated-vector>

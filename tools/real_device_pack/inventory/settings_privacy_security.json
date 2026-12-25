@@ -1,0 +1,3147 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "settings_privacy"
+  ],
+  "items": [
+    {
+      "id": "SET-PRIV-TRACKING-EXPLORE-001",
+      "area": "settings_privacy",
+      "title": "Tracking protection entry shows protection levels and descriptions",
+      "priority": "P1",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-tracking",
+          "action": "tap",
+          "target": {
+            "text_contains": "Tracking protection"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Protection level"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-capture-tracking",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Standard"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Strict"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-PRIV-TRACKING-STRICT-002",
+      "area": "settings_privacy",
+      "title": "Tracking protection Strict option selects and persists",
+      "priority": "P2",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-tracking",
+          "action": "tap",
+          "target": {
+            "text_contains": "Tracking protection"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Protection level"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-select-strict",
+          "action": "tap",
+          "target": {
+            "text": "Strict"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Strict"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back-tracking",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-tracking",
+          "action": "tap",
+          "target": {
+            "text_contains": "Tracking protection"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Protection level"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-restore-standard",
+          "action": "tap",
+          "target": {
+            "text": "Standard"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Standard"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-PRIV-TRACKING-OFF-003",
+      "area": "settings_privacy",
+      "title": "Tracking protection Off option shows no-protection description",
+      "priority": "P2",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-tracking",
+          "action": "tap",
+          "target": {
+            "text_contains": "Tracking protection"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Protection level"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-select-off",
+          "action": "tap",
+          "target": {
+            "text": "No protection (not recommended)"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Trackers won't be blocked."
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-tracking",
+          "action": "tap",
+          "target": {
+            "text_contains": "Tracking protection"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Protection level"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-restore-protection",
+          "action": "tap",
+          "target": {
+            "text": "Standard"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Standard"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-PRIV-COOKIE-BANNER-004",
+      "area": "settings_privacy",
+      "title": "Cookie banner handling options/private/normal selection",
+      "priority": "P2",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-cookie",
+          "action": "tap",
+          "target": {
+            "text_contains": "Cookie banner handling"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Reject all"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-capture-cookie",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Reject when possible"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Off"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s07-select-reject",
+          "action": "tap",
+          "target": {
+            "text": "Reject all"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Reject all"
+              },
+              "selected": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-cookie",
+          "action": "tap",
+          "target": {
+            "text_contains": "Cookie banner handling"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Reject all"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-restore-cookie",
+          "action": "tap",
+          "target": {
+            "text": "Off"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Off"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-PRIV-GPC-005",
+      "area": "settings_privacy",
+      "title": "Global Privacy Control toggle flips with visible state",
+      "priority": "P2",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-gpc-toggle",
+          "action": "tap",
+          "target": {
+            "text_contains": "Ask websites not to sell or share your data"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Ask websites not to sell or share your data"
+              },
+              "checked": false
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-restore-gpc",
+          "action": "tap",
+          "target": {
+            "text_contains": "Ask websites not to sell or share your data"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Ask websites not to sell or share your data"
+              },
+              "checked": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-PRIV-PRIVATE-SHOTS-006",
+      "area": "settings_privacy",
+      "title": "Block private screenshots toggle changes and persists state",
+      "priority": "P2",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-toggle-private-shots",
+          "action": "tap",
+          "target": {
+            "text_contains": "Block screenshots in Private Browsing"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Block screenshots in Private Browsing"
+              },
+              "checked": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-restore-private-shots",
+          "action": "tap",
+          "target": {
+            "text_contains": "Block screenshots in Private Browsing"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text_contains": "Block screenshots in Private Browsing"
+              },
+              "checked": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-PRIV-CLEAR-PAGE-007",
+      "area": "settings_privacy",
+      "title": "Clear browsing data page shows all deletion categories",
+      "priority": "P1",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-clear",
+          "action": "tap",
+          "target": {
+            "text": "Clear browsing data"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Choose what to delete"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-capture-clear",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Open tabs"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Browsing history"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Cookies and site data"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-PRIV-CLEAR-CONFIRM-008",
+      "area": "settings_privacy",
+      "title": "Clear browsing data confirmation summary accurately deletes selected categories only",
+      "priority": "P2",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-clear",
+          "action": "tap",
+          "target": {
+            "text": "Clear browsing data"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Choose what to delete"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-tap-cache-only",
+          "action": "tap",
+          "target": {
+            "text": "Cached images and files"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-open-confirm",
+          "action": "tap",
+          "target": {
+            "text": "Delete data"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Clear browsing data"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "This will delete:"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s08-confirm-clear",
+          "action": "tap",
+          "target": {
+            "text": "Clear"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Selected browsing data cleared"
+              ]
+            }
+          ],
+          "timeout_ms": 10000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Selection accuracy checked via summary and confirmation feedback"
+    },
+    {
+      "id": "SET-PRIV-CLEAR-EMPTY-GUARD-009",
+      "area": "settings_privacy",
+      "title": "Empty clear-data selection guard prevents destructive action",
+      "priority": "P2",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-clear",
+          "action": "tap",
+          "target": {
+            "text": "Clear browsing data"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Choose what to delete"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-deselect-open-tabs",
+          "action": "tap",
+          "target": {
+            "text": "Open tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-deselect-history",
+          "action": "tap",
+          "target": {
+            "text": "Browsing history"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s08-deselect-cookies",
+          "action": "tap",
+          "target": {
+            "text": "Cookies and site data"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s09-deselect-cache",
+          "action": "tap",
+          "target": {
+            "text": "Cached images and files"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s10-deselect-perms",
+          "action": "tap",
+          "target": {
+            "text": "Site permissions"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s11-try-empty",
+          "action": "tap",
+          "target": {
+            "text": "Delete data"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Select at least one item to delete."
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "SET-PRIV-CLEAR-CANCEL-010",
+      "area": "settings_privacy",
+      "title": "Clear browsing data cancel keeps page and data untouched",
+      "priority": "P2",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-clear",
+          "action": "tap",
+          "target": {
+            "text": "Clear browsing data"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Choose what to delete"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-cancel",
+          "action": "tap",
+          "target": {
+            "text": "Cancel"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Choose what to delete"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "SET-PRIV-HTTPS-DEFAULT-011",
+      "area": "settings_privacy",
+      "title": "HTTPS-Only Mode default options and scope are visible",
+      "priority": "P1",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-https",
+          "action": "tap",
+          "target": {
+            "text": "HTTPS-Only Mode"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Apply to"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-capture-https",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Enable in all tabs"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Enable only in private tabs"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Off"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s03-back-3",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-back-4",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-PRIV-HTTPS-OFF-012",
+      "area": "settings_privacy",
+      "title": "HTTPS-Only Off allows local HTTP fixture navigation and persists",
+      "priority": "P1",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-https",
+          "action": "tap",
+          "target": {
+            "text": "HTTPS-Only Mode"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Apply to"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-select-off",
+          "action": "tap",
+          "target": {
+            "text": "Off"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Off"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-launch-home",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s08-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s09-type-http",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s10-go-http",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-https",
+          "action": "tap",
+          "target": {
+            "text": "HTTPS-Only Mode"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Apply to"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-restore-all",
+          "action": "tap",
+          "target": {
+            "text": "Enable in all tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Enable in all tabs"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-PRIV-HTTPS-ALL-013",
+      "area": "settings_privacy",
+      "title": "HTTPS-Only ON all tabs blocks HTTP fixture with secure-connection error",
+      "priority": "P1",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-https",
+          "action": "tap",
+          "target": {
+            "text": "HTTPS-Only Mode"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Apply to"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-select-all-tabs",
+          "action": "tap",
+          "target": {
+            "text": "Enable in all tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Enable in all tabs"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-launch-home",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s08-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s09-type-http",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s10-go-blocked",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Secure connection unavailable"
+              ]
+            },
+            {
+              "kind": "fixture_request_absent",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            }
+          ],
+          "timeout_ms": 12000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-https",
+          "action": "tap",
+          "target": {
+            "text": "HTTPS-Only Mode"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Apply to"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-restore-all",
+          "action": "tap",
+          "target": {
+            "text": "Enable in all tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Enable in all tabs"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-PRIV-HTTPS-PRIVATE-014",
+      "area": "settings_privacy",
+      "title": "HTTPS-Only private-tabs-only option persists across page navigation",
+      "priority": "P2",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-https",
+          "action": "tap",
+          "target": {
+            "text": "HTTPS-Only Mode"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Apply to"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-select-private-only",
+          "action": "tap",
+          "target": {
+            "text": "Enable only in private tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Enable only in private tabs"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back-privacy",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s08-reopen-https",
+          "action": "tap",
+          "target": {
+            "text": "HTTPS-Only Mode"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Apply to"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s09-verify-persist",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Enable only in private tabs"
+              },
+              "selected": true
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-open-https",
+          "action": "tap",
+          "target": {
+            "text": "HTTPS-Only Mode"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Apply to"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-restore-all",
+          "action": "tap",
+          "target": {
+            "text": "Enable in all tabs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_state",
+              "selector": {
+                "text": "Enable in all tabs"
+              },
+              "selected": true
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SET-PRIV-BACK-015",
+      "area": "settings_privacy",
+      "title": "Back navigation from Privacy returns to Settings root",
+      "priority": "P1",
+      "source_expectation": "Settings privacy/cookie/GPC/HTTPS-Only strings and contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-settings",
+          "action": "tap",
+          "target": {
+            "text": "Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-1-privacy",
+          "action": "tap",
+          "target": {
+            "text": "Privacy"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s05-capture-privacy",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Privacy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Settings"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back-1",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-back-2",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

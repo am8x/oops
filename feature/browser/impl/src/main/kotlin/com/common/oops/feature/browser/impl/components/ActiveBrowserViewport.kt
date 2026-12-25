@@ -50,6 +50,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -77,6 +78,8 @@ import com.common.oops.core.designsystem.theme.ThemePreviews
 import com.common.oops.core.model.browser.ActiveTabProgressState
 import com.common.oops.core.model.browser.BrowserError
 import com.common.oops.core.model.browser.BrowserTabsSnapshot
+import com.common.oops.core.model.browser.NavigationPhase
+import com.common.oops.core.model.browser.NavigationTrigger
 import com.common.oops.core.ui.BrowserSurfaceStateHolder
 import com.common.oops.core.ui.LocalBrowserNavAnimatedVisibilityScope
 import com.common.oops.core.ui.LocalBrowserSharedTransitionScope
@@ -121,34 +124,75 @@ internal fun ActiveBrowserViewport(
 ) {
     val session = activeState.session
     val hasPaintedFirstFrame by progressFlow.collectSliceWithLifecycle { it.hasPaintedFirstFrame }
+    val allowColdStartCover by progressFlow.collectSliceWithLifecycle { state ->
+        state.feedback.allowColdStartCover && !state.feedback.suppressIndicatorForSubFrame
+    }
+    val showInPlaceContinuityRequested by progressFlow.collectSliceWithLifecycle { state ->
+        val feedback = state.feedback
+        val isActive = feedback.phase == NavigationPhase.Activated ||
+            feedback.phase == NavigationPhase.EngineLoading
+        val hasPaintedNewDocument = feedback.phase == NavigationPhase.EngineLoading &&
+            state.hasPaintedFirstFrame
+        isActive &&
+            !hasPaintedNewDocument &&
+            feedback.progress < 100 &&
+            !feedback.suppressIndicatorForSubFrame &&
+            when (feedback.trigger) {
+                NavigationTrigger.LinkTap,
+                NavigationTrigger.AddressBarCommit,
+                NavigationTrigger.Reload,
+                NavigationTrigger.BackForward,
+                NavigationTrigger.RetryLoad,
+                -> true
+
+                else -> false
+            }
+    }
     val animationsEnabled = rememberAreAnimationsEnabled()
+    var continuityCoverTimedOut by remember(activeState.selectedTabId) { mutableStateOf(false) }
+    LaunchedEffect(showInPlaceContinuityRequested, activeState.selectedTabId) {
+        if (showInPlaceContinuityRequested) {
+            delay(IN_PLACE_COVER_SAFETY_TIMEOUT_MS)
+            continuityCoverTimedOut = true
+        } else {
+            continuityCoverTimedOut = false
+        }
+    }
+    val showInPlaceContinuityCover =
+        showInPlaceContinuityRequested && !continuityCoverTimedOut
     val expressiveMotionScheme = OopsMotion.expressive
     val density = LocalDensity.current
-    val viewportCoverColor = if (session.isPrivate) {
-        Color.Black
-    } else {
-        MaterialTheme.colorScheme.surface
-    }
-    val outerContainerColor = if (session.isPrivate) {
-        Color.Black
-    } else {
-        MaterialTheme.colorScheme.background
-    }
+    val viewportCoverColor = MaterialTheme.colorScheme.surface
+    val outerContainerColor = MaterialTheme.colorScheme.background
     val isFindInPageActive = !session.isFullscreen && session.findInPage.isActive
 
-    LaunchedEffect(
-        activeState.selectedTabId,
-        isFindInPageActive,
-        session.isFullscreen,
-        activeState.scrollToHideToolbarEnabled,
-        activeState.hasActivePage,
-    ) {
-        if (!activeState.scrollToHideToolbarEnabled ||
-            isFindInPageActive ||
-            session.isFullscreen ||
-            !activeState.hasActivePage
-        ) {
-            bottomBarScrollBehavior?.state?.heightOffset = 0f
+    val shouldResetBottomBarOffset = !activeState.scrollToHideToolbarEnabled ||
+        isFindInPageActive ||
+        session.isFullscreen ||
+        !activeState.hasActivePage
+    val lastResetState = remember {
+        object {
+            var active: Boolean = false
+            var tabId: String? = null
+            var findActive: Boolean = false
+            var fullscreen: Boolean = false
+        }
+    }
+    SideEffect {
+        if (shouldResetBottomBarOffset) {
+            if (!lastResetState.active ||
+                lastResetState.tabId != activeState.selectedTabId ||
+                lastResetState.findActive != isFindInPageActive ||
+                lastResetState.fullscreen != session.isFullscreen
+            ) {
+                lastResetState.active = true
+                lastResetState.tabId = activeState.selectedTabId
+                lastResetState.findActive = isFindInPageActive
+                lastResetState.fullscreen = session.isFullscreen
+                bottomBarScrollBehavior?.state?.heightOffset = 0f
+            }
+        } else {
+            lastResetState.active = false
         }
     }
 
@@ -227,12 +271,11 @@ internal fun ActiveBrowserViewport(
             val isSharedTransitionActive =
                 LocalBrowserSharedTransitionScope.current?.isTransitionActive == true
             val selectedTabId = activeState.selectedTabId
-            val selectedThumbnailPath = remember(activeState.tabPreviews, selectedTabId) {
-                activeState.tabPreviews
-                    .firstOrNull { it.id == selectedTabId }
-                    ?.thumbnailPath
-            }
-            val showColdStartCover = session.error == null && !isFirstFrameReady
+            val showColdStartCover = shouldShowPolicyColdStartCover(
+                hasError = session.error != null,
+                isFirstFrameReady = isFirstFrameReady,
+                allowColdStartCover = allowColdStartCover,
+            )
             var keepPostTransitionCover by remember(activeState.selectedTabId) {
                 mutableStateOf(false)
             }
@@ -245,9 +288,16 @@ internal fun ActiveBrowserViewport(
                 }
             }
             val needTransitionBitmap = session.error == null &&
-                !session.isPrivate &&
-                (showColdStartCover || isSharedTransitionActive || keepPostTransitionCover)
+                (
+                    showColdStartCover || isSharedTransitionActive || keepPostTransitionCover ||
+                        showInPlaceContinuityCover
+                    )
             val thumbnailBitmap = if (needTransitionBitmap) {
+                val selectedThumbnailPath = remember(activeState.tabPreviews, selectedTabId) {
+                    activeState.tabPreviews
+                        .firstOrNull { it.id == selectedTabId }
+                        ?.thumbnailPath
+                }
                 val thumbnailCache = LocalTabThumbnailCache.current
                 val thumbnailFlow = remember(selectedTabId, thumbnailCache) {
                     selectedTabId?.takeIf { it.isNotBlank() }?.let(thumbnailCache::observeThumbnail)
@@ -263,11 +313,12 @@ internal fun ActiveBrowserViewport(
             }
             val transitionBitmap = thumbnailBitmap
             val isSharedCoverActive = (isSharedTransitionActive || keepPostTransitionCover) &&
-                (transitionBitmap != null || session.isPrivate)
-            val showSnapshotCover = session.error == null && (showColdStartCover || isSharedCoverActive)
+                transitionBitmap != null
+            val showSnapshotCover = session.error == null &&
+                (showColdStartCover || isSharedCoverActive || showInPlaceContinuityCover)
             val mediumShape = MaterialTheme.shapes.medium
             val surfaceStateHolder = remember { BrowserSurfaceStateHolder() }
-            LaunchedEffect(session.isFullscreen, surfaceStateHolder) {
+            SideEffect {
                 if (session.isFullscreen) {
                     surfaceStateHolder.setCornerRadiusPx(0f)
                 }
@@ -307,6 +358,24 @@ internal fun ActiveBrowserViewport(
             val isPullToRefreshEnabled = activeState.pullToRefreshEnabled &&
                 session.error == null &&
                 !session.isFullscreen
+            val pullIndicatorContainerColor = if (isPullToRefreshEnabled) {
+                if (session.isPrivate) {
+                    MaterialTheme.colorScheme.surfaceContainerHighest
+                } else {
+                    PullToRefreshDefaults.loadingIndicatorContainerColor
+                }
+            } else {
+                Color.Unspecified
+            }
+            val pullIndicatorColor = if (isPullToRefreshEnabled) {
+                if (session.isPrivate) {
+                    MaterialTheme.colorScheme.tertiary
+                } else {
+                    PullToRefreshDefaults.loadingIndicatorColor
+                }
+            } else {
+                Color.Unspecified
+            }
             val pullContentOffset = remember { Animatable(0f) }
             val pullContentMaxOffsetPx = remember(density) {
                 with(density) { PullToRefreshDefaults.IndicatorMaxDistance.toPx() }
@@ -359,16 +428,8 @@ internal fun ActiveBrowserViewport(
                         PullToRefreshDefaults.LoadingIndicator(
                             state = pullToRefreshState,
                             isRefreshing = isUserPullRefreshing,
-                            containerColor = if (session.isPrivate) {
-                                MaterialTheme.colorScheme.surfaceContainerHighest
-                            } else {
-                                PullToRefreshDefaults.loadingIndicatorContainerColor
-                            },
-                            color = if (session.isPrivate) {
-                                MaterialTheme.colorScheme.tertiary
-                            } else {
-                                PullToRefreshDefaults.loadingIndicatorColor
-                            },
+                            containerColor = pullIndicatorContainerColor,
+                            color = pullIndicatorColor,
                             modifier = Modifier
                                 .align(Alignment.TopCenter)
                                 .graphicsLayer {
@@ -480,6 +541,7 @@ internal fun ActiveBrowserViewport(
                 BrowserBottomBar(
                     activeTabCount = activeState.activeTabCount,
                     tabPreviews = activeState.tabPreviews,
+                    stackedPreviewSlots = activeState.stackedPreviewSlots,
                     currentUrl = session.url,
                     isPrivate = session.isPrivate,
                     addressBarDisplayText = activeState.addressBarDisplayText,
@@ -491,11 +553,6 @@ internal fun ActiveBrowserViewport(
                     onOpenTabs = onOpenTabs,
                     onOpenNewTabSearch = onOpenNewTabSearch,
                     onOpenPageOptions = onOpenPageOptions,
-                    onSwipeToAdjacentTab = if (activeState.swipeAddressBarToSwitchTabsEnabled) {
-                        onSwitchToAdjacentTab
-                    } else {
-                        null
-                    },
                     scrollBehavior = bottomBarScrollBehavior,
                 )
             }
@@ -543,11 +600,11 @@ private fun BrowserErrorPreviewCapture(
 ) {
     val thumbnailCache = LocalTabThumbnailCache.current
     val graphicsLayer = rememberGraphicsLayer()
-    var hasCaptured by remember(tabId, error.type, error.failingUrl, isPrivate) {
+    var hasCaptured by remember(tabId, error.type, error.failingUrl) {
         mutableStateOf(false)
     }
     LaunchedEffect(tabId, error.type, error.failingUrl, isPrivate, thumbnailCache) {
-        if (tabId.isNullOrBlank() || isPrivate) return@LaunchedEffect
+        if (tabId.isNullOrBlank()) return@LaunchedEffect
         // Wait for the error screen to be drawn into the graphics layer before reading pixels.
         withFrameNanos { }
         withFrameNanos { }
@@ -565,7 +622,7 @@ private fun BrowserErrorPreviewCapture(
     }
     BrowserErrorScreen(
         error = error,
-        modifier = if (hasCaptured || tabId.isNullOrBlank() || isPrivate) {
+        modifier = if (hasCaptured || tabId.isNullOrBlank()) {
             modifier
         } else {
             modifier.drawWithContent {
@@ -589,18 +646,15 @@ private fun scaleErrorPreviewBitmap(source: Bitmap): Bitmap {
 }
 
 private const val ERROR_PREVIEW_MAX_WIDTH_PX = 540
-private const val COLD_START_COVER_SAFETY_TIMEOUT_MS = 10_000L
+private const val COLD_START_COVER_SAFETY_TIMEOUT_MS = 8_000L
+private const val IN_PLACE_COVER_SAFETY_TIMEOUT_MS = 5_000L
 
 @Composable
 private fun StatusBarFill(
     isPrivate: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val fillColor = if (isPrivate) {
-        Color.Black
-    } else {
-        MaterialTheme.colorScheme.surface
-    }
+    val fillColor = MaterialTheme.colorScheme.surface
     val statusBars = WindowInsets.statusBars
     Box(
         modifier = modifier
@@ -639,3 +693,14 @@ private fun StatusBarFillPreview() {
         }
     }
 }
+
+/**
+ * Policy-gated cold-start cover visibility: only allowed when the navigation feedback policy grants
+ * cover (new tab/restore/crash recovery with no live surface), no error is present, and the new
+ * document has not produced its first frame yet.
+ */
+internal fun shouldShowPolicyColdStartCover(
+    hasError: Boolean,
+    isFirstFrameReady: Boolean,
+    allowColdStartCover: Boolean,
+): Boolean = !hasError && !isFirstFrameReady && allowColdStartCover

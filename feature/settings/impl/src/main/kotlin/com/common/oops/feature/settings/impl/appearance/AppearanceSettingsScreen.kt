@@ -55,6 +55,7 @@ internal fun AppearanceSettingsRoute(
         onTogglePullToRefresh = viewModel::onTogglePullToRefresh,
         onToggleScrollToHideToolbar = viewModel::onToggleScrollToHideToolbar,
         onToggleSwipeAddressBarToSwitchTabs = viewModel::onToggleSwipeAddressBarToSwitchTabs,
+        onToggleDeleteDownloadedFilesFromDevice = viewModel::onToggleDeleteDownloadedFilesFromDevice,
         modifier = modifier,
     )
 }
@@ -69,6 +70,7 @@ internal fun AppearanceSettingsScreen(
     onTogglePullToRefresh: (Boolean) -> Unit = {},
     onToggleScrollToHideToolbar: (Boolean) -> Unit = {},
     onToggleSwipeAddressBarToSwitchTabs: (Boolean) -> Unit = {},
+    onToggleDeleteDownloadedFilesFromDevice: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     SettingsSubPageScaffold(
@@ -198,6 +200,36 @@ internal fun AppearanceSettingsScreen(
                     },
                 ) {
                     Text(text = stringResource(R.string.feature_settings_impl_swipe_address_bar))
+                }
+            }
+
+            SettingsSectionGroup(
+                title = stringResource(R.string.feature_settings_impl_appearance_subsection_downloads),
+            ) {
+                SegmentedListItem(
+                    onClick = {
+                        onToggleDeleteDownloadedFilesFromDevice(
+                            !slice.deleteDownloadedFilesFromDevice,
+                        )
+                    },
+                    shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
+                    colors = itemColors,
+                    contentPadding = SettingsSegmentedContentPadding,
+                    supportingContent = {
+                        Text(
+                            text = stringResource(
+                                R.string.feature_settings_impl_delete_downloads_subtitle,
+                            ),
+                        )
+                    },
+                    trailingContent = {
+                        SettingsSwitch(
+                            checked = slice.deleteDownloadedFilesFromDevice,
+                            onCheckedChange = onToggleDeleteDownloadedFilesFromDevice,
+                        )
+                    },
+                ) {
+                    Text(text = stringResource(R.string.feature_settings_impl_delete_downloads_title))
                 }
             }
         }

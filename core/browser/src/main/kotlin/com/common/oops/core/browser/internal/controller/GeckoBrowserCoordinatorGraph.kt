@@ -156,6 +156,9 @@ internal class GeckoBrowserCoordinatorGraph(
         onThumbnailSaved = { tabId, path ->
             tabStateHolder.updateTabRecord(tabId) { it.copy(thumbnailPath = path) }
         },
+        shouldPersistToDisk = { tabId ->
+            !tabStateHolder.isTabPrivate(tabId)
+        },
     )
 
     val sessionFactory: GeckoSessionFactory = GeckoSessionFactory(
@@ -181,6 +184,8 @@ internal class GeckoBrowserCoordinatorGraph(
         zoomExtensionBridge = zoomExtensionBridge,
         privacyCoordinator = privacyCoordinator,
         mainThreadDispatcher = mainThreadDispatcher,
+        appScope = appScope,
+        captureNavigationPreview = thumbnailHelper::captureTransientPreview,
         onOpenNewTabUrl = { url ->
             tabOperationsCoordinator.openNewTab(
                 url = url,

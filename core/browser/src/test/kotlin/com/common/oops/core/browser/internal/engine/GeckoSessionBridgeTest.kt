@@ -30,31 +30,39 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
 class GeckoSessionBridgeTest {
+
+    private fun createBridge(
+        scope: CoroutineScope,
+        runOnMainThread: (() -> Unit) -> Unit = { it() },
+    ): GeckoSessionBridge {
+        val context = RuntimeEnvironment.getApplication()
+        return GeckoSessionBridge(
+            appContext = context,
+            runtime = Lazy { error("runtime unused") },
+            appScope = scope,
+            ioDispatcher = Dispatchers.Unconfined,
+            interactionQueue = TabScopedInteractionQueue(),
+            downloadHandoffHandler = DownloadHandoffHandler(
+                appContext = context,
+                ioDispatcher = Dispatchers.Unconfined,
+            ),
+            sessionPermissionStore = SessionPermissionStore(),
+            networkMeteredChecker = NetworkMeteredChecker { false },
+            externalUriEvents = MutableSharedFlow(),
+            userMessages = MutableSharedFlow(),
+            runOnMainThread = runOnMainThread,
+        )
+    }
 
     @Test
     fun `null or failed zoom extension lookup resets request flag and clears pending attachments`() {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
         try {
-            val context = RuntimeEnvironment.getApplication()
-            val bridge = GeckoSessionBridge(
-                appContext = context,
-                runtime = Lazy { error("runtime unused") },
-                appScope = scope,
-                ioDispatcher = Dispatchers.Unconfined,
-                interactionQueue = TabScopedInteractionQueue(),
-                downloadHandoffHandler = DownloadHandoffHandler(
-                    appContext = context,
-                    ioDispatcher = Dispatchers.Unconfined,
-                ),
-                sessionPermissionStore = SessionPermissionStore(),
-                networkMeteredChecker = NetworkMeteredChecker { false },
-                externalUriEvents = MutableSharedFlow(),
-                userMessages = MutableSharedFlow(),
-                runOnMainThread = { it() },
-            )
+            val bridge = createBridge(scope)
             var invoked = false
             bridge.enqueuePendingZoomAttachmentForTest { invoked = true }
             assertEquals(1, bridge.pendingZoomAttachmentCount())
@@ -64,6 +72,40 @@ class GeckoSessionBridgeTest {
             assertFalse(bridge.isZoomExtensionRequested())
             assertEquals(0, bridge.pendingZoomAttachmentCount())
             assertFalse(invoked)
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun `prewarming built-in extensions posts work off the caller thread without resolving runtime`() {
+        val posted = mutableListOf<() -> Unit>()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        try {
+            val bridge = createBridge(scope) { block -> posted += block }
+
+            bridge.prewarmBuiltInExtensions()
+
+            assertEquals(2, posted.size)
+            assertEquals(0, bridge.pendingZoomAttachmentCount())
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun `queued zoom attachment stays pending until lookup callback without blocking caller`() {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        try {
+            val bridge = createBridge(scope)
+            bridge.enqueuePendingZoomAttachmentForTest { }
+            assertEquals(1, bridge.pendingZoomAttachmentCount())
+            assertTrue(bridge.isZoomExtensionRequested())
+
+            bridge.handleZoomExtensionResult(null)
+
+            assertFalse(bridge.isZoomExtensionRequested())
+            assertEquals(0, bridge.pendingZoomAttachmentCount())
         } finally {
             scope.cancel()
         }

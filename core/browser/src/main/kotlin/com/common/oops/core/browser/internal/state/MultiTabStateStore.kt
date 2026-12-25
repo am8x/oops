@@ -441,8 +441,20 @@ internal class MultiTabStateStore(
             selectParentIfExists: Boolean,
         ): String? {
             if (remaining.isEmpty()) return null
-            val predicate: (TabRecord) -> Boolean = { !it.isArchived && it.isPrivate == closedIsPrivate }
+            val sameMode: (TabRecord) -> Boolean = { !it.isArchived && it.isPrivate == closedIsPrivate }
+            val anyOpen: (TabRecord) -> Boolean = { !it.isArchived }
 
+            return findMatchingTabId(remaining, closedIndex, parentTabId, selectParentIfExists, sameMode)
+                ?: findMatchingTabId(remaining, closedIndex, parentTabId, selectParentIfExists, anyOpen)
+        }
+
+        private fun findMatchingTabId(
+            remaining: List<TabRecord>,
+            closedIndex: Int,
+            parentTabId: String?,
+            selectParentIfExists: Boolean,
+            predicate: (TabRecord) -> Boolean,
+        ): String? {
             if (selectParentIfExists && parentTabId != null) {
                 val parent = remaining.firstOrNull { it.id == parentTabId && predicate(it) }
                 if (parent != null) return parent.id

@@ -24,12 +24,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.res.stringResource
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import com.common.oops.R
-import com.common.oops.core.designsystem.component.fluid.FluidBackdropController
+import com.common.oops.core.designsystem.component.AtmosphereFlowController
 import com.common.oops.feature.browser.api.BrowserChromeBridge
 import com.common.oops.feature.browser.api.BrowserNavKey
 import com.common.oops.feature.browser.api.PostSplashEntryMode
@@ -41,7 +42,7 @@ import kotlinx.coroutines.flow.Flow
 internal fun OopsAppSystemEffects(
     appState: OopsAppState,
     chromeBridge: BrowserChromeBridge,
-    fluidBackdropController: FluidBackdropController,
+    atmosphereFlowController: AtmosphereFlowController,
     lifecycleOwner: LifecycleOwner,
     snackbarHostState: SnackbarHostState,
     isStartupLoaded: Boolean,
@@ -51,7 +52,8 @@ internal fun OopsAppSystemEffects(
     scrollToHideEnabled: Boolean,
     isOverlayKey: Boolean,
     isSettingsOpen: Boolean,
-    isFluidBackdropVisible: Boolean,
+    isAtmosphereActive: Boolean,
+    reducedMotion: Boolean,
     isPrivateVisible: Boolean,
     isOffline: Boolean,
     autoOpenKeyboardOnLaunch: Boolean,
@@ -69,8 +71,7 @@ internal fun OopsAppSystemEffects(
     onLifecycleResumedChanged: (Boolean) -> Unit,
     onPrivateSurfaceVisibilityChanged: (Boolean) -> Unit,
 ) {
-    val notConnectedMessage = stringResource(R.string.not_connected)
-    val privateScreenshotBlockedMessage = stringResource(R.string.private_browsing_screenshot_blocked_snackbar)
+    val context = LocalContext.current
 
     LaunchedEffect(
         isStartupLoaded,
@@ -110,20 +111,26 @@ internal fun OopsAppSystemEffects(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    LaunchedEffect(isPrivateVisible) {
-        onPrivateSurfaceVisibilityChanged(isPrivateVisible)
-    }
-
-    SideEffect {
-        if (fluidBackdropController.isSimulationActive != isFluidBackdropVisible) {
-            fluidBackdropController.setSimulationActive(isFluidBackdropVisible)
+    val lastSyncedState = remember {
+        object {
+            var hasPrivateVisibility: Boolean = false
+            var privateVisible: Boolean = false
+            var scrollOffsetResetActive: Boolean = false
         }
     }
-
-    LaunchedEffect(scrollToHideEnabled, isBrowserRoute, isFullscreen, isOverlayKey) {
-        if (!scrollToHideEnabled || !isBrowserRoute || isFullscreen) {
+    SideEffect {
+        if (!lastSyncedState.hasPrivateVisibility || lastSyncedState.privateVisible != isPrivateVisible) {
+            lastSyncedState.hasPrivateVisibility = true
+            lastSyncedState.privateVisible = isPrivateVisible
+            onPrivateSurfaceVisibilityChanged(isPrivateVisible)
+        }
+        atmosphereFlowController.setActive(isAtmosphereActive)
+        atmosphereFlowController.setReducedMotion(reducedMotion)
+        val shouldResetOffset = !scrollToHideEnabled || !isBrowserRoute || isFullscreen
+        if (shouldResetOffset && !lastSyncedState.scrollOffsetResetActive) {
             bottomBarExitScrollBehavior.state.heightOffset = 0f
         }
+        lastSyncedState.scrollOffsetResetActive = shouldResetOffset
     }
 
     LaunchedEffect(postSplashEntryMode, chromeBridge) {
@@ -148,20 +155,20 @@ internal fun OopsAppSystemEffects(
         }
     }
 
-    LaunchedEffect(isOffline) {
+    LaunchedEffect(isOffline, context) {
         if (isOffline) {
             snackbarHostState.showSnackbar(
-                message = notConnectedMessage,
+                message = context.getString(R.string.not_connected),
                 duration = Indefinite,
             )
         }
     }
 
-    LaunchedEffect(privateScreenshotAttemptEvents, privateScreenshotBlockedMessage) {
+    LaunchedEffect(privateScreenshotAttemptEvents, context) {
         privateScreenshotAttemptEvents.collect {
             snackbarHostState.currentSnackbarData?.dismiss()
             snackbarHostState.showSnackbar(
-                message = privateScreenshotBlockedMessage,
+                message = context.getString(R.string.private_browsing_screenshot_blocked_snackbar),
                 duration = SnackbarDuration.Short,
             )
         }

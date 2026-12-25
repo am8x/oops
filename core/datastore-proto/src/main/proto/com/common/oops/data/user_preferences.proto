@@ -73,6 +73,7 @@ message UserPreferences {
   repeated string ad_block_enabled_hosts = 48;
   repeated CustomSearchEngineProto custom_search_engines = 49;
   optional string selected_custom_search_engine_id = 50;
+  optional bool delete_downloaded_files_from_device = 51;
 
-  // NEXT AVAILABLE ID: 51
+  // NEXT AVAILABLE ID: 52
 }

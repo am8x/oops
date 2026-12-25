@@ -38,6 +38,7 @@ internal data class AppearanceSlice(
     val pullToRefreshEnabled: Boolean = true,
     val scrollToHideToolbarEnabled: Boolean = true,
     val swipeAddressBarToSwitchTabsEnabled: Boolean = true,
+    val deleteDownloadedFilesFromDevice: Boolean = false,
     val supportsDynamicColor: Boolean = false,
 )
 
@@ -78,12 +79,17 @@ internal class AppearanceSettingsViewModel @Inject constructor(
         viewModelScope.launch { userDataRepository.setSwipeAddressBarToSwitchTabsEnabled(enabled) }
     }
 
+    fun onToggleDeleteDownloadedFilesFromDevice(enabled: Boolean) {
+        viewModelScope.launch { userDataRepository.setDeleteDownloadedFilesFromDevice(enabled) }
+    }
+
     private fun UserData.toSlice(): AppearanceSlice = AppearanceSlice(
         darkThemeConfig = darkThemeConfig,
         useDynamicColor = useDynamicColor,
         pullToRefreshEnabled = pullToRefreshEnabled,
         scrollToHideToolbarEnabled = scrollToHideToolbarEnabled,
         swipeAddressBarToSwitchTabsEnabled = swipeAddressBarToSwitchTabsEnabled,
+        deleteDownloadedFilesFromDevice = deleteDownloadedFilesFromDevice,
         supportsDynamicColor = supportsDynamicColor,
     )
 }

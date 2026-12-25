@@ -35,7 +35,6 @@ import com.common.oops.core.common.network.di.ApplicationScope
 import com.common.oops.core.data.browser.TabSessionSynchronizer
 import com.common.oops.core.data.repository.BangRepository
 import com.common.oops.core.data.repository.UserDataRepository
-import com.common.oops.core.designsystem.component.fluid.FluidBackdropController
 import com.common.oops.core.ui.trimAdaptiveIconBitmapCache
 import com.common.oops.util.ProfileVerifierLogger
 import com.common.oops.util.VisualCompletenessQueue
@@ -47,7 +46,6 @@ import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -84,6 +82,19 @@ class OopsApplication :
     @Volatile
     private var mainProcessEntryPoint: MainProcessEntryPoint? = null
 
+    @Volatile
+    private var imageLoaderInstance: ImageLoader? = null
+
+    @Volatile
+    private var mainActivityLaunches: Int = 0
+
+    /** Records a MainActivity launch, returning true when this process already launched it before. */
+    internal fun markMainActivityLaunched(): Boolean {
+        val alreadyLaunched = mainActivityLaunches > 0
+        mainActivityLaunches += 1
+        return alreadyLaunched
+    }
+
     override fun onCreate() {
         super.onCreate()
         // GeckoView spawns child service processes (e.g. :tab*, :gpu*, :crashhelper*);
@@ -96,25 +107,41 @@ class OopsApplication :
     @VisibleForTesting
     internal fun initializeMainProcess(entryPoint: MainProcessEntryPoint) {
         setStrictModePolicy()
-        val synchronizer = entryPoint.tabSessionSynchronizer().get()
-        synchronizer.startObserving()
         val visualCompletenessQueue = entryPoint.visualCompletenessQueue()
-        visualCompletenessQueue.runIfReadyOrQueue {
-            entryPoint.profileVerifierLogger().get().invoke()
-        }
-        entryPoint.appScope().launch(entryPoint.ioDispatcher()) {
-            val userData = entryPoint.userDataRepository().get().userData.first()
-            if (userData.hasCompletedOnboarding) {
-                synchronizer.isRestored.first { it }
-            }
-            visualCompletenessQueue.runIfReadyOrQueue {
-                entryPoint.browserController().get().warmUp()
-            }
-        }
-        entryPoint.appScope().launch {
-            delay(VISUAL_COMPLETENESS_FALLBACK_MS)
-            visualCompletenessQueue.attachVisualCompletenessReady()
-        }
+        val synchronizer = entryPoint.tabSessionSynchronizer().get()
+        runMainProcessStartup(
+            warmUpEngine = {
+                if (!isRobolectricRuntime()) {
+                    entryPoint.browserController().get().warmUp()
+                }
+            },
+            startSessionObserving = synchronizer::startObserving,
+            scheduleDeferredVisualWork = {
+                visualCompletenessQueue.runIfReadyOrQueue {
+                    entryPoint.profileVerifierLogger().get().invoke()
+                }
+                entryPoint.appScope().launch {
+                    delay(VISUAL_COMPLETENESS_FALLBACK_MS)
+                    visualCompletenessQueue.attachVisualCompletenessReady()
+                }
+            },
+        )
+    }
+
+    /**
+     * Matches Firefox for Android `FenixApplication.setupInMainProcessOnly()`: warm up the Gecko
+     * runtime synchronously during main-process initialization, before and independent of
+     * onboarding state, tab-session restoration, and visual-completeness queues.
+     */
+    @VisibleForTesting
+    internal fun runMainProcessStartup(
+        warmUpEngine: () -> Unit,
+        startSessionObserving: () -> Unit,
+        scheduleDeferredVisualWork: () -> Unit,
+    ) {
+        warmUpEngine()
+        startSessionObserving()
+        scheduleDeferredVisualWork()
     }
 
     @Suppress("DEPRECATION")
@@ -124,18 +151,15 @@ class OopsApplication :
             val entryPoint = resolveMainProcessEntryPoint()
             entryPoint.tabSessionSynchronizer().get().onTrimMemory(level)
             entryPoint.browserThumbnailCache().get().trimMemory(level)
-            entryPoint.imageLoader().get().memoryCache?.trimMemory(level)
+            // Only trim an already-created ImageLoader; trim callbacks must not construct
+            // singletons/coil clients during memory pressure.
+            imageLoaderInstance?.memoryCache?.trimMemory(level)
             entryPoint.bangRepository().get().trimMemory(level)
             trimAdaptiveIconBitmapCache(level)
-            if (level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL ||
-                level == ComponentCallbacks2.TRIM_MEMORY_COMPLETE
-            ) {
-                FluidBackdropController.releaseActiveIdleGlResources()
-            }
         }
     }
 
-    override fun newImageLoader(): ImageLoader = resolveMainProcessEntryPoint().imageLoader().get()
+    override fun newImageLoader(): ImageLoader = resolveMainProcessEntryPoint().imageLoader().get().also { imageLoaderInstance = it }
 
     private fun resolveMainProcessEntryPoint(): MainProcessEntryPoint {
         mainProcessEntryPoint?.let { return it }
@@ -159,6 +183,13 @@ class OopsApplication :
     }
 
     private fun isDebuggable(): Boolean = 0 != (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE)
+
+    private fun isRobolectricRuntime(): Boolean {
+        val fingerprint = Build.FINGERPRINT.orEmpty()
+        val hardware = Build.HARDWARE.orEmpty()
+        return fingerprint.startsWith("robolectric", ignoreCase = true) ||
+            hardware.equals("robolectric", ignoreCase = true)
+    }
 
     private fun setStrictModePolicy() {
         if (isDebuggable()) {

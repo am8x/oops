@@ -25,7 +25,7 @@ internal fun Project.configureSpotlessForAndroid() {
     extensions.configure<SpotlessExtension> {
         format("xml") {
             target("src/**/*.xml")
-            targetExclude("**/build/**/*.xml")
+            targetExclude("**/build/**/*.xml", "**/assets/**/*.xml")
             licenseHeaderFile(
                 isolated.rootProject.projectDirectory.file("spotless/copyright.xml"),
                 "(<[^!?])",

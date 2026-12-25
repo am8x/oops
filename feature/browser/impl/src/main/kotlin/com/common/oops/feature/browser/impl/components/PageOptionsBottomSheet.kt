@@ -34,6 +34,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -130,8 +131,8 @@ internal fun PageOptionsBottomSheet(
     onCommitNavigation: (() -> Unit)? = null,
 ) {
     var lastEditSheetState by remember { mutableStateOf(editSheetState) }
-    LaunchedEffect(editSheetState) {
-        if (editSheetState != null) {
+    SideEffect {
+        if (editSheetState != null && lastEditSheetState !== editSheetState) {
             lastEditSheetState = editSheetState
         }
     }
@@ -270,6 +271,10 @@ internal fun PageOptionsBottomSheet(
                         onToggleBlockAds = onToggleBlockAds,
                         onToggleForceDarkTheme = onToggleForceDarkTheme,
                         onClearSiteData = onClearSiteData,
+                        onOpenSettings = {
+                            onCloseSiteSettings()
+                            onOpenSettings()
+                        },
                     )
                 }
             } else {

@@ -260,11 +260,10 @@ fun rememberOopsChromeHaptics(): OopsChromeHaptics {
         if (isInspectionMode) false else context.isReducedMotionEnabled()
     }
     return remember(context, view, reducedMotion, isInspectionMode) {
-        val vibrator = if (isInspectionMode) null else resolveVibrator(context)
-        val capabilities = if (isInspectionMode) {
-            VibratorHapticCapabilities()
+        val (vibrator, capabilities) = if (isInspectionMode) {
+            null to VibratorHapticCapabilities()
         } else {
-            probeHapticCapabilities(vibrator)
+            resolveCachedHapticHardware(context)
         }
         OopsChromeHaptics(
             context = context,

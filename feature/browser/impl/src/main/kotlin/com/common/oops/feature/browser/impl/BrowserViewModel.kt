@@ -43,6 +43,7 @@ import com.common.oops.core.model.browser.BookmarkItem
 import com.common.oops.core.model.browser.BrowserExternalUriEvent
 import com.common.oops.core.model.browser.BrowserTabsSnapshot
 import com.common.oops.core.model.browser.HistoryEntry
+import com.common.oops.core.model.browser.TabSummary
 import com.common.oops.core.model.data.BangCatalogSnapshot
 import com.common.oops.core.model.data.BangShortcut
 import com.common.oops.core.model.data.UserData
@@ -56,6 +57,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
@@ -169,6 +172,28 @@ class BrowserViewModel private constructor(
     private var latestUserData = UserData()
     private var latestBangCatalog = bangRepository?.catalog?.value ?: BangCatalogSnapshot.EmptyDisabled
     private var coldLaunchHandled = false
+    private var lastNavigationFrameRenderedEventId = 0L
+
+    init {
+        viewModelScope.launch {
+            navigationController.activeProgressState
+                .map { it.feedback }
+                .filter { feedback ->
+                    feedback.eventId > 0L &&
+                        (
+                            feedback.phase == com.common.oops.core.model.browser.NavigationPhase.Activated ||
+                                feedback.phase == com.common.oops.core.model.browser.NavigationPhase.EngineLoading
+                            )
+                }
+                .distinctUntilChangedBy { it.eventId }
+                .collect { feedback ->
+                    if (feedback.eventId > lastNavigationFrameRenderedEventId) {
+                        lastNavigationFrameRenderedEventId = feedback.eventId
+                        navigationController.onNavigationFrameRendered()
+                    }
+                }
+        }
+    }
 
     val tabsState: StateFlow<BrowserTabsSnapshot> = tabController.tabsState
     val activeProgressState: StateFlow<ActiveTabProgressState> = navigationController.activeProgressState
@@ -263,14 +288,36 @@ class BrowserViewModel private constructor(
             ),
         )
 
-    val coreUiState: StateFlow<BrowserUiState.Active> = coreInputsFlow
+    private data class MappedBrowserCore(
+        val state: BrowserUiState.Active,
+        val userData: UserData,
+        val bangCatalog: BangCatalogSnapshot,
+    )
+
+    private val initialMappedCore = MappedBrowserCore(
+        state = mapToBrowserUiState(
+            session = navigationController.activeNavigationState.value,
+            tabsSnapshot = tabController.tabsState.value,
+            activeInteraction = interactionController.interactionRequest.value,
+            userData = latestUserData,
+            getPartitionedTabs = getPartitionedTabs,
+        ),
+        userData = latestUserData,
+        bangCatalog = latestBangCatalog,
+    )
+
+    private val mappedCoreUiState: StateFlow<MappedBrowserCore> = coreInputsFlow
         .map { core ->
-            mapToBrowserUiState(
-                session = core.session,
-                tabsSnapshot = core.tabsSnapshot,
-                activeInteraction = core.interaction,
+            MappedBrowserCore(
+                state = mapToBrowserUiState(
+                    session = core.session,
+                    tabsSnapshot = core.tabsSnapshot,
+                    activeInteraction = core.interaction,
+                    userData = core.userData,
+                    getPartitionedTabs = getPartitionedTabs,
+                ),
                 userData = core.userData,
-                getPartitionedTabs = getPartitionedTabs,
+                bangCatalog = core.bangCatalog,
             )
         }
         .distinctUntilChanged()
@@ -278,43 +325,53 @@ class BrowserViewModel private constructor(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Eagerly,
-            initialValue = mapToBrowserUiState(
-                session = navigationController.activeNavigationState.value,
-                tabsSnapshot = tabController.tabsState.value,
-                activeInteraction = interactionController.interactionRequest.value,
-                userData = latestUserData,
-                getPartitionedTabs = getPartitionedTabs,
-            ),
+            initialValue = initialMappedCore,
+        )
+
+    val coreUiState: StateFlow<BrowserUiState.Active> = mappedCoreUiState
+        .map { it.state }
+        .distinctUntilChanged()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = initialMappedCore.state,
         )
 
     val uiState: StateFlow<BrowserUiState> = combine(
-        coreInputsFlow,
+        mappedCoreUiState,
         overlayInputsFlow,
-    ) { core, overlay ->
-        composeBrowserUiState(core, overlay, resolveNavigationInput, getPartitionedTabs)
+    ) { mappedCore, overlay ->
+        applyBrowserOverlayState(
+            coreState = mappedCore.state,
+            overlay = overlay,
+            userData = mappedCore.userData,
+            bangCatalog = mappedCore.bangCatalog,
+            resolveNavigationInput = resolveNavigationInput,
+        )
     }
+        .distinctUntilChanged()
         .flowOn(defaultDispatcher)
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Eagerly,
-            initialValue = mapToBrowserUiState(
-                session = navigationController.activeNavigationState.value,
-                tabsSnapshot = tabController.tabsState.value,
-                activeInteraction = interactionController.interactionRequest.value,
-                userData = latestUserData,
-                getPartitionedTabs = getPartitionedTabs,
-            ),
+            initialValue = initialMappedCore.state,
         )
 
     fun prepareColdLaunchSearchSheetIfNeeded(shouldAutoOpen: Boolean) {
         if (coldLaunchHandled) return
         coldLaunchHandled = true
         if (shouldAutoOpen && searchDraft.value == null) {
-            onOpenNewTabSearch()
+            // Cold launch auto-opens the search sheet without a direct user gesture; avoid
+            // reading the clipboard until the user interacts so Android 13+ doesn't show a
+            // system clipboard toast on app launch.
+            onOpenNewTabSearch(allowClipboardLookup = false)
         }
     }
 
-    fun onOpenNewTabSearch() {
+    fun onOpenNewTabSearch(allowClipboardLookup: Boolean = true) {
+        // Refresh the active tab's thumbnail while the user types so leaving this tab into the
+        // new tab keeps future swipe previews in sync with its current scroll position.
+        tabController.captureActiveThumbnail()
         val isPrivate = navigationController.activeNavigationState.value.isPrivate
         isPageOptionsOpen.value = false
         siteSecurityCoordinator.closeSiteSettings()
@@ -322,6 +379,7 @@ class BrowserViewModel private constructor(
             target = SearchSheetTarget.NEW_TAB,
             query = "",
             isPrivate = isPrivate,
+            allowClipboardLookup = allowClipboardLookup,
         )
         tabController.prepareSpeculativeSession(isPrivate = isPrivate)
     }
@@ -361,7 +419,12 @@ class BrowserViewModel private constructor(
 
     fun onClearSearchQuery() {
         searchDraft.update { current ->
-            current?.copy(previousQuery = current.query, query = "", activeBang = null)
+            current?.copy(
+                previousQuery = current.query,
+                query = "",
+                activeBang = null,
+                allowClipboardLookup = true,
+            )
         }
     }
 
@@ -374,7 +437,7 @@ class BrowserViewModel private constructor(
 
     fun onClearActiveBang() {
         searchDraft.update { current ->
-            current?.copy(activeBang = null)
+            current?.copy(activeBang = null, allowClipboardLookup = true)
         }
     }
 
@@ -386,7 +449,7 @@ class BrowserViewModel private constructor(
             } else {
                 val toggled = !current.isPrivate
                 nextPrivate = toggled
-                current.copy(isPrivate = toggled)
+                current.copy(isPrivate = toggled, allowClipboardLookup = true)
             }
         }
         nextPrivate?.let { isPrivate ->
@@ -594,14 +657,27 @@ class BrowserViewModel private constructor(
 
     fun onRetryLoad() = navigationController.reload()
 
+    fun resolveAdjacentTabForSwipe(next: Boolean): TabSummary? = resolveAdjacentTab(
+        snapshot = tabController.tabsState.value,
+        autoArchiveDuration = latestUserData.autoArchiveDuration,
+        currentIsPrivate = navigationController.activeNavigationState.value.isPrivate,
+        next = next,
+        getPartitionedTabs = getPartitionedTabs,
+    )
+
     fun onSwitchToAdjacentTab(next: Boolean) {
-        selectAdjacentTabId(
-            snapshot = tabController.tabsState.value,
-            autoArchiveDuration = latestUserData.autoArchiveDuration,
-            isPrivate = navigationController.activeNavigationState.value.isPrivate,
-            next = next,
-            getPartitionedTabs = getPartitionedTabs,
-        )?.let(tabController::selectTab)
+        resolveAdjacentTabForSwipe(next)?.let { onSelectTabForSwipe(it.id) }
+    }
+
+    fun onSelectTabForSwipe(tabId: String) {
+        viewModelScope.launch {
+            // Capture the current tab's scrolled content before switching sessions so returning
+            // to this tab later shows an in-sync preview instead of a stale load-time thumbnail.
+            tabController.captureActiveThumbnailBeforeTransition(
+                timeoutMs = SWIPE_THUMBNAIL_CAPTURE_TIMEOUT_MS,
+            )
+            tabController.selectTabWithoutThumbnailCapture(tabId)
+        }
     }
 
     fun onExitFullscreen() = navigationController.exitFullscreen()
@@ -630,3 +706,6 @@ class BrowserViewModel private constructor(
         )
     }
 }
+
+/** Maximum time to await the outgoing tab's fresh thumbnail capture before switching. */
+private const val SWIPE_THUMBNAIL_CAPTURE_TIMEOUT_MS = 120L

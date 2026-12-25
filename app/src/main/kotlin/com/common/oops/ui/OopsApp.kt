@@ -39,6 +39,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,8 +62,8 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.common.oops.BuildConfig
-import com.common.oops.core.designsystem.component.fluid.LocalFluidBackdropController
-import com.common.oops.core.designsystem.component.fluid.rememberFluidBackdropController
+import com.common.oops.core.designsystem.component.LocalAtmosphereFlowController
+import com.common.oops.core.designsystem.component.rememberAtmosphereFlowController
 import com.common.oops.core.designsystem.theme.OopsBackground
 import com.common.oops.core.navigation.toKeyedEntries
 import com.common.oops.core.ui.LocalBrowserSharedTransitionScope
@@ -184,12 +185,18 @@ fun OopsApp(
             initialValue = chromeBridge.isActiveTabPrivateNow,
         )
         val animationsEnabled = rememberAreAnimationsEnabled()
-        val fluidBackdropController = rememberFluidBackdropController(reducedMotion = !animationsEnabled)
+        val atmosphereFlowController = rememberAtmosphereFlowController()
         val lifecycleOwner = LocalLifecycleOwner.current
         var isLifecycleResumed by remember(lifecycleOwner) {
             mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
         }
         val currentKey = appState.navigationState.currentKey
+        LaunchedEffect(currentKey) {
+            val current = snackbarHostState.currentSnackbarData ?: return@LaunchedEffect
+            if (current.visuals.duration != SnackbarDuration.Indefinite) {
+                current.dismiss()
+            }
+        }
         val isSettingsKey = currentKey is SettingsDestinationNavKey
         val isArchiveKey = currentKey == ArchiveNavKey
         val isOverlayKey = isSettingsKey || isArchiveKey
@@ -201,10 +208,12 @@ fun OopsApp(
         val isSearchSheetOpen by chromeBridge.isSearchSheetOpen.collectAsStateWithLifecycle(initialValue = false)
         val isPageOptionsOpen by chromeBridge.isPageOptionsOpen.collectAsStateWithLifecycle(initialValue = false)
         val isModalSheetObscuringBackdrop = isSearchSheetOpen || isPageOptionsOpen
-        val isFluidBackdropVisible = !isOnboardingVisible &&
+        val isAutoOpenSearchPending = postSplashEntryMode == PostSplashEntryMode.AUTO_OPEN_SEARCH
+        val isAtmosphereActive = !isOnboardingVisible &&
             (isTabSwitcherRoute || (!hasOpenTabs && isBrowserRoute)) &&
             !isOverlayKey &&
             !isModalSheetObscuringBackdrop &&
+            !isAutoOpenSearchPending &&
             isLifecycleResumed
         val isPrivateVisible = !isOnboardingVisible &&
             !isOverlayKey &&
@@ -220,7 +229,7 @@ fun OopsApp(
         OopsAppSystemEffects(
             appState = appState,
             chromeBridge = chromeBridge,
-            fluidBackdropController = fluidBackdropController,
+            atmosphereFlowController = atmosphereFlowController,
             lifecycleOwner = lifecycleOwner,
             snackbarHostState = snackbarHostState,
             isStartupLoaded = isStartupLoaded,
@@ -230,7 +239,8 @@ fun OopsApp(
             scrollToHideEnabled = scrollToHideEnabled,
             isOverlayKey = isOverlayKey,
             isSettingsOpen = isSettingsKey,
-            isFluidBackdropVisible = isFluidBackdropVisible,
+            isAtmosphereActive = isAtmosphereActive,
+            reducedMotion = !animationsEnabled,
             isPrivateVisible = isPrivateVisible,
             isOffline = isOffline,
             autoOpenKeyboardOnLaunch = autoOpenKeyboardOnLaunch,
@@ -278,7 +288,7 @@ fun OopsApp(
                 CompositionLocalProvider(
                     LocalBrowserSharedTransitionScope provides this,
                     LocalSuppressBrowserSharedTransition provides (isSearchCommitActive || chromeBridge.isSearchCommitActiveNow),
-                    LocalFluidBackdropController provides fluidBackdropController,
+                    LocalAtmosphereFlowController provides atmosphereFlowController,
                     LocalTabThumbnailCache provides tabThumbnailCache,
                 ) {
                     Box(modifier = Modifier.fillMaxSize()) {

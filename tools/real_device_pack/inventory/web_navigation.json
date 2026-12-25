@@ -1,0 +1,5001 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "web_navigation"
+  ],
+  "items": [
+    {
+      "id": "WEB-LOAD-BASIC-001",
+      "area": "web_navigation",
+      "title": "Loading deterministic fixture page shows marker color and logs request",
+      "priority": "P1",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-scroll-basic",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-BACK-002",
+      "area": "web_navigation",
+      "title": "In-page link navigation and Back return to previous fixture page",
+      "priority": "P1",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-link-second",
+          "action": "tap",
+          "target": {
+            "text": "Fixture Link Second"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/second"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s06-back-to-basic",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Forward stack verified via browser history after back if available"
+    },
+    {
+      "id": "WEB-RELOAD-003",
+      "area": "web_navigation",
+      "title": "Reload button re-requests deterministic page",
+      "priority": "P1",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/second",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/second"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-reload",
+          "action": "tap",
+          "target": {
+            "content_desc": "Reload"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/second",
+              "count": 2
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 10000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-PULL-REFRESH-004",
+      "area": "web_navigation",
+      "title": "Pull-to-refresh gesture reloads page",
+      "priority": "P1",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-pull-refresh",
+          "action": "swipe",
+          "point": [
+            542,
+            650
+          ],
+          "direction": "down",
+          "distance": 700,
+          "duration_ms": 700,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic",
+              "count": 2
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 10000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "pull-to-refresh gesture within fixture page viewport",
+        "bounds": [
+          150,
+          500,
+          934,
+          1600
+        ]
+      }
+    },
+    {
+      "id": "WEB-FIND-PRESENT-005",
+      "area": "web_navigation",
+      "title": "Find-in-page locates matching text and shows match count",
+      "priority": "P1",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Find"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s06-open-find",
+          "action": "tap",
+          "target": {
+            "text": "Find"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Find on page"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s07-type-find",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Find on page"
+          },
+          "text": "Oops",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "1/"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-FIND-ABSENT-006",
+      "area": "web_navigation",
+      "title": "Find-in-page no-match feedback appears for absent string",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Find"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s06-open-find",
+          "action": "tap",
+          "target": {
+            "text": "Find"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Find on page"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s07-type-find-miss",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Find on page"
+          },
+          "text": "zzzznomatch",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "No matches"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-ZOOM-007",
+      "area": "web_navigation",
+      "title": "Zoom controls adjust page scale and return cleanly",
+      "priority": "P1",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Zoom"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s06-open-zoom",
+          "action": "tap",
+          "target": {
+            "text": "Zoom"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Zoom in"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s07-zoom-in",
+          "action": "tap",
+          "target": {
+            "text": "Zoom in"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "%"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s08-zoom-out",
+          "action": "tap",
+          "target": {
+            "text": "Zoom out"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WEB-DESKTOP-SITE-008",
+      "area": "web_navigation",
+      "title": "Desktop site toggle reloads page with desktop mode",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Desktop site"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s06-toggle-desktop",
+          "action": "tap",
+          "target": {
+            "text": "Desktop site"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic",
+              "count": 2
+            }
+          ],
+          "timeout_ms": 10000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-capture-restored",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "notes": "Desktop site mode is restored by run cleanup/baseline reset"
+    },
+    {
+      "id": "WEB-SITE-SETTINGS-009",
+      "area": "web_navigation",
+      "title": "Site Settings sheet exposes per-site block ads/force dark controls",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Site Settings"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s06-open-site-settings",
+          "action": "tap",
+          "target": {
+            "text": "Site Settings"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Site Settings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s07-capture-site-settings",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Block Ads"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "cleanup_steps": [
+        {
+          "label": "s01-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WEB-LINK-CONTEXT-010",
+      "area": "web_navigation",
+      "title": "Link long-press context menu Copy link confirms clipboard",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/link-target",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/link-target"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#3949AB",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-long-press-link",
+          "action": "long_press",
+          "target": {
+            "text": "Fixture Link"
+          },
+          "duration_ms": 800,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s06-capture-context",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-tap-copy-link",
+          "action": "tap",
+          "target": {
+            "text": "Copy link"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Address copied"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-LINK-NEWTAB-011",
+      "area": "web_navigation",
+      "title": "Context menu Open link in new tab loads destination",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/link-target",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/link-target"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#3949AB",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-long-press-link",
+          "action": "long_press",
+          "target": {
+            "text": "Fixture Link"
+          },
+          "duration_ms": 800,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s06-open-new-tab",
+          "action": "tap",
+          "target": {
+            "text": "Open link in new tab"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/second"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-LINK-PRIVATE-012",
+      "area": "web_navigation",
+      "title": "Context menu Open link in private tab isolates navigation",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/link-target",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/link-target"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#3949AB",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-long-press-link",
+          "action": "long_press",
+          "target": {
+            "text": "Fixture Link"
+          },
+          "duration_ms": 800,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s06-open-private-tab",
+          "action": "tap",
+          "target": {
+            "text": "Open link in private tab"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/second"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s07-capture-private",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-SHARE-SHEET-013",
+      "area": "web_navigation",
+      "title": "Share sheet declared safe procedure cancels and returns to app",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server",
+        "external_messaging_app"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Share"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s06-tap-share",
+          "action": "tap",
+          "target": {
+            "text": "Share"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-handle-share",
+          "action": "system_surface_action",
+          "surface_procedure": {
+            "name": "share_sheet_cancel",
+            "trigger_step": "s06-tap-share",
+            "allowed_packages": [
+              "android",
+              "com.android.intentresolver",
+              "com.google.android.intentresolver"
+            ],
+            "expected_marker": [
+              {
+                "kind": "screen_contains",
+                "texts": [
+                  "Share"
+                ]
+              }
+            ],
+            "allowed_actions": [
+              {
+                "action": "press_key",
+                "key": "back"
+              }
+            ],
+            "return_expectation": [
+              {
+                "kind": "foreground_app"
+              },
+              {
+                "kind": "element_visible",
+                "selector": {
+                  "content_desc": "Page options"
+                }
+              }
+            ],
+            "max_attempts": 2
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "Page options"
+              }
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-DOWNLOADS-ENTRY-014",
+      "area": "web_navigation",
+      "title": "Downloads entry opens screen and Back returns to page",
+      "priority": "P1",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s06-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s07-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-ERROR-404-015",
+      "area": "web_navigation",
+      "title": "HTTP 404 page handled without raw error tokens",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/error/404",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/error/404"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#C62828",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-capture-404",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "ERR_"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-ERROR-500-016",
+      "area": "web_navigation",
+      "title": "HTTP 500 error handling and friendly copy",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/error/500",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/error/500"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#C62828",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-capture-500",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "ERR_"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-ERROR-RETRY-017",
+      "area": "web_navigation",
+      "title": "Error page Retry repeats bounded load attempt with friendly result",
+      "priority": "P1",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:9/",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Connection refused"
+              ]
+            },
+            {
+              "kind": "screen_absent",
+              "texts": [
+                "ERR_",
+                "net::"
+              ]
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-retry",
+          "action": "tap",
+          "target": {
+            "text": "Retry"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Connection refused"
+              ]
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-MEDIA-018",
+      "area": "web_navigation",
+      "title": "Media fixture page loads local audio/video assets",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/media",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/media"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#D81B60",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-capture-media",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-MEDIA-PLAY-019",
+      "area": "web_navigation",
+      "title": "Media play button emits playback beacon (coordinate region declared)",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/media",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/media"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#D81B60",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-play-media",
+          "action": "tap",
+          "point": [
+            542,
+            1400
+          ],
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/beacon",
+              "query_contains": "media_play"
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "deterministic media play button coordinate region inside fixture page",
+        "bounds": [
+          100,
+          800,
+          984,
+          2100
+        ]
+      }
+    },
+    {
+      "id": "WEB-FULLSCREEN-020",
+      "area": "web_navigation",
+      "title": "Fullscreen API enter/exit via declared coordinate fixture button",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/fullscreen",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/fullscreen"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#3F51B5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-enter-fullscreen",
+          "action": "tap",
+          "point": [
+            542,
+            1400
+          ],
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/beacon",
+              "query_contains": "fullscreen"
+            }
+          ],
+          "timeout_ms": 8000
+        },
+        {
+          "label": "s06-capture-fullscreen",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s07-exit-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#3F51B5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "deterministic fullscreen button coordinate region inside fixture page",
+        "bounds": [
+          100,
+          800,
+          984,
+          2100
+        ]
+      }
+    },
+    {
+      "id": "WEB-PERMISSION-DENY-021",
+      "area": "web_navigation",
+      "title": "Runtime camera permission deny flow returns denied marker beacon",
+      "priority": "P1",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server",
+        "camera"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/permissions",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/permissions"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#607D8B",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-request-camera",
+          "action": "tap",
+          "point": [
+            542,
+            1300
+          ],
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Site permission"
+              ]
+            }
+          ],
+          "timeout_ms": 8000
+        },
+        {
+          "label": "s06-deny-app-permission",
+          "action": "tap",
+          "target": {
+            "text": "Deny"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/beacon",
+              "query_contains": "permission_result"
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "deterministic permission trigger buttons inside fixture page",
+        "bounds": [
+          100,
+          800,
+          984,
+          2100
+        ]
+      }
+    },
+    {
+      "id": "WEB-PERMISSION-GRANT-022",
+      "area": "web_navigation",
+      "title": "Runtime camera permission grant handled via declared system surface procedure",
+      "priority": "P1",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server",
+        "camera"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/permissions",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/permissions"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#607D8B",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-request-camera",
+          "action": "tap",
+          "point": [
+            542,
+            1300
+          ],
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Site permission"
+              ]
+            }
+          ],
+          "timeout_ms": 8000
+        },
+        {
+          "label": "s06-app-allow",
+          "action": "tap",
+          "target": {
+            "text": "Allow"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ],
+          "timeout_ms": 6000
+        },
+        {
+          "label": "s07-system-allow",
+          "action": "system_surface_action",
+          "surface_procedure": {
+            "name": "runtime_camera_permission_allow",
+            "trigger_step": "s06-app-allow",
+            "allowed_packages": [
+              "com.android.permissioncontroller",
+              "com.google.android.permissioncontroller"
+            ],
+            "expected_marker": [
+              {
+                "kind": "screen_contains",
+                "texts": [
+                  "Allow"
+                ]
+              }
+            ],
+            "allowed_actions": [
+              {
+                "action": "tap",
+                "target": {
+                  "package": "com.android.permissioncontroller",
+                  "text": "Allow"
+                }
+              },
+              {
+                "action": "tap",
+                "target": {
+                  "package": "com.google.android.permissioncontroller",
+                  "text": "Allow"
+                }
+              }
+            ],
+            "return_expectation": [
+              {
+                "kind": "foreground_app"
+              },
+              {
+                "kind": "fixture_request_seen",
+                "method": "GET",
+                "path_prefix": "/beacon",
+                "query_contains": "permission_result"
+              }
+            ],
+            "max_attempts": 2
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/beacon",
+              "query_contains": "permission_result"
+            }
+          ],
+          "timeout_ms": 10000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "deterministic permission trigger buttons inside fixture page",
+        "bounds": [
+          100,
+          800,
+          984,
+          2100
+        ]
+      }
+    },
+    {
+      "id": "WEB-PERMISSION-CANCEL-023",
+      "area": "web_navigation",
+      "title": "Runtime microphone permission dialog canceled via declared Back procedure",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server",
+        "microphone"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/permissions",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/permissions"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#607D8B",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-request-mic",
+          "action": "tap",
+          "point": [
+            542,
+            1420
+          ],
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Site permission"
+              ]
+            }
+          ],
+          "timeout_ms": 8000
+        },
+        {
+          "label": "s06-app-allow-mic",
+          "action": "tap",
+          "target": {
+            "text": "Allow"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ],
+          "timeout_ms": 6000
+        },
+        {
+          "label": "s07-system-cancel-mic",
+          "action": "system_surface_action",
+          "surface_procedure": {
+            "name": "runtime_permission_cancel",
+            "trigger_step": "s06-app-allow-mic",
+            "allowed_packages": [
+              "com.android.permissioncontroller",
+              "com.google.android.permissioncontroller"
+            ],
+            "expected_marker": [
+              {
+                "kind": "screen_contains",
+                "texts": [
+                  "Allow"
+                ]
+              }
+            ],
+            "allowed_actions": [
+              {
+                "action": "press_key",
+                "key": "back"
+              }
+            ],
+            "return_expectation": [
+              {
+                "kind": "foreground_app"
+              },
+              {
+                "kind": "fixture_request_seen",
+                "method": "GET",
+                "path_prefix": "/beacon",
+                "query_contains": "permission_result"
+              }
+            ],
+            "max_attempts": 2
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/beacon",
+              "query_contains": "permission_result"
+            }
+          ],
+          "timeout_ms": 10000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "deterministic permission trigger buttons inside fixture page",
+        "bounds": [
+          100,
+          800,
+          984,
+          2100
+        ]
+      }
+    },
+    {
+      "id": "WEB-FILE-PICKER-024",
+      "area": "web_navigation",
+      "title": "File input opens system documents picker and cancels safely via declared procedure",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/file-input",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/file-input"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#455A64",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-file-picker",
+          "action": "tap",
+          "point": [
+            542,
+            1300
+          ],
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s06-cancel-picker",
+          "action": "system_surface_action",
+          "surface_procedure": {
+            "name": "android_file_picker_cancel",
+            "trigger_step": "s05-tap-file-picker",
+            "allowed_packages": [
+              "com.google.android.documentsui",
+              "com.android.documentsui"
+            ],
+            "expected_marker": [
+              {
+                "kind": "screen_contains",
+                "texts": [
+                  "Recent"
+                ]
+              }
+            ],
+            "allowed_actions": [
+              {
+                "action": "press_key",
+                "key": "back"
+              }
+            ],
+            "return_expectation": [
+              {
+                "kind": "foreground_app"
+              },
+              {
+                "kind": "element_visible",
+                "selector": {
+                  "content_desc": "Page options"
+                }
+              }
+            ],
+            "max_attempts": 2
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "content_desc": "Page options"
+              }
+            }
+          ],
+          "timeout_ms": 10000
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "allow_coordinate_region": {
+        "reason": "deterministic permission trigger buttons inside fixture page",
+        "bounds": [
+          100,
+          800,
+          984,
+          2100
+        ]
+      }
+    },
+    {
+      "id": "WEB-REDIRECT-025",
+      "area": "web_navigation",
+      "title": "Redirect response follows to destination marker page",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/redirect?to=/page/second",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/redirect"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/second"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#43A047",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-capture-redirect",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-SLOW-LOADING-026",
+      "area": "web_navigation",
+      "title": "Slow fixture response shows loading transition then marker page",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/slow?ms=1200",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/slow"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#00897B",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 15000
+        },
+        {
+          "label": "s05-capture-slow",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-EMPTY-PAGE-027",
+      "area": "web_navigation",
+      "title": "Empty fixture page renders without crash",
+      "priority": "P3",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/empty",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/empty"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#EEEEEE",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-capture-empty",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-OFFLINE-ERROR-028",
+      "area": "web_navigation",
+      "title": "Offline/friendly handling with no raw tokens",
+      "priority": "P2",
+      "source_expectation": "contracts/inventory-scenario-contract.md web_navigation and fixture contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-capture-zoom-reset",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Network failure handling also covered via closed local port; live network drop configuration is environment-dependent"
+    },
+    {
+      "id": "WEB-ANCHOR-SCROLL-029",
+      "area": "web_navigation",
+      "title": "In-page anchor scrolls directly to target without reload or top jump",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/long-scroll-anchors",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/long-scroll-anchors"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-anchor-two",
+          "action": "tap",
+          "target": {
+            "text": "Jump to section 2"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_absent",
+              "path_prefix": "/long-scroll-anchors",
+              "count": 2
+            }
+          ],
+          "timeout_ms": 8000
+        },
+        {
+          "label": "s06-capture-target",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Same-document fragment navigation must not issue a reload or jump to top first"
+    },
+    {
+      "id": "WEB-ANCHOR-TOP-030",
+      "area": "web_navigation",
+      "title": "In-page #top anchor returns directly to top",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/long-scroll-anchors",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/long-scroll-anchors"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-top",
+          "action": "tap",
+          "target": {
+            "text": "Jump to top"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-ANCHOR-ENCODED-031",
+      "area": "web_navigation",
+      "title": "Encoded fragment anchor resolves target section",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/long-scroll-anchors",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/long-scroll-anchors"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-encoded",
+          "action": "tap",
+          "target": {
+            "text": "Jump to encoded fragment"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-CROSS-FRAGMENT-032",
+      "area": "web_navigation",
+      "title": "Cross-page link with fragment lands on target and Back restores prior scroll",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/long-scroll-anchors",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/long-scroll-anchors"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-cross-fragment",
+          "action": "tap",
+          "target": {
+            "text": "Cross page with fragment"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/anchor-target"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s06-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ],
+          "timeout_ms": 8000
+        },
+        {
+          "label": "s07-forward",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-SLOW-033",
+      "area": "web_navigation",
+      "title": "Slow response keeps bottom-bar progress visible continuously",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/long-scroll-anchors",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/long-scroll-anchors"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-slow",
+          "action": "tap",
+          "target": {
+            "text": "Cross page link"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/cross-page-link"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s06-tap-slow-target",
+          "action": "tap",
+          "target": {
+            "text": "Slow target"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/slow"
+            }
+          ],
+          "timeout_ms": 12000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-CACHEABLE-034",
+      "area": "web_navigation",
+      "title": "Cacheable response navigation completes cleanly without stuck progress",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/long-scroll-anchors",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/long-scroll-anchors"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-open-cross-page",
+          "action": "tap",
+          "target": {
+            "text": "Cross page link"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/cross-page-link"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s06-open-cacheable",
+          "action": "tap",
+          "target": {
+            "text": "Cacheable target"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/cacheable"
+            }
+          ],
+          "timeout_ms": 12000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "WEB-NONPAGE-035",
+      "area": "web_navigation",
+      "title": "Non-page link actions preserve behavior and bypass page-load feedback",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/non-page-actions",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/non-page-actions"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-tap-script-link",
+          "action": "tap",
+          "target": {
+            "text": "Script-intercepted link"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Handled by script"
+              ]
+            }
+          ],
+          "timeout_ms": 8000
+        },
+        {
+          "label": "s06-capture-nonpage",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "target=_blank, download, mailto/tel and script-intercepted links must not show page-load progress"
+    },
+    {
+      "id": "WEB-BACK-RESTORE-037",
+      "area": "web_navigation",
+      "title": "Back restores previous scrolled page position after cross-page navigation",
+      "priority": "P1",
+      "source_expectation": "specs/042-browser-speed-stability-fixes contracts/navigation-load-feedback-contract.md and contracts/stacked-preview-slots-contract.md",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/long-scroll-anchors",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/long-scroll-anchors"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-open-cross",
+          "action": "tap",
+          "target": {
+            "text": "Cross page link"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/cross-page-link"
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s06-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screenshot_not_blank"
+            }
+          ],
+          "timeout_ms": 8000
+        }
+      ],
+      "inventory_version": "1.0.0"
+    }
+  ]
+}

@@ -31,17 +31,19 @@ fun formatDownloadSize(
 ): String? {
     if (status == DownloadStatus.COMPLETED) {
         val total = totalBytes?.takeIf { it > 0L } ?: bytesDownloaded.takeIf { it > 0L }
-        return total?.let { Formatter.formatShortFileSize(context, it) }
+        return total?.let { formatDownloadFileSize(context, it) }
     }
-    val downloadedStr = Formatter.formatShortFileSize(context, bytesDownloaded)
+    val downloadedStr = formatDownloadFileSize(context, bytesDownloaded)
     return if (totalBytes != null && totalBytes > 0L) {
-        "$downloadedStr / ${Formatter.formatShortFileSize(context, totalBytes)}"
+        "$downloadedStr / ${formatDownloadFileSize(context, totalBytes)}"
     } else if (bytesDownloaded > 0L) {
         downloadedStr
     } else {
         null
     }
 }
+
+fun formatDownloadFileSize(context: Context, bytes: Long): String = Formatter.formatShortFileSize(context, bytes).replace("kB", "KB")
 
 private class DownloadFormatterThreadCache {
     val date = Date()

@@ -49,6 +49,10 @@ internal class GeckoSessionPersistenceCoordinator(
 
     override fun flushActiveSessionState() = tabOperationsCoordinator.flushActiveSessionState()
 
+    override fun onAppForegrounded() = tabOperationsCoordinator.onAppForegrounded()
+
+    override fun onAppStopped() = tabOperationsCoordinator.onAppStopped()
+
     override fun trimMemory(level: Int) {
         onLowMemoryTrim(level)
         tabOperationsCoordinator.trimMemory(level)

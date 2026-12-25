@@ -33,6 +33,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.common.oops.core.designsystem.component.rememberIsDarkThemeSurface
+import com.common.oops.core.designsystem.theme.CandyLandSkyColors
 import com.common.oops.core.designsystem.theme.OopsTheme
 import com.common.oops.core.designsystem.theme.ThemePreviews
 import com.common.oops.core.ui.OopsMotion
@@ -53,6 +55,7 @@ internal fun TabsGatherClearAllHintOverlay(
     anchorCardHeightPxProvider: () -> Int,
     fallbackCardHeightPx: Int,
     modifier: Modifier = Modifier,
+    useDarkBackdrop: Boolean = rememberIsDarkThemeSurface(),
 ) {
     val density = LocalDensity.current
     val hintCardGapPx = with(density) { GatherHintCardGap.roundToPx() }
@@ -62,6 +65,7 @@ internal fun TabsGatherClearAllHintOverlay(
         content = {
             TabsGatherClearAllHint(
                 visible = visible,
+                useDarkBackdrop = useDarkBackdrop,
                 modifier = Modifier.padding(horizontal = 24.dp),
             )
         },
@@ -98,8 +102,14 @@ internal fun TabsGatherClearAllHintOverlay(
 internal fun TabsGatherClearAllHint(
     visible: Boolean,
     modifier: Modifier = Modifier,
+    useDarkBackdrop: Boolean = rememberIsDarkThemeSurface(),
 ) {
     val motionScheme = OopsMotion.expressive
+    val hintColor = if (useDarkBackdrop) {
+        Color.White.copy(alpha = 0.82f)
+    } else {
+        CandyLandSkyColors.InkOceanNavy.copy(alpha = 0.82f)
+    }
     AnimatedVisibility(
         visible = visible,
         enter = fadeIn(motionScheme.fastEffectsSpec()) +
@@ -111,7 +121,7 @@ internal fun TabsGatherClearAllHint(
         Text(
             text = stringResource(R.string.feature_tabs_impl_swipe_up_clear_all),
             style = MaterialTheme.typography.titleSmall,
-            color = Color.White.copy(alpha = 0.82f),
+            color = hintColor,
             textAlign = TextAlign.Center,
         )
     }

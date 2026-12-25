@@ -17,6 +17,7 @@ package com.common.oops
 
 import org.junit.Test
 import javax.inject.Inject
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -32,6 +33,20 @@ class OopsApplicationProcessGuardTest {
             eagerInjectFields.isEmpty(),
             "Expected zero eager @Inject fields on OopsApplication, found: ${eagerInjectFields.map { it.name }}",
         )
+    }
+
+    @Test
+    fun `main process startup warms engine synchronously before deferred visual work`() {
+        val application = OopsApplication()
+        val order = mutableListOf<String>()
+        application.runMainProcessStartup(
+            warmUpEngine = { order += "warm_up" },
+            startSessionObserving = { order += "observe_sessions" },
+            scheduleDeferredVisualWork = { order += "deferred_visual_queue" },
+        )
+        assertEquals(listOf("warm_up", "observe_sessions", "deferred_visual_queue"), order)
+        // Warm-up executes inline (not posted behind onboarding/session-restore/visual queues).
+        assertEquals("warm_up", order.first())
     }
 
     @Test

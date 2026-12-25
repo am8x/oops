@@ -17,6 +17,7 @@ package com.common.oops.core.browser
 
 import com.common.oops.core.model.browser.ActiveTabNavigationState
 import com.common.oops.core.model.browser.ActiveTabProgressState
+import com.common.oops.core.model.browser.NavigationTrigger
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -27,6 +28,17 @@ interface BrowserNavigationController {
     val activeNavigationState: StateFlow<ActiveTabNavigationState>
 
     fun loadUrl(url: String)
+
+    /**
+     * Commits a navigation with an explicit trigger so activation feedback can be published
+     * synchronously in the input handler (e.g. search commit vs typed URL).
+     */
+    fun navigate(url: String, trigger: NavigationTrigger) {
+        openUrlInActiveOrNewTab(url)
+    }
+
+    /** Signals that the first display frame after an activation has been presented. */
+    fun onNavigationFrameRendered() = Unit
 
     fun reload()
 

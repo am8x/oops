@@ -52,6 +52,26 @@ class BaselineProfileGenerator {
         device.wait(Until.hasObject(By.desc("Page options")), UI_TIMEOUT_MS)
         device.waitForIdle()
 
+        // Exercise Page Options & Find in Page so CommonDecorationBox/InteractiveListItem/ScaffoldLayout AOT compile.
+        device.findObject(By.desc("Page options"))?.let { pageOpts ->
+            runCatching {
+                pageOpts.click()
+                device.waitForIdle()
+                val findBtn = device.wait(Until.findObject(By.text("Find")), UI_TIMEOUT_MS)
+                if (findBtn != null) {
+                    findBtn.click()
+                    device.waitForIdle()
+                    device.wait(Until.findObject(By.clazz("android.widget.EditText")), UI_TIMEOUT_MS)
+                        ?.text = "a"
+                    device.waitForIdle()
+                    device.pressBack()
+                } else {
+                    device.pressBack()
+                }
+            }
+            device.wait(Until.hasObject(By.desc("Page options")), UI_TIMEOUT_MS)
+        }
+
         openTabSwitcher()
         scrollVisibleListDown(steps = 2)
         val archiveButton = device.wait(Until.findObject(By.desc("Archived tabs")), UI_TIMEOUT_MS)
@@ -79,6 +99,22 @@ class BaselineProfileGenerator {
         if (device.findObject(By.pkg(TARGET_PACKAGE).text("Search settings")) != null ||
             device.findObject(By.pkg(TARGET_PACKAGE).text("Privacy")) != null
         ) {
+            // Exercise Settings Search to AOT-compile search bar, breadcrumbs, and InteractiveListItem.
+            device.findObject(By.pkg(TARGET_PACKAGE).text("Search settings"))?.let { searchBar ->
+                runCatching {
+                    searchBar.click()
+                    device.waitForIdle()
+                    Thread.sleep(300)
+                    device.wait(Until.findObject(By.clazz("android.widget.EditText")), UI_TIMEOUT_MS)
+                        ?.text = "dns"
+                    device.waitForIdle()
+                    scrollVisibleListDown(steps = 1)
+                    device.pressBack()
+                    device.waitForIdle()
+                    device.pressBack()
+                }
+                device.wait(Until.hasObject(By.pkg(TARGET_PACKAGE).text("Search settings")), UI_TIMEOUT_MS)
+            }
             for (category in listOf(
                 "Search",
                 "Address bar",

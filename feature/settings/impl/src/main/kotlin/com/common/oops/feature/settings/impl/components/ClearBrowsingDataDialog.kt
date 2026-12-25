@@ -15,9 +15,7 @@
  */
 package com.common.oops.feature.settings.impl.components
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -43,7 +41,6 @@ import com.common.oops.core.designsystem.theme.ThemePreviews
 import com.common.oops.core.model.data.BrowsingDataCategory
 import com.common.oops.feature.settings.impl.R
 import com.common.oops.feature.settings.impl.privacy.ClearBrowsingDataConfirmation
-import com.common.oops.feature.settings.impl.privacy.ClearBrowsingDataConfirmationItem
 import com.common.oops.feature.settings.impl.privacy.rememberClearBrowsingDataConfirmation
 
 /**
@@ -80,25 +77,16 @@ internal fun ClearBrowsingDataDialog(
             Text(text = stringResource(R.string.feature_settings_impl_clear_dialog_title))
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (hasSelection) {
-                    Text(
-                        text = stringResource(R.string.feature_settings_impl_clear_dialog_summary_header),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    confirmation.items.forEach { item ->
-                        Text(
-                            text = item.summaryLine(),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                    }
-                } else {
-                    Text(
-                        text = stringResource(R.string.feature_settings_impl_clear_dialog_empty_selection),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
+            Text(
+                text = stringResource(
+                    if (hasSelection) {
+                        R.string.feature_settings_impl_clear_dialog_summary_header
+                    } else {
+                        R.string.feature_settings_impl_clear_dialog_empty_selection
+                    },
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+            )
         },
         confirmButton = {
             Button(
@@ -129,8 +117,6 @@ internal fun ClearBrowsingDataDialog(
         },
     )
 }
-
-private fun ClearBrowsingDataConfirmationItem.summaryLine(): String = if (countText.isNullOrBlank()) label else "$label · $countText"
 
 @ThemePreviews
 @Composable

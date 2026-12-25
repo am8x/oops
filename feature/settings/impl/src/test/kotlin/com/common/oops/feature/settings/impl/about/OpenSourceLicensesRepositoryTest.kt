@@ -20,11 +20,14 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
+@RunWith(RobolectricTestRunner::class)
 class OpenSourceLicensesRepositoryTest {
 
     @get:Rule
@@ -80,5 +83,50 @@ class OpenSourceLicensesRepositoryTest {
 
         assertNull(repository.getLicenseDetail(42, "non.existent:lib"))
         assertNull(repository.getLicenseDetail(0, "androidx.core:core-ktx"))
+    }
+
+    @Test
+    fun `getLicenses preserves description and website from AboutLibraries JSON`() = runTest {
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val rawJson = """
+            {
+              "libraries": [
+                {
+                  "uniqueId": "net.raymondhill:ublock-origin",
+                  "artifactVersion": "1.76.2",
+                  "name": "uBlock Origin (modified)",
+                  "description": "Modified copy under GPL-3.0-only.",
+                  "website": "https://github.com/Gemoed/oops/tree/main/core/browser/src/main/assets/ublock_origin",
+                  "developers": [],
+                  "licenses": ["GPL-3.0-only"]
+                }
+              ],
+              "licenses": {
+                "GPL-3.0-only": {
+                  "name": "GNU General Public License v3.0",
+                  "url": "https://www.gnu.org/licenses/gpl-3.0.html",
+                  "spdxId": "GPL-3.0-only",
+                  "hash": "GPL-3.0-only",
+                  "internalHash": "GPL-3.0-only",
+                  "content": "GNU GENERAL PUBLIC LICENSE Version 3"
+                }
+              }
+            }
+        """.trimIndent()
+        val repository = OpenSourceLicensesRepository(
+            readRawJson = { rawJson },
+            ioDispatcher = dispatcher,
+            defaultDispatcher = dispatcher,
+        )
+
+        val detail = repository.getLicenseDetail(1, "net.raymondhill:ublock-origin")
+        assertNotNull(detail)
+        assertEquals("uBlock Origin (modified)", detail.name)
+        assertEquals("Modified copy under GPL-3.0-only.", detail.description)
+        assertEquals(
+            "https://github.com/Gemoed/oops/tree/main/core/browser/src/main/assets/ublock_origin",
+            detail.website,
+        )
+        assertEquals("GNU GENERAL PUBLIC LICENSE Version 3", detail.licenseText)
     }
 }

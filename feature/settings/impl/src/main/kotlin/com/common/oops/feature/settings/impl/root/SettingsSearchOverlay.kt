@@ -16,6 +16,7 @@
 package com.common.oops.feature.settings.impl.root
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -212,16 +213,23 @@ internal fun SettingsSearchBarWithOverlay(
         },
         colors = searchBarColors,
     ) {
-        SettingsSearchResultsContent(
-            searchUiState = searchUiState,
-            onSelectEntry = { entry ->
-                coroutineScope.launch {
-                    searchBarState.animateToCollapsed()
-                    textFieldState.clearText()
-                    onSearchAction(entry.action)
-                }
-            },
-        )
+        AnimatedVisibility(
+            visible = isSearchExpanded,
+            enter = fadeIn(animationSpec = OopsMotion.standard.defaultEffectsSpec()),
+            exit = fadeOut(animationSpec = OopsMotion.standard.fastEffectsSpec()),
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            SettingsSearchResultsContent(
+                searchUiState = searchUiState,
+                onSelectEntry = { entry ->
+                    coroutineScope.launch {
+                        searchBarState.animateToCollapsed()
+                        textFieldState.clearText()
+                        onSearchAction(entry.action)
+                    }
+                },
+            )
+        }
     }
 }
 
@@ -275,6 +283,10 @@ internal fun SettingsSearchResultsContent(
 
             is SettingsSearchUiState.Results -> {
                 val itemColors = settingsSegmentedColors()
+                val breadcrumbSeparator = stringResource(
+                    R.string.feature_settings_impl_breadcrumb_separator,
+                )
+                val context = LocalContext.current
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxSize()
@@ -315,12 +327,11 @@ internal fun SettingsSearchResultsContent(
                                 colors = itemColors,
                                 contentPadding = SettingsSegmentedContentPadding,
                                 supportingContent = {
-                                    val separator = stringResource(
-                                        R.string.feature_settings_impl_breadcrumb_separator,
-                                    )
-                                    val breadcrumb = entry.breadcrumbRes
-                                        .map { stringResource(it) }
-                                        .joinToString(separator)
+                                    val breadcrumb = remember(entry.id, breadcrumbSeparator, context) {
+                                        entry.breadcrumbRes.joinToString(breadcrumbSeparator) { resId ->
+                                            context.getString(resId)
+                                        }
+                                    }
                                     Text(text = breadcrumb)
                                 },
                                 modifier = Modifier.animateItem(),

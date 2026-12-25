@@ -15,5 +15,6 @@
      limitations under the License.
 -->
 <resources>
-    <color name="splash_background">#FF87C4FF</color>
+    <!-- SK-02-INV-A solid deep plum splash backdrop matching Figma Splash_Screen_Preview_SK02_Inverted -->
+    <color name="splash_background">#FF32102E</color>
 </resources>

@@ -307,18 +307,18 @@ private fun BlockAdsHeadline(modifier: Modifier = Modifier) {
     val headline = remember(prefix, emphasis, suffix) {
         buildAnnotatedString {
             append(prefix)
-            append(' ')
+            append('\n')
             withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
                 append(emphasis)
             }
-            append('\n')
+            append(' ')
             append(suffix)
         }
     }
     Text(
         text = headline,
         style = MaterialTheme.typography.displaySmallEmphasized,
-        color = OnboardingTokens.InkTwilightIndigo,
+        color = OnboardingTokens.InkOceanNavy,
         textAlign = TextAlign.Center,
         modifier = modifier,
     )

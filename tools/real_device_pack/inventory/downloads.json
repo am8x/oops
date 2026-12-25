@@ -1,0 +1,1710 @@
+{
+  "inventory_version": "1.0.0",
+  "area": [
+    "downloads"
+  ],
+  "items": [
+    {
+      "id": "DOWN-EMPTY-001",
+      "area": "downloads",
+      "title": "Downloads empty state copy and entry point",
+      "priority": "P1",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "onboarded",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/page/basic",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/page/basic"
+            },
+            {
+              "kind": "pixel_color",
+              "expected_rgb": "#1E88E5",
+              "region": [
+                100,
+                650,
+                984,
+                1800
+              ],
+              "tolerance": 48
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s06-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s07-capture-empty",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "No downloads. Spotless."
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Downloads empty state verified on onboarded profile before any test download"
+    },
+    {
+      "id": "DOWN-PROMPT-002",
+      "area": "downloads",
+      "title": "Fixture download endpoint prompts and completes download",
+      "priority": "P1",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/download/oops_fixture_download.txt",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/download/oops_fixture_download.txt"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Download this file?"
+              ]
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-confirm-download",
+          "action": "tap",
+          "target": {
+            "text": "Download"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/download/oops_fixture_download.txt"
+            }
+          ],
+          "timeout_ms": 10000
+        },
+        {
+          "label": "s06-capture-download",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-LIST-003",
+      "area": "downloads",
+      "title": "Completed fixture download appears in list with Finished status",
+      "priority": "P1",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-find-file",
+          "action": "assert",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "oops_fixture_download.txt"
+              ]
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Finished"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-SELECTION-004",
+      "area": "downloads",
+      "title": "Long-press download enters multi-select mode",
+      "priority": "P2",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-long-press-file",
+          "action": "long_press",
+          "target": {
+            "text_contains": "oops_fixture_download.txt"
+          },
+          "duration_ms": 800,
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-capture-selection",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-SEARCH-005",
+      "area": "downloads",
+      "title": "Downloads search filters by name/site with keyboard",
+      "priority": "P2",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-search-download",
+          "action": "tap",
+          "target": {
+            "text_contains": "Find a download"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-type-search",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Search by name"
+          },
+          "text": "oops_fixture",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "oops_fixture_download.txt"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-SEARCH-NO-006",
+      "area": "downloads",
+      "title": "Downloads search no-results state",
+      "priority": "P2",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-search-download",
+          "action": "tap",
+          "target": {
+            "text_contains": "Find a download"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s05-type-search",
+          "action": "type_text",
+          "target": {
+            "text_contains": "Search by name"
+          },
+          "text": "zzzznothing",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "No matches"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-PROGRESS-007",
+      "area": "downloads",
+      "title": "Active slow download shows in-progress status",
+      "priority": "P2",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-tap-address",
+          "action": "tap",
+          "target": {
+            "text_contains": "Search or enter an address"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "ime_visible",
+              "visible": true
+            }
+          ]
+        },
+        {
+          "label": "s03-type-url",
+          "action": "type_text",
+          "target": {
+            "class": "android.widget.EditText"
+          },
+          "text": "http://127.0.0.1:{fixture_port}/download/oops_slow_download.txt?ms=4000",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "class": "android.widget.EditText"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s04-go",
+          "action": "press_key",
+          "key": "enter",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "fixture_request_seen",
+              "method": "GET",
+              "path_prefix": "/download/oops_slow_download.txt"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Download this file?"
+              ]
+            }
+          ],
+          "timeout_ms": 12000
+        },
+        {
+          "label": "s05-confirm-slow",
+          "action": "tap",
+          "target": {
+            "text": "Download"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ],
+          "timeout_ms": 6000
+        },
+        {
+          "label": "s06-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s07-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s08-capture-active",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "In progress"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-PAUSE-RESUME-008",
+      "area": "downloads",
+      "title": "Pause all/resume all controls are handled when active downloads exist",
+      "priority": "P3",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-pause-all",
+          "action": "tap",
+          "target": {
+            "text": "Pause all"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-resume-all",
+          "action": "tap",
+          "target": {
+            "text": "Resume all"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "If no active download remains, controls are absent and item is blocked as a blind spot"
+    },
+    {
+      "id": "DOWN-MORE-OPTIONS-009",
+      "area": "downloads",
+      "title": "Downloads overflow menu opens with available actions",
+      "priority": "P2",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-more-actions",
+          "action": "tap",
+          "target": {
+            "content_desc": "More actions"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-capture-more",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-CLEAR-FINISHED-010",
+      "area": "downloads",
+      "title": "Clear finished removes completed downloads",
+      "priority": "P2",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-more-actions",
+          "action": "tap",
+          "target": {
+            "content_desc": "More actions"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-clear-finished",
+          "action": "tap",
+          "target": {
+            "text": "Clear finished"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-DELETE-DIALOG-011",
+      "area": "downloads",
+      "title": "Delete all downloads asks for confirmation and can cancel",
+      "priority": "P2",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-more-actions",
+          "action": "tap",
+          "target": {
+            "content_desc": "More actions"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-delete-all",
+          "action": "tap",
+          "target": {
+            "text": "Delete all downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Delete"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s06-cancel-delete",
+          "action": "tap",
+          "target": {
+            "text": "Cancel"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-FILTERS-012",
+      "area": "downloads",
+      "title": "Downloads type filter tabs switch empty/list states",
+      "priority": "P2",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-filter-docs",
+          "action": "tap",
+          "target": {
+            "text": "Docs"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-filter-images",
+          "action": "tap",
+          "target": {
+            "text": "Pictures"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s06-filter-all",
+          "action": "tap",
+          "target": {
+            "text": "All"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-PERSIST-013",
+      "area": "downloads",
+      "title": "Downloads persist across app relaunch",
+      "priority": "P2",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-verify-persist",
+          "action": "capture_checkpoint",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "oops_fixture_download.txt"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-BACK-014",
+      "area": "downloads",
+      "title": "Back from Downloads returns to browser home",
+      "priority": "P2",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-back",
+          "action": "press_key",
+          "key": "back",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0"
+    },
+    {
+      "id": "DOWN-ITEM-SHARE-015",
+      "area": "downloads",
+      "title": "Download item share action invokes handoff safely",
+      "priority": "P3",
+      "source_expectation": "Downloads strings feature_downloads_impl_* and fixture download contract",
+      "baseline": "fixture_ready",
+      "requirements": [
+        "physical_device",
+        "fixture_server",
+        "external_messaging_app"
+      ],
+      "preconditions": [
+        {
+          "kind": "foreground_app"
+        },
+        {
+          "kind": "element_visible",
+          "selector": {
+            "text_contains": "Search or enter an address"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "s01-launch",
+          "action": "launch_app",
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text_contains": "Search or enter an address"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s02-page-options",
+          "action": "tap",
+          "target": {
+            "content_desc": "Page options"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "element_visible",
+              "selector": {
+                "text": "Downloads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "s03-open-downloads",
+          "action": "tap",
+          "target": {
+            "text": "Downloads"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            },
+            {
+              "kind": "screen_contains",
+              "texts": [
+                "Downloads"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "s04-open-item-menu",
+          "action": "tap",
+          "target": {
+            "content_desc": "More actions"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        },
+        {
+          "label": "s05-share-item",
+          "action": "tap",
+          "target": {
+            "text": "Send"
+          },
+          "expect_after": [
+            {
+              "kind": "foreground_app"
+            }
+          ]
+        }
+      ],
+      "inventory_version": "1.0.0",
+      "notes": "Skipped with blind spot when share target unavailable"
+    }
+  ]
+}

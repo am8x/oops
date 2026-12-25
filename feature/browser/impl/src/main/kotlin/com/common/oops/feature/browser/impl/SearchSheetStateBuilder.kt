@@ -92,12 +92,36 @@ internal fun composeBrowserUiState(
     )
 }
 
+internal fun applyBrowserOverlayState(
+    coreState: BrowserUiState.Active,
+    overlay: BrowserOverlayInputs,
+    userData: UserData,
+    bangCatalog: BangCatalogSnapshot,
+    resolveNavigationInput: ResolveNavigationInputUseCase,
+): BrowserUiState.Active {
+    val searchSheetState = overlay.searchDraft?.let { draft ->
+        buildSearchSheetState(
+            draft = draft,
+            suggestions = overlay.suggestions,
+            userData = userData,
+            bangCatalog = bangCatalog,
+            resolveNavigationInput = resolveNavigationInput,
+        )
+    }
+    return coreState.copy(
+        searchSheet = searchSheetState,
+        isPageOptionsOpen = overlay.isPageOptionsOpen,
+        isCurrentPageBookmarked = overlay.isBookmarked,
+    )
+}
+
 internal data class SearchDraft(
     val target: SearchSheetTarget,
     val query: String,
     val previousQuery: String = "",
     val isPrivate: Boolean,
     val activeBang: ActiveBangSelection? = null,
+    val allowClipboardLookup: Boolean = true,
 )
 
 internal fun applySearchQueryChange(
@@ -111,6 +135,7 @@ internal fun applySearchQueryChange(
             previousQuery = current.query,
             query = newQuery,
             activeBang = null,
+            allowClipboardLookup = true,
         )
     }
     if (current.activeBang == null) {
@@ -120,10 +145,15 @@ internal fun applySearchQueryChange(
                 previousQuery = "",
                 query = activated.remainingQuery,
                 activeBang = activated.shortcut.toActiveSelection(),
+                allowClipboardLookup = true,
             )
         }
     }
-    return current.copy(previousQuery = current.query, query = newQuery)
+    return current.copy(
+        previousQuery = current.query,
+        query = newQuery,
+        allowClipboardLookup = true,
+    )
 }
 
 internal fun applyBangSelection(
@@ -135,6 +165,7 @@ internal fun applyBangSelection(
         previousQuery = "",
         query = remaining,
         activeBang = shortcut.toActiveSelection(),
+        allowClipboardLookup = true,
     )
 }
 
@@ -209,13 +240,23 @@ internal fun mapToBrowserUiState(
         snapshot = tabsSnapshot,
         autoArchiveDuration = userData.autoArchiveDuration,
     )
-    val hasOpenTabs = partitioned.activeTabs.isNotEmpty() || partitioned.privateTabs.isNotEmpty()
-    val currentModeTabs = if (session.isPrivate) partitioned.privateTabs else partitioned.activeTabs
-    val tabPreviews = selectBottomBarPreviews(
-        tabs = currentModeTabs,
+    val visibleIds = buildSet {
+        partitioned.activeTabs.forEach { add(it.id) }
+        partitioned.privateTabs.forEach { add(it.id) }
+    }
+    val allOpenTabs = tabsSnapshot.tabs.filter { it.id in visibleIds }
+    val hasOpenTabs = allOpenTabs.isNotEmpty()
+    val stackedPreviewSlots = selectBottomBarPreviews(
+        tabs = allOpenTabs,
         selectedTabId = partitioned.selectedTabId,
+        isPrivateMode = session.isPrivate,
     )
-    val selectedTab = currentModeTabs
+    val tabsById = allOpenTabs.associateBy { it.id }
+    val tabPreviews = listOfNotNull(
+        stackedPreviewSlots.back.tabId?.let(tabsById::get),
+        stackedPreviewSlots.front.tabId?.let(tabsById::get),
+    )
+    val selectedTab = allOpenTabs
         .firstOrNull { it.id == partitioned.selectedTabId }
         ?.takeIf { it.url == session.url }
     val currentUrl = session.url
@@ -243,8 +284,9 @@ internal fun mapToBrowserUiState(
         selectedTabId = tabsSnapshot.selectedTabId,
         activeInteraction = activeInteraction,
         hasOpenTabs = hasOpenTabs,
-        activeTabCount = currentModeTabs.size,
+        activeTabCount = allOpenTabs.size,
         tabPreviews = tabPreviews,
+        stackedPreviewSlots = stackedPreviewSlots,
         isCurrentPageBookmarked = isBookmarked,
         searchSheet = searchSheet,
         isPageOptionsOpen = isPageOptionsOpen,
@@ -269,11 +311,6 @@ internal fun executeSearchDraftNavigation(
     val activeIsPrivate = navigationController.activeNavigationState.value.isPrivate
     when (draft.target) {
         SearchSheetTarget.NEW_TAB -> {
-            closePrivateSessionTabsIfLeavingPrivateMode(
-                tabController = tabController,
-                activeIsPrivate = activeIsPrivate,
-                targetIsPrivate = draft.isPrivate,
-            )
             tabController.openNewTab(
                 url = resolvedUrl,
                 parentTabId = null,
@@ -285,11 +322,6 @@ internal fun executeSearchDraftNavigation(
         SearchSheetTarget.EDIT_CURRENT_TAB -> {
             tabController.clearSpeculativeSession()
             if (draft.isPrivate != activeIsPrivate) {
-                closePrivateSessionTabsIfLeavingPrivateMode(
-                    tabController = tabController,
-                    activeIsPrivate = activeIsPrivate,
-                    targetIsPrivate = draft.isPrivate,
-                )
                 tabController.openNewTab(
                     url = resolvedUrl,
                     parentTabId = null,
@@ -297,23 +329,9 @@ internal fun executeSearchDraftNavigation(
                     isPrivate = draft.isPrivate,
                 )
             } else {
-                navigationController.openUrlInActiveOrNewTab(resolvedUrl)
+                navigationController.navigate(resolvedUrl, com.common.oops.core.model.browser.NavigationTrigger.SearchCommit)
             }
         }
-    }
-}
-
-private fun closePrivateSessionTabsIfLeavingPrivateMode(
-    tabController: BrowserTabController,
-    activeIsPrivate: Boolean,
-    targetIsPrivate: Boolean,
-) {
-    if (!activeIsPrivate || targetIsPrivate) return
-    val privateTabIds = tabController.tabsState.value.tabs
-        .filter { it.isPrivate && !it.isArchived }
-        .mapTo(mutableSetOf()) { it.id }
-    if (privateTabIds.isNotEmpty()) {
-        tabController.closeTabs(privateTabIds)
     }
 }
 
@@ -342,10 +360,14 @@ internal fun buildSearchSuggestionsFlow(
                 // non-blank results before emitting local-only results, and defensively strip any
                 // remote entries that could arrive from an in-flight prior request.
                 retainedNonBlankSuggestions.set(AddressBarSuggestionsResult())
+                val effectiveUserData = if (draft.allowClipboardLookup) {
+                    userData
+                } else {
+                    userData.copy(showClipboardSuggestions = false)
+                }
                 getAddressBarSuggestions(
                     query = draft.query,
-                    isPrivate = draft.isPrivate,
-                    userData = userData,
+                    userData = effectiveUserData,
                     previousQuery = draft.previousQuery,
                     activeBang = null,
                 ).map { suggestions ->
@@ -375,7 +397,6 @@ internal fun buildSearchSuggestionsFlow(
                         )
                 getAddressBarSuggestions(
                     query = draft.query,
-                    isPrivate = draft.isPrivate,
                     userData = userData,
                     previousQuery = draft.previousQuery,
                     initialSearchSuggestions = if (canReusePriorRemote) {

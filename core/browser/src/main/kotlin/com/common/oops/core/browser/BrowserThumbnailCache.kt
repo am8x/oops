@@ -16,6 +16,7 @@
 package com.common.oops.core.browser
 
 import android.graphics.Bitmap
+import com.common.oops.core.model.browser.PreviewContinuityRecord
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -36,4 +37,10 @@ interface BrowserThumbnailCache {
     fun trimMemory(level: Int) = Unit
 
     fun evictAll() = Unit
+
+    /** Returns per-tab preview continuity metadata, or null when the tab has no record. */
+    fun continuityFor(tabId: String): PreviewContinuityRecord? = null
+
+    /** Records whether [tabId] belongs to private mode for continuity/isolation tracking. */
+    fun markTabPrivate(tabId: String, isPrivate: Boolean) = Unit
 }
